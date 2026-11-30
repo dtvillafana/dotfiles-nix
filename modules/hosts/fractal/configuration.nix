@@ -7,6 +7,7 @@
     };
 
     # Keep the existing GNOME session available alongside vir's Hyprland session.
+    services.displayManager.defaultSession = "hyprland-uwsm";
     services.displayManager.gdm.enable = true;
     services.desktopManager.gnome.enable = true;
 

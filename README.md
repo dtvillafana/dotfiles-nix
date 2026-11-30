@@ -190,10 +190,16 @@ activation uses `/home/USERNAME/.ssh/id_ed25519`.
 
 ```bash
 gopass clone vps:~/git-repos/pass
-# If gpg needs to be restarted after switching:
-gpgconf --kill gpg-agent
-gpg-agent --daemon
 ```
+
+GnuPG prompts in the current terminal, including over SSH. Apps launched from
+the desktop keep their usual graphical prompt. For a one-off SSH command that
+needs a prompt, allocate a terminal with `ssh -t HOST COMMAND`.
+
+After switching configurations, open a fresh shell and run
+`gpgconf --reload gpg-agent` if the agent is already running. A
+`pinentry-program` override in `~/.gnupg/gpg-agent.conf` takes precedence over
+the system configuration.
 
 The `capcu` profile treats encrypted gopass entries as binary in Git diffs.
 On activation it removes gopass's default decrypt-on-diff hook from the

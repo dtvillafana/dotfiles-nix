@@ -282,6 +282,8 @@
         };
         # UWSM imports these before starting graphical-session.target and portals.
         xdg.configFile."uwsm/env-hyprland".text = ''
+          # Don't carry terminal pinentry settings into apps launched from the desktop.
+          unset GPG_TTY PINENTRY_USER_DATA
           export NIXOS_OZONE_WL=1
           export XCURSOR_THEME=Adwaita
           export XCURSOR_SIZE=24

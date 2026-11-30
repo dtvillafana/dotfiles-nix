@@ -14,7 +14,8 @@ sudo nixos-rebuild switch \
 ```
 
 Available bootstrap configurations are `rogdesktopBootstrap`, `capcuDellBootstrap`,
-`thinkpadBootstrap`, `hpenvynixBootstrap`, `cap765Bootstrap`, and `hp-xeonBootstrap`.
+`thinkpadBootstrap`, `hpenvynixBootstrap`, `cap765Bootstrap`, `hp-xeonBootstrap`, and
+`fractalBootstrap`.
 
 Set the profile user's password if needed, then install the existing recipient SSH private key at
 `/home/USERNAME/.ssh/id_ed25519`. The key must be owned by that user and have mode `0600`. A newly

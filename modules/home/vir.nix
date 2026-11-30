@@ -127,6 +127,7 @@
           wayvnc.port = lib.mkDefault 5902;
 
           home.packages = with pkgs; [
+            (btop.override { cudaSupport = true; })
             age
             ast-grep
             audacity
@@ -134,13 +135,13 @@
             bc
             blueman
             brightnessctl
-            (btop.override { cudaSupport = true; })
             bun
+            config.programs.steam.package
+            config.programs.steam.package.run
             fd
             fzf
             git
             gopass
-            pass
             heroic
             jq
             krita
@@ -148,19 +149,18 @@
             networkmanagerapplet
             nixfmt-tree
             nvtopPackages.full
-            self.packages.${system}.scriberr
+            pass
             pwgen-secure
             python313
             ripgrep
             ripgrep-all
+            satty
             scli
+            self.packages.${system}.scriberr
             signal-cli
             signal-desktop
             sops
             sshfs
-            # Install Steam only for vir, not in the system profile.
-            config.programs.steam.package
-            config.programs.steam.package.run
             vlc
             wireguard-tools
             xournalpp

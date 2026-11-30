@@ -292,6 +292,7 @@
           home.packages =
             with pkgs;
             [
+              (btop.override { cudaSupport = true; })
               age
               ast-grep
               audacity
@@ -299,7 +300,6 @@
               bc
               blueman
               brightnessctl
-              (btop.override { cudaSupport = true; })
               bun
               fd
               fzf
@@ -320,6 +320,7 @@
               python313
               ripgrep
               ripgrep-all
+              satty
               scli
               sops
               sshfs

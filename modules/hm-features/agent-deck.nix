@@ -79,7 +79,7 @@
       agentDeck = llm-agents.packages.${system}.agent-deck.overrideAttrs (old: rec {
         version = "${old.version}-fork";
         src = inputs.agent-deck-src;
-        vendorHash = "sha256-0bftNm4C61irFt1mt9jPlu3xRXZb7WkW2qoFBOy8JDs=";
+        vendorHash = "sha256-Y8/un4ndDtfy95AQrZnANVTzrI03pmAlemCv2iEVoV0=";
         doCheck = false;
         ldflags = map (builtins.replaceStrings [ old.version ] [ version ]) old.ldflags;
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];

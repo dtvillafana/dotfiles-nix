@@ -3,11 +3,11 @@
     "agent-deck-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795835741,
-        "narHash": "sha256-aB4sjHaG3bSJh9g/BEyceefWfhBVfPBm8TNVPOWg9BU=",
+        "lastModified": 1795959801,
+        "narHash": "sha256-1dFNs5RFz1MsK8fUB+yF8fuy1Ky7b+LCgfKjDG1saPY=",
         "owner": "dtvillafana",
         "repo": "agent-deck",
-        "rev": "441f819d5f16bae467bfd8e3b6e1976289c934c6",
+        "rev": "0e23aada36ae13384ee511e58ea96cfd5b0c1598",
         "type": "github"
       },
       "original": {

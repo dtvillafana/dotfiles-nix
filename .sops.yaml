@@ -9,6 +9,7 @@ keys:
   - &capcu-cap765 age16vlf44ygpt75cha9gje4k85phrsatpx84ky7aunu8w2e70n6d3zsprqtyn
   - &vir-cap765 age1nuvyku23hjwgw8yq9ff24mhd3a9sgxd7skrke553eyh46n0l9dmqk8hpqy
   - &hp-xeon age1qrta5xlw5mlc2lvm3mgwtlqu47w9lsg482aav4ma5aulxz6c8q8sz3973l
+  - &vir-fractal age1km5th0ae9k2rqqrduqwelw3mtesdwlrykjsa74szsuvtzfrhf37sfv8jl2
 creation_rules:
   - path_regex: secrets/proton-bridge-cap765\.json$
     key_groups:
@@ -37,6 +38,7 @@ creation_rules:
         - *capcu-dell
         - *capcu-cap765
         - *hp-xeon
+        - *vir-fractal
   - path_regex: secrets/work.(yaml|json)$
     key_groups:
       - age:
@@ -63,3 +65,4 @@ creation_rules:
         - *vir-thinkpad
         - *hp-xeon
         - *capcu-cap765
+        - *vir-fractal

@@ -29,6 +29,7 @@ creation_rules:
         - *primary
         - *vir-rog
         - *hp-xeon
+        - *vir-fractal
   - path_regex: secrets/secrets.(yaml|json)$
     key_groups:
       - age:

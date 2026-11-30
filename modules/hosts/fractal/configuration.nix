@@ -16,5 +16,7 @@
       open = true;
       modesetting.enable = true;
     };
+
+    services.sheepit.memoryGiB = 4;
   };
 }

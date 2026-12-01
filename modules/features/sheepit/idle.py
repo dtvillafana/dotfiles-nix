@@ -7,6 +7,7 @@ all inhibit rendering. A controller exit also stops the entire worker cgroup.
 
 import json
 import os
+import re
 import select
 import shutil
 import subprocess
@@ -16,13 +17,19 @@ from pathlib import Path
 from evdev import InputDevice, ecodes, list_devices
 
 
+USER_SERVICE = re.compile(
+    r"/user\.slice/user-(?P<uid>\d+)\.slice/user@(?P=uid)\.service/"
+    r"(?:[^/]+\.slice/)*(?P<unit>[^/]+\.service)(?:/|$)"
+)
+
+
 def command(*args: str) -> str:
     return subprocess.run(
         args, check=True, capture_output=True, text=True, timeout=10
     ).stdout.strip()
 
 
-def gpu_busy() -> bool:
+def gpu_busy(ignored_services: set[str]) -> bool:
     for pid in command(
         "nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits"
     ).splitlines():
@@ -30,7 +37,16 @@ def gpu_busy() -> bool:
             groups = Path(f"/proc/{int(pid)}/cgroup").read_text()
         except FileNotFoundError:
             continue
-        if "/sheepit.service" not in groups:
+        for line in groups.splitlines():
+            _, _, path = line.partition("::")
+            if path == "/system.slice/sheepit.service" or path.startswith(
+                "/system.slice/sheepit.service/"
+            ):
+                break
+            service = USER_SERVICE.match(path)
+            if service and service["unit"] in ignored_services:
+                break
+        else:
             return True
     return False
 
@@ -99,6 +115,9 @@ def main() -> None:
     ignored_names = set(
         json.loads(os.environ.get("SHEEPIT_IGNORED_INPUT_DEVICES", "[]"))
     )
+    ignored_services = set(
+        json.loads(os.environ.get("SHEEPIT_IGNORED_GPU_USER_SERVICES", "[]"))
+    )
     devices: dict[str, InputDevice] = {}
     observed_paths: set[str] = set()
     last_activity = time.monotonic()
@@ -133,7 +152,7 @@ def main() -> None:
                 observed_paths.discard(device.path)
                 last_activity = time.monotonic()
         try:
-            blocked = gpu_busy() or remote_session()
+            blocked = gpu_busy(ignored_services) or remote_session()
         except (OSError, ValueError, subprocess.SubprocessError):
             blocked = True
         if blocked:

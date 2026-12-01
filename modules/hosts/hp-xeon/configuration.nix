@@ -23,6 +23,10 @@
       hardware.graphics.enable = true;
       services.sheepit = {
         memoryGiB = 8;
+        ignoredGpuUserServices = [
+          "hex.service"
+          "hokum.service"
+        ];
         # The connected controller continuously emits absolute-axis events at rest.
         ignoredInputDevices = [
           "Sony Interactive Entertainment Wireless Controller"

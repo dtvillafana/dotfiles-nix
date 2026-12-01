@@ -18,6 +18,12 @@
       modesetting.enable = true;
     };
 
-    services.sheepit.memoryGiB = 4;
+    services.sheepit = {
+      memoryGiB = 4;
+      ignoredGpuUserServices = [
+        "hex.service"
+        "hokum.service"
+      ];
+    };
   };
 }

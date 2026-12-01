@@ -28,6 +28,11 @@
           default = [ ];
           description = "Exact evdev device names excluded from idle detection. Activity on these devices will not stop rendering.";
         };
+        ignoredGpuUserServices = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          description = "Exact systemd user service unit names whose NVIDIA compute processes do not block rendering.";
+        };
         sopsFile = lib.mkOption {
           type = lib.types.path;
           default = self + /secrets/sheepit.yaml;
@@ -92,6 +97,7 @@
             SHEEPIT_IDLE_SECONDS = toString cfg.idleSeconds;
             SHEEPIT_CREDENTIALS = credentialsFile;
             SHEEPIT_IGNORED_INPUT_DEVICES = builtins.toJSON cfg.ignoredInputDevices;
+            SHEEPIT_IGNORED_GPU_USER_SERVICES = builtins.toJSON cfg.ignoredGpuUserServices;
           };
           serviceConfig = {
             ExecStart = "${python}/bin/python ${./sheepit/idle.py}";

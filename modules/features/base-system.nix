@@ -11,7 +11,7 @@
     let
       defaultPinentry = config.programs.gnupg.agent.pinentryPackage;
       pinentry = pkgs.writeShellScript "pinentry-auto" ''
-        if [ "$PINENTRY_USER_DATA" = USE_TTY=1 ]; then
+        if [ "$PINENTRY_USER_DATA" = USE_SSH_TTY=1 ]; then
           exec ${lib.getExe pkgs.pinentry-tty} "$@"
         fi
         exec ${lib.getExe defaultPinentry} "$@"
@@ -51,17 +51,11 @@
           pinentry-program = lib.mkOverride 90 "${pinentry}";
         };
       };
-      environment.interactiveShellInit = ''
-        # GnuPG forwards this to pinentry, along with GPG_TTY set by NixOS.
-        if [ -t 0 ]; then
-          export PINENTRY_USER_DATA=USE_TTY=1
-        fi
-      '';
       environment.shellInit = ''
-        # Also cover non-interactive commands run with ssh -t.
+        # GnuPG forwards this marker to pinentry for SSH sessions with a terminal.
         if [ -n "''${SSH_TTY-}" ] && [ -t 0 ]; then
           export GPG_TTY="$(tty)"
-          export PINENTRY_USER_DATA=USE_TTY=1
+          export PINENTRY_USER_DATA=USE_SSH_TTY=1
         fi
       '';
       programs.zsh.enable = true;

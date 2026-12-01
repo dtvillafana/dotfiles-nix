@@ -9,6 +9,7 @@
     {
       imports = [ self.nixosModules.systemSecrets ];
       config = lib.mkIf secretsEnabled {
+        users.users.vir.linger = true;
         sops.secrets = lib.genAttrs [ "buddy-worker-token" "buddy-webhook-secret" ] (key: {
           inherit key;
           sopsFile = ../../secrets/buddy-watcher.json;

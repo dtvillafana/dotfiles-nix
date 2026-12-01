@@ -23,6 +23,7 @@ creation_rules:
       - age:
         - *primary
         - *vir-rog
+        - *hp-xeon
   - path_regex: secrets/sheepit\.yaml$
     key_groups:
       - age:

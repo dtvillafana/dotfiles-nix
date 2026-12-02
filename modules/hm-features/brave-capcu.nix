@@ -5,6 +5,27 @@ let
     { lib, pkgs, ... }:
     let
       name = "brave-${user}";
+      remoteLaunch = ''
+        config_home="''${CHROME_CONFIG_HOME:-''${XDG_CONFIG_HOME:-$HOME/.config}}"
+        profile="''${CHROME_USER_DATA_DIR:-$config_home/BraveSoftware/Brave-Browser}"
+        lock=$(readlink -- "$profile/SingletonLock" || true)
+        profile_args=()
+
+        # Chromium's lock points to HOST-PID. Let Brave recover a stale local lock.
+        if [[ $lock =~ ^(.+)-([1-9][0-9]*)$ ]] &&
+           { [[ ''${BASH_REMATCH[1]} != "$(hostname)" ]] || kill -0 "''${BASH_REMATCH[2]}" 2>/dev/null; }; then
+          profile_args=(--user-data-dir="$config_home/BraveSoftware/Brave-Browser-Waypipe")
+        fi
+
+        # Isolate D-Bus and use GTK's in-process picker so dialogs use Waypipe.
+        exec dbus-run-session -- env GTK_USE_PORTAL=0 brave --disable-gpu "''${profile_args[@]}"
+      '';
+      # Quote the script for both the local launcher and SSH's remote shell.
+      launch = pkgs.writeShellScript "${name}-launch" ''
+        exec ${lib.getExe pkgs.waypipe} --no-gpu --ssh-bin ${pkgs.openssh}/bin/ssh \
+          ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+          ${user}@${host} bash -c ${lib.escapeShellArg (lib.escapeShellArg remoteLaunch)}
+      '';
       toggle = pkgs.writeShellApplication {
         inherit name;
         runtimeInputs = [ pkgs.systemd ];
@@ -36,12 +57,7 @@ let
           After = [ "graphical-session.target" ];
         };
         Service = {
-          # Use the remote user's normal Brave profile, including its extensions.
-          # Close any existing remote Brave session before starting this service:
-          # otherwise Brave hands off to it and exits, breaking toggle tracking.
-          # Isolate D-Bus so file dialogs cannot use the remote desktop's portal;
-          # request GTK's in-process picker so its windows also use Waypipe.
-          ExecStart = "${lib.getExe pkgs.waypipe} --no-gpu --ssh-bin ${pkgs.openssh}/bin/ssh ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 ${user}@${host} dbus-run-session -- env GTK_USE_PORTAL=0 brave --disable-gpu";
+          ExecStart = "${launch}";
           TimeoutStopSec = 15;
         };
       };

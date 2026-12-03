@@ -67,7 +67,7 @@ in
   flake.homeModules = {
     braveCapcu = mkBraveForward {
       user = "capcu";
-      host = "capcuDell";
+      host = "capcudell.capcu.org";
     };
     braveVir = mkBraveForward {
       user = "vir";

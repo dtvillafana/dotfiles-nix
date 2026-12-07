@@ -65,6 +65,12 @@
           secret = dvillaSecret;
         }
         {
+          name = "business-core";
+          url = "https://david:$(cat ${dvillaSecret})@git.dvilla.me/groyper-coffee/business-core";
+          path = "$HOME/git-repos/business-core";
+          secret = dvillaSecret;
+        }
+        {
           name = "cand-data-interface-api-service";
           url = "https://dtvillafana:$(cat ${githubSecret})@github.com/spectrum-it-solutions/cand-data-interface-api-service";
           path = "$HOME/git-repos/cand-data-interface-api-service";

@@ -71,6 +71,12 @@
           secret = dvillaSecret;
         }
         {
+          name = "groyper-coffee-web";
+          url = "https://david:$(cat ${dvillaSecret})@git.dvilla.me/groyper-coffee/groyper-coffee-web";
+          path = "$HOME/git-repos/groyper-coffee-web";
+          secret = dvillaSecret;
+        }
+        {
           name = "cand-data-interface-api-service";
           url = "https://dtvillafana:$(cat ${githubSecret})@github.com/spectrum-it-solutions/cand-data-interface-api-service";
           path = "$HOME/git-repos/cand-data-interface-api-service";

@@ -9,8 +9,11 @@ import json
 import os
 import re
 import smtplib
+import socket
 import ssl
+import subprocess
 import sys
+import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
@@ -29,6 +32,7 @@ IMAP_HOST = "127.0.0.1"
 IMAP_PORT = 1143
 SMTP_HOST = "127.0.0.1"
 SMTP_PORT = 1025
+BRIDGE_SERVICE = "protonmail-bridge.service"
 DRAFTS_FOLDER = "Drafts"
 DEFAULT_DEST = "email-attachments"
 CREDENTIAL_KEYS = ("bridge_username", "bridge_password")
@@ -289,13 +293,51 @@ def tls_context() -> ssl.SSLContext:
     return ctx
 
 
-def connect(config: ImapConfig) -> imaplib.IMAP4:
+def bridge_listening(host: str, port: int) -> bool:
     try:
-        mail = imaplib.IMAP4(host=config.host, port=config.port)
+        with socket.create_connection((host, port), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+def ensure_bridge(host: str, port: int) -> None:
+    if bridge_listening(host, port):
+        return
+
+    diagnostics = f"Check `journalctl --user -u {BRIDGE_SERVICE}`."
+    try:
+        subprocess.run(
+            ["systemctl", "--user", "start", BRIDGE_SERVICE],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise ToolError(
+            f"Could not start Proton Mail Bridge: {exc.stderr.strip()} {diagnostics}"
+        ) from None
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ToolError(
+            f"Could not start Proton Mail Bridge: {exc}. {diagnostics}"
+        ) from None
+
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        if bridge_listening(host, port):
+            return
+        time.sleep(0.25)
+    raise ToolError(f"Proton Mail Bridge did not listen on {host}:{port}. {diagnostics}")
+
+
+def connect(config: ImapConfig) -> imaplib.IMAP4:
+    ensure_bridge(config.host, config.port)
+    try:
+        mail = imaplib.IMAP4(host=config.host, port=config.port, timeout=30)
     except OSError as exc:
         raise ToolError(
             f"Could not connect to Proton Mail Bridge IMAP at {config.host}:{config.port}. "
-            "Start it with `protonmail-bridge --noninteractive`. "
             f"({exc})"
         ) from exc
     try:
@@ -309,8 +351,8 @@ def connect(config: ImapConfig) -> imaplib.IMAP4:
     except imaplib.IMAP4.error:
         mail.shutdown()
         raise ToolError(
-            "Bridge rejected the IMAP login. Confirm the account is signed in to this "
-            "Bridge and the IMAP username and password match its `info` output."
+            "Bridge rejected the IMAP login. Confirm its keyring is unlocked and the "
+            "account is signed in, then check the IMAP credentials against `info`."
         ) from None
     return mail
 
@@ -503,7 +545,7 @@ def search_emails(
     """Search Proton Mail through official Bridge IMAP.
 
     Use YYYY-MM-DD for since. Returns UIDs, headers, and attachment names.
-    protonmail-bridge must already be running on 127.0.0.1:1143.
+    Starts the Proton Mail Bridge user service if local IMAP is unavailable.
     """
     if limit < 1 or limit > 100:
         raise ToolError("limit must be between 1 and 100")
@@ -856,12 +898,12 @@ def prepare_outgoing(
 
 
 def connect_smtp(config: ImapConfig) -> smtplib.SMTP:
+    ensure_bridge(SMTP_HOST, SMTP_PORT)
     try:
         client = smtplib.SMTP(host=SMTP_HOST, port=SMTP_PORT, timeout=30)
     except OSError as exc:
         raise ToolError(
             f"Could not connect to Proton Mail Bridge SMTP at {SMTP_HOST}:{SMTP_PORT}. "
-            "Start it with `protonmail-bridge --noninteractive`. "
             f"({exc})"
         ) from exc
     try:

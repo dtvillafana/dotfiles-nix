@@ -87,7 +87,20 @@ by `vir`, and OpenCode passes only its path to the MCP.
 
 Other hosts can run `protonmail-bridge-mcp --configure` to save their credentials
 in `$XDG_CONFIG_HOME/ndrl-board/bridge.env` (normally `~/.config/ndrl-board/bridge.env`).
-The server starts Bridge when its local IMAP port is unavailable.
+Sign in to Proton once in `protonmail-bridge --cli`, run `info`, and keep the CLI
+open while running `--configure` in a second terminal. Then exit the Bridge CLI.
+On the next mail request, the MCP starts `protonmail-bridge --noninteractive`
+through `protonmail-bridge.service` if the local port is not already listening.
+The user service stays running independently of OpenCode and the terminal.
+
+Bridge restores its Proton account from its own vault using an unlocked keyring;
+the MCP's saved credentials authenticate only to local IMAP and SMTP. The
+`protonMail` feature makes GNOME Keyring available on the importing user's
+session bus. If prompted on first use, create or unlock the keyring and sign in
+to Bridge again if needed. To reopen the CLI after the managed service has
+started, run `systemctl --user stop protonmail-bridge` before starting
+`protonmail-bridge --cli`. Service logs are available with
+`journalctl --user -u protonmail-bridge`.
 
 Use `/mcps` to verify the connection. Attachments are confined to the active
 project, or `NDRL_BOARD_ROOT` when explicitly set. Sending still requires approval

@@ -89,12 +89,6 @@
           secret = githubSecret;
         }
         {
-          name = "call-transcriber";
-          url = "https://dvillafanaiv:$(cat ${codebergSecret})@codeberg.org/dvillafanaiv/call-transcriber";
-          path = "$HOME/git-repos/call-transcriber";
-          secret = codebergSecret;
-        }
-        {
           name = "django-supabase-storage";
           url = "https://dtvillafana:$(cat ${githubSecret})@github.com/dtvillafana/django-supabase-storage";
           path = "$HOME/git-repos/django-supabase-storage";

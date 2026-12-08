@@ -24,6 +24,24 @@
         group = "vir";
         mode = "0400";
       };
+      gitCredentials = {
+        "github.com" = {
+          username = "dtvillafana";
+          secret = "git_github_vir";
+        };
+        "gitlab.com" = {
+          username = "dvillafanaiv";
+          secret = "git_gitlab_pat_vir";
+        };
+        "codeberg.org" = {
+          username = "dvillafanaiv";
+          secret = "git_codeberg_vir";
+        };
+        "git.dvilla.me" = {
+          username = "david";
+          secret = "git_dvilla_vir";
+        };
+      };
     in
     {
       imports = [
@@ -83,16 +101,24 @@
       };
 
       sops.templates = lib.mkIf secretsEnabled {
-        "git-credentials-dvilla-vir" = {
-          content = "https://david:${config.sops.placeholder.git_dvilla_vir}@git.dvilla.me\n";
-          path = "${config.users.users.vir.home}/.git-credentials-dvilla";
+        "git-credentials-vir" = {
+          content = lib.concatStrings (
+            lib.mapAttrsToList (
+              host: { username, secret }: "https://${username}:${config.sops.placeholder.${secret}}@${host}\n"
+            ) gitCredentials
+          );
           owner = "vir";
-          mode = "0600";
+          mode = "0400";
         };
       };
 
       home-manager.users.vir =
         { pkgs, ... }:
+        let
+          readOnlyCredentialStore = import ../hm-features/_git-read-only-credential-store.nix {
+            inherit lib pkgs;
+          };
+        in
         {
           imports = [
             inputs.nix-index-database.homeModules.nix-index
@@ -122,6 +148,15 @@
 
           home.username = "vir";
           home.homeDirectory = "/home/vir";
+
+          programs.git.settings.credential = lib.mkIf secretsEnabled (
+            lib.mapAttrs' (
+              host: _:
+              lib.nameValuePair "https://${host}" {
+                helper = readOnlyCredentialStore config.sops.templates."git-credentials-vir".path;
+              }
+            ) gitCredentials
+          );
 
           hyprland.vmWorkspaceName = "Games";
           wayvnc.port = lib.mkDefault 5902;

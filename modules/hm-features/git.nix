@@ -8,7 +8,9 @@
       ...
     }:
     let
-      credentialStore = import ./_git-credential-store.nix { inherit lib pkgs; };
+      localCredentialStore =
+        suffix:
+        lib.mkDefault "store --file=${lib.escapeShellArg "${config.home.homeDirectory}/.git-credentials-${suffix}"}";
     in
     {
       programs.git = {
@@ -19,14 +21,10 @@
             email = "82293276+dtvillafana@users.noreply.github.com";
           };
           core.sshCommand = "${pkgs.openssh}/bin/ssh";
-          credential."https://github.com".helper =
-            credentialStore "${config.home.homeDirectory}/.git-credentials-github";
-          credential."https://gitlab.com".helper =
-            credentialStore "${config.home.homeDirectory}/.git-credentials-gitlab";
-          credential."https://codeberg.org".helper =
-            credentialStore "${config.home.homeDirectory}/.git-credentials-codeberg";
-          credential."https://git.dvilla.me".helper =
-            credentialStore "${config.home.homeDirectory}/.git-credentials-dvilla";
+          credential."https://github.com".helper = localCredentialStore "github";
+          credential."https://gitlab.com".helper = localCredentialStore "gitlab";
+          credential."https://codeberg.org".helper = localCredentialStore "codeberg";
+          credential."https://git.dvilla.me".helper = localCredentialStore "dvilla";
         };
         lfs.enable = true;
       };

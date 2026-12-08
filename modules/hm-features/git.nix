@@ -1,7 +1,15 @@
 { ... }:
 {
   flake.homeModules.git =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      credentialStore = import ./_git-credential-store.nix { inherit lib pkgs; };
+    in
     {
       programs.git = {
         enable = true;
@@ -12,13 +20,13 @@
           };
           core.sshCommand = "${pkgs.openssh}/bin/ssh";
           credential."https://github.com".helper =
-            "store --file=${config.home.homeDirectory}/.git-credentials-github";
+            credentialStore "${config.home.homeDirectory}/.git-credentials-github";
           credential."https://gitlab.com".helper =
-            "store --file=${config.home.homeDirectory}/.git-credentials-gitlab";
+            credentialStore "${config.home.homeDirectory}/.git-credentials-gitlab";
           credential."https://codeberg.org".helper =
-            "store --file=${config.home.homeDirectory}/.git-credentials-codeberg";
+            credentialStore "${config.home.homeDirectory}/.git-credentials-codeberg";
           credential."https://git.dvilla.me".helper =
-            "store --file=${config.home.homeDirectory}/.git-credentials-dvilla";
+            credentialStore "${config.home.homeDirectory}/.git-credentials-dvilla";
         };
         lfs.enable = true;
       };

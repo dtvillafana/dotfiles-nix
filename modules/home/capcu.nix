@@ -606,7 +606,8 @@
       ...
     }:
     let
-      giteaCredentialHelper = "store --file=${osConfig.sops.templates."git-credentials-gitea".path}";
+      credentialStore = import ../hm-features/_git-credential-store.nix { inherit lib pkgs; };
+      giteaCredentialHelper = credentialStore osConfig.sops.templates."git-credentials-gitea".path;
     in
     {
       programs.git = {
@@ -634,15 +635,11 @@
             "http://ccugitea.capcu.org:3000".helper = giteaCredentialHelper;
             "http://ccugitea.capcu.org".helper = giteaCredentialHelper;
             "https://ccugitea.capcu.org".helper = giteaCredentialHelper;
-            "https://github.com".helper = "store --file=${
-              osConfig.sops.templates."git-credentials-github".path
-            }";
-            "https://gitlab.com".helper = "store --file=${
-              osConfig.sops.templates."git-credentials-gitlab".path
-            }";
-            "https://git.dvilla.me".helper = "store --file=${
-              osConfig.sops.templates."git-credentials-dvilla".path
-            }";
+            "https://github.com".helper = credentialStore osConfig.sops.templates."git-credentials-github".path;
+            "https://gitlab.com".helper = credentialStore osConfig.sops.templates."git-credentials-gitlab".path;
+            "https://git.dvilla.me".helper =
+              credentialStore
+                osConfig.sops.templates."git-credentials-dvilla".path;
           };
         };
       };

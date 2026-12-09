@@ -135,9 +135,14 @@ in
           ]
         ++ resetBinds
         ++ [ (bind "SUPER + R" "Exit resize mode" "hl.dsp.submap('reset')") ];
+      # Nix wraps the binary, so the comm is ".waybar-wrapped", not "waybar".
       bar.settings.bind = [
-        (exec "H" "pkill -SIGUSR1 -x waybar" { description = "Hide status bar"; })
-        (exec "SHIFT + H" "pkill -SIGUSR2 -x waybar" { description = "Show status bar"; })
+        (exec "H" "systemctl --user kill --signal=SIGUSR1 --kill-whom=main waybar.service" {
+          description = "Hide status bar";
+        })
+        (exec "SHIFT + H" "systemctl --user kill --signal=SIGUSR2 --kill-whom=main waybar.service" {
+          description = "Show status bar";
+        })
       ]
       ++ resetBinds;
       workspaces.settings.bind = [

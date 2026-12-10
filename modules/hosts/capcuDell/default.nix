@@ -21,6 +21,7 @@ let
         self.nixosModules.capcuHome
         self.nixosModules.hermesM365Email
         self.nixosModules.localModelsBlackwell
+        { home-manager.users.capcu.imports = [ self.homeModules.opencomputeruse-remmina ]; }
       ];
       specialArgs = {
         inherit secretsEnabled;

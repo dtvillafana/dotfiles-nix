@@ -96,6 +96,12 @@
               [ -n "$selection" ] || exit 0
               action="$(printf '%s' "$actions" | jq -c --arg label "$selection" '.[] | select(.label == $label)')"
               id="$(printf '%s' "$action" | jq -r '.arg')"
+              if [ "$id" = type-clipboard ]; then
+                # Let fuzzel release keyboard focus before sending keystrokes.
+                sleep 0.2
+                wl-paste --type text --no-newline | ydotool type --file=-
+                exit $?
+              fi
               [[ "$id" =~ ^[0-9]+$ ]] || exit 1
               description="$(printf '%s' "$action" | jq '.description')"
               # Dispatch the original callback, not a simulated keypress.

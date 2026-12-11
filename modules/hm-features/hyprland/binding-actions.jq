@@ -24,4 +24,5 @@ def modifiers:
       ((.modmask | modifiers) + [.key] | join("+")) + "]"
     )
   }
-] | unique_by(.label) | sort_by(.label | ascii_downcase)
+] + [{label: "Type clipboard", arg: "type-clipboard"}]
+  | unique_by(.label) | sort_by(.label | ascii_downcase)

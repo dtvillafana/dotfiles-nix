@@ -163,6 +163,12 @@
         self.nixosModules.androidTools
       ];
 
+      # Headless agent-deck web UI (port 8420), reachable from the LAN and tailnet.
+      networking.firewall.interfaces = {
+        enp3s0.allowedTCPPorts = [ 8420 ];
+        tailscale0.allowedTCPPorts = [ 8420 ];
+      };
+
       # Latest supported kernel series here that builds with NVIDIA 580 unpatched.
       boot.kernelPackages = pkgs.linuxPackages_6_18;
 

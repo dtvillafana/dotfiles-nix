@@ -8,8 +8,8 @@
       ...
     }:
     let
-      # Override Hokum's older Rune pin with the revision in our flake lock.
-      runeRev = inputs.hokum-rune-src.rev;
+      # Override Hokum's older Rune pin with the revision in our Tack lock.
+      runeRev = inputs._meta.hokum-rune-src.rev;
       upstreamRuneRev =
         (builtins.fromTOML (builtins.readFile "${inputs.hokum}/Cargo.toml")).dependencies.rune.rev;
       cargoLockFile = ./_hokum/Cargo.lock;

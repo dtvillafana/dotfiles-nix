@@ -32,12 +32,12 @@ Browse alongside `vir`. Enter that address explicitly when pairing from
 
 The CLI is currently packaged for `x86_64-linux` and built from upstream Rust
 source. `browse-cli-src` tracks upstream's default branch, pinned by commit and
-hash in `flake.lock`. The package version and dependencies come from that source's
+hash in `.tack/pins.lock.json`. The package version and dependencies come from that source's
 `Cargo.toml` and `Cargo.lock`, so no separate version or dependency hash edits are
 needed:
 
 ```sh
-nix flake update browse-cli-src
+tack update browse-cli-src
 nix build .#browse
 ```
 

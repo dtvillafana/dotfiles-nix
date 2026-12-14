@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.nixosModules.localModelsInkling =
     {
@@ -11,9 +11,9 @@
       cfg = config.services.local-inkling;
       local = config.services.local-models;
       modelId = "inkling-2-mini-abliterated";
-      revision = "ce0157864e970352f6ba33e8a781446b9b26ec99";
+      modelPin = inputs._meta."inkling-${lib.toLower cfg.quant}";
       model = pkgs.fetchurl {
-        url = "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/${revision}/Inkling-2-Mini-Abliterated-Balanced-${cfg.quant}.gguf";
+        inherit (modelPin) url;
         sha256 = cfg.modelHash;
       };
     in
@@ -35,6 +35,8 @@
         };
         modelHash = lib.mkOption {
           type = lib.types.str;
+          default = modelPin.sha256;
+          defaultText = "The Tack hash for the selected quantization.";
           description = "SHA-256 of the pinned GGUF.";
         };
         contextSize = lib.mkOption {

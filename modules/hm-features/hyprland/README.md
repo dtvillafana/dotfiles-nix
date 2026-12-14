@@ -59,8 +59,8 @@ The old i3, startx, autorandr, and Plasma session definitions are removed.
    startup hooks for the tray applet and wallpaper. Hokum notifications run as a
    graphical-session user service, with updates managed through Nix. It still
    loads the existing `monitors.lua` and per-user `user.lua` overrides.
-- Hokum is built using its upstream flake, pinned in `flake.lock`. Run
-  `nix flake update hokum` to select the latest upstream revision, then
+- Hokum is built using its upstream flake, pinned in `.tack/pins.lock.json`. Run
+  `tack update hokum` to select the latest upstream revision, then
   rebuild. Ordinary rebuilds keep the locked revision.
   Home Manager seeds a writable `~/.config/hokum/config.kdl` once (with update
   checks disabled). Hokum owns subsequent settings and DND changes; rebuilds
@@ -265,7 +265,7 @@ reliably export dmabufs to another machine.
   service; its flake input follows our nixpkgs for graphics-driver compatibility.
   Hex alone uses a current Rust compiler from the pinned rust-overlay input,
   since its dependencies require a newer compiler than our system nixpkgs.
-  Update with `nix flake update hex rust-overlay`, then rebuild.
+  Update with `tack update hex rust-overlay`, then rebuild.
 - Hyprland forwards Left Alt and Right Alt to Hex through the GlobalShortcuts
   portal; Alt+Escape cancels. Choose Hold, Toggle, or double-tap behavior in
   Hex's settings; the shortcut key recorded there does not replace these

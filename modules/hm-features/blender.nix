@@ -28,6 +28,6 @@
       };
 
       home.file.".config/blender/${lib.versions.majorMinor pkgs.blender.version}/scripts/addons/blender_mcp.py".source =
-        inputs.mcp-for-blender-src + /addon.py;
+        "${inputs.mcp-for-blender-src}/addon.py";
     };
 }

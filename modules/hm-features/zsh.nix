@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 {
   flake.homeModules.zsh =
     {
@@ -12,10 +12,14 @@
       ...
     }:
     let
-      dotfiles = "path:/home/${config.home.username}/git-repos/dotfiles-nix";
+      dotfiles = "${config.home.homeDirectory}/git-repos/dotfiles-nix";
+      flakeTarget = "path:${dotfiles}#${osConfig.networking.hostName}";
+      tack = self.packages.${system}.tack;
+      updatePins = ''cd "${dotfiles}" && ${lib.getExe tack} update'';
       sopsSshKey = "${config.home.homeDirectory}/.ssh/id_ed25519";
     in
     {
+      home.packages = [ tack ];
 
       programs = {
         direnv = {
@@ -61,11 +65,11 @@
             nvd = "nix run $HOME/git-repos/nixvim";
             q = "exit";
             lg = "lazygit";
-            nr = ''nixos-rebuild switch --flake "${dotfiles}#${osConfig.networking.hostName}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
-            nrb = ''nixos-rebuild boot --flake "${dotfiles}#${osConfig.networking.hostName}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
-            nrf = ''nix flake update --flake "${dotfiles}" && sudo nixos-rebuild switch --flake "${dotfiles}#${osConfig.networking.hostName}" --refresh'';
-            nrc = ''nix flake update --flake "${dotfiles}" nixvim nix-index-database && sudo nixos-rebuild switch --flake "${dotfiles}#${osConfig.networking.hostName}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
-            nrfc = ''nix flake update --flake "${dotfiles}" && sudo nixos-rebuild switch --flake "${dotfiles}#${osConfig.networking.hostName}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
+            nr = ''nixos-rebuild switch --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
+            nrb = ''nixos-rebuild boot --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
+            nrf = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh'';
+            nrc = ''(${updatePins} nixvim nix-index-database) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
+            nrfc = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
             sync-repos = "sync-repos";
           };
           initContent = ''

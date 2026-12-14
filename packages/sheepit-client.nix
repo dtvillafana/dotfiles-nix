@@ -1,14 +1,14 @@
 {
   lib,
   fetchurl,
+  source,
   buildFHSEnv,
   writeShellScript,
   ...
 }:
 let
   client = fetchurl {
-    url = "https://www.sheepit-renderfarm.com/media/image/news/sheepit-client-7.26132.jar";
-    hash = "sha256-LPtsdFXHI7Hbkis40zCw2deDH42yfK6IPrU1eWDRwAc=";
+    inherit (source) url sha256;
   };
 in
 buildFHSEnv {

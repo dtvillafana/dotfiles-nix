@@ -9,7 +9,6 @@ ags.bundle {
   pname = "hyprwhichkey";
   version = "0-unstable-2025-05-05";
   src = hyprwhichkey-src;
-  patches = [ ./hyprwhichkey-held.patch ];
   entry = "src/app.ts";
   dependencies = [ astal.hyprland ];
 

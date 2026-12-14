@@ -1,0 +1,553 @@
+{
+  "$declared": {
+    "agent-deck-src": "github:dtvillafana/agent-deck/main",
+    "aiogram-src": "github:aiogram/aiogram/v3.31.0",
+    "browse-cli-src": "github:anomalyco/browse",
+    "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/0.1",
+    "dms-greeter-patch": "path:./packages/dms-greeter-capcuDell.patch",
+    "evdi-src": "github:DisplayLink/evdi/v1.15.0",
+    "excise-deb": "https://github.com/marctjones/excise/releases/download/v3.9.1/excise_3.9.1_amd64.deb",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "gopass-patch": "path:./modules/hm-features/gopass/no-decrypt-diffs.patch",
+    "hermes-agent": "github:NousResearch/hermes-agent",
+    "hermes-webui": "github:nesquena/hermes-webui",
+    "hex": "github:anomalyco/hex",
+    "hokum": "github:anomalyco/hokum",
+    "hokum-rune-src": "github:anomalyco/rune?rev=761490e922fc472b153215ee879500ec2a6a53fa",
+    "home-manager": "github:nix-community/home-manager/release-26.05",
+    "hyprland-vnc-patch": "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch",
+    "hyprmon-src": "github:erans/hyprmon?rev=43f06d7e6d144df2d200914fdc695d74f11ed721",
+    "hyprwhichkey-src": "github:Juhan280/hyprwhichkey?rev=6f4408e456bbd6b33f43845d797b92407037ae74",
+    "import-tree": "github:vic/import-tree",
+    "inkling-ud-q3_k_xl": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q3_K_XL.gguf",
+    "inkling-ud-q4_k_xl": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q4_K_XL.gguf",
+    "inputplumber-axis-patch": "path:./modules/hosts/rogdesktop/_inputplumber-axis-direction.patch",
+    "k2-horizon-7b-abliterated-gguf": "https://huggingface.co/candor-lab/K2-Horizon-7B-Candor-Uncensored-GGUF/resolve/684d33f62676e57731acf15f03a9cf9601b6a890/K2-Horizon-7B-Candor-Uncensored-Q4_K_M.gguf",
+    "k2-horizon-7b-chat-template": "https://huggingface.co/Avicennasis/K2-Horizon-7B-heretic/resolve/b364bdb85dca419c662cfa82bcdca75b592036b6/chat_template.jinja",
+    "k2-horizon-mova-36b-a4b-abliterated-gguf": "https://huggingface.co/mradermacher/K2-Horizon-MoVA-36B-A4B-uncensored-i1-GGUF/resolve/e1fd59b477893da19b714d8ba5a3a221aeb82e2c/K2-Horizon-MoVA-36B-A4B-uncensored.i1-Q4_K_M.gguf",
+    "llama-cpp-inkling-src": "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/llama.cpp-source-commit-189f431bf58f433d376d718c7788b1bf4467fa72.tar.gz",
+    "llama-cpp-k2-src": "github:ggml-org/llama.cpp?rev=8642541b255bfb5dc39cd351a178be09013a55d6",
+    "llm-agents": "github:numtide/llm-agents.nix",
+    "m365-attachment-reader-src": "github:dtvillafana/Outlook-Email-MCP?rev=7f1d7d286451d04daf61881ccbdbd6ffa7037a13",
+    "m365-tui": "github:dtvillafana/m365-tui",
+    "mcp-for-blender-src": "github:ahujasid/mcp-for-blender?rev=60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4",
+    "nix-index-database": "github:nix-community/nix-index-database",
+    "nix-on-droid": "github:nix-community/nix-on-droid",
+    "nixpkgs": "https://flakehub.com/f/NixOS/nixpkgs/0.2605.0",
+    "nixvim": "github:dtvillafana/nixvim",
+    "octoprint-filecheck-src": "github:OctoPrint/OctoPrint-FileCheck/2025.7.23",
+    "octoprint-firmwarecheck-src": "github:OctoPrint/OctoPrint-FirmwareCheck/2025.7.23",
+    "octoprint-malyan-connection-fix-src": "github:OctoPrint/OctoPrint-MalyanConnectionFix?rev=5a935585a396c129f061e8c43227707562079e05",
+    "octoprint-src": "github:OctoPrint/OctoPrint/1.11.8",
+    "opencomputeruse-linux-x86_64": "https://github.com/IAmJSD/OpenComputerUse/releases/download/{tag}/opencomputeruse-linux-x86_64",
+    "qwen3.5-9b-abliterated-blackwell-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf",
+    "qwen3.5-9b-abliterated-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+    "qwen3.5-9b-abliterated-mmproj": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf",
+    "qwen3.6-35b-a3b-abliterated-gguf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf",
+    "qwen3.6-35b-a3b-abliterated-mmproj": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/mmproj-model-f16.gguf",
+    "qwen3.8-27b-abliterated-blackwell-gguf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-IQ3_S.gguf",
+    "qwen3.8-27b-abliterated-gguf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf",
+    "qwen3.8-27b-abliterated-mmproj": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/mmproj-model-bf16.gguf",
+    "qwen3.8-27b-coder390-abliterated-gguf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-IQ3_S3.gguf",
+    "qwen3.8-27b-coder390-abliterated-mmproj": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/mmproj-model-bf16.gguf",
+    "rust-overlay": "github:oxalica/rust-overlay",
+    "scriberr-archive": "https://github.com/rishikanthc/Scriberr/releases/download/v1.2.0/Scriberr_Linux_x86_64.tar.gz",
+    "sheepit-client-jar": "https://www.sheepit-renderfarm.com/media/image/news/sheepit-client-7.26132.jar",
+    "sops-nix": "github:Mic92/sops-nix",
+    "tack": "github:manic-systems/tack?rev=9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "terminal-skills-src": "github:TerminalSkills/skills",
+    "treefmt-nix": "github:numtide/treefmt-nix",
+    "wayvnc-cursor-patch": "path:./modules/hosts/capcuDell/_vnc/wayvnc-overlay-cursor.patch",
+    "wrapper-modules": "github:BirdeeHub/nix-wrapper-modules",
+    "zoho-desk-mcp-server": "github:dtvillafana/zoho-desk-mcp-server"
+  },
+  "agent-deck-src": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "agent-deck",
+    "rev": "aa270d34f842044202eec1fc308f9dabfc6ac086",
+    "narHash": "sha256-lZw9rGZGe/aBti2adaMJiaWDCkanxXm5lOOGG8ZRdco=",
+    "lastModified": 1797118823,
+    "archive": {
+      "hash": "sha256-NlOddI28Rd/mKOCqR2ZUiECoKlK6KZAibBOFAZWqq8w=",
+      "outHash": "sha256-1ggj1QsZyzIupsJmbcOl52SDd6EHWSPAV9PWryvp1m0="
+    },
+    "public": true
+  },
+  "aiogram-src": {
+    "type": "github",
+    "owner": "aiogram",
+    "repo": "aiogram",
+    "rev": "97cfe79fa0ac9459d498bdb15cb7cb0530dbaac7",
+    "narHash": "sha256-bW21mt1Vs4nDHopvd/fW7okRVI124CntXOxv1QCFWaY=",
+    "lastModified": 1787702321,
+    "public": true
+  },
+  "browse-cli-src": {
+    "type": "github",
+    "owner": "anomalyco",
+    "repo": "browse",
+    "rev": "c36a3ed18e603d644bb3e9fc4b24d7fcd84678d8",
+    "narHash": "sha256-joyUyDQep4wmjAqonU5MGWB4EW7Jj/5DqSI1OF/0MhE=",
+    "lastModified": 1797192682,
+    "archive": {
+      "hash": "sha256-NwVtM9gciF2OwZMCwFetIX8LoJ9NezoY+dKzjf7TLw4=",
+      "outHash": "sha256-kade9aYrq78QfzIdG8XYUpxjp5vTR28I9hntnpav0Pk="
+    },
+    "public": true
+  },
+  "determinate": {
+    "type": "tarball",
+    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/0.1.461+rev-b609a4fe751b56bb8928093e935a9b85ef653722/01a261f6-2d58-7b93-a46e-de809eca38d4/source.tar.gz?rev=b609a4fe751b56bb8928093e935a9b85ef653722&revCount=461",
+    "narHash": "sha256-5raN1WPx52c+KVwnaqNwMpljzISYc3srtbtCV/D/Etk=",
+    "lastModified": 1796939854
+  },
+  "dms-greeter-patch": {
+    "type": "path",
+    "path": "../packages/dms-greeter-capcuDell.patch"
+  },
+  "evdi-src": {
+    "type": "github",
+    "owner": "DisplayLink",
+    "repo": "evdi",
+    "rev": "2713cd41932f2bd8697953a205862a68a966b5ba",
+    "narHash": "sha256-CXF7PvmrPjjNoWXbWxEkFE/Sw4bO6YqDplPwF/OxhB0=",
+    "lastModified": 1782380041,
+    "public": true
+  },
+  "excise-deb": {
+    "type": "fixed",
+    "url": "https://github.com/marctjones/excise/releases/download/v3.9.1/excise_3.9.1_amd64.deb",
+    "sha256": "sha256-kQS2HrI/FESUBZBqFmw+3mRO2fOh7etlqaHp/zBDT6g=",
+    "unpack": "file"
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
+    "public": true
+  },
+  "gopass-patch": {
+    "type": "path",
+    "path": "../modules/hm-features/gopass/no-decrypt-diffs.patch"
+  },
+  "hermes-agent": {
+    "type": "github",
+    "owner": "NousResearch",
+    "repo": "hermes-agent",
+    "rev": "08b86d163caedc53e3ac051a9b493c5ea152260b",
+    "narHash": "sha256-33PZqrs3bPznfOhxrKe56EbENkLFbxq8QSMOdgMb1Zs=",
+    "lastModified": 1797212963,
+    "public": true
+  },
+  "hermes-webui": {
+    "type": "github",
+    "owner": "nesquena",
+    "repo": "hermes-webui",
+    "rev": "8aae17505b30c052f5dee0882018e3422c23095b",
+    "narHash": "sha256-tWFrk1mGJcAFCq9Woz5Z0oyx8cntxs2NsC3P9lcUJPk=",
+    "lastModified": 1797212897,
+    "public": true
+  },
+  "hex": {
+    "type": "github",
+    "owner": "anomalyco",
+    "repo": "hex",
+    "rev": "a094b85ec4c998110280c619954d3488b85e3074",
+    "narHash": "sha256-/4dxuoqoRr4fEiaTaxFphZWHxhYPx4L/u0IcfxfQIyE=",
+    "lastModified": 1797201634,
+    "public": true
+  },
+  "hokum": {
+    "type": "github",
+    "owner": "anomalyco",
+    "repo": "hokum",
+    "rev": "e2e31b146792da21b9c6c691703433a6d2d72bbe",
+    "narHash": "sha256-sEyAtBmHE2OkkRP0qU/eg2QwTCiuyEWasGQQVP6Pn6A=",
+    "lastModified": 1794283352,
+    "public": true
+  },
+  "hokum-rune-src": {
+    "type": "github",
+    "owner": "anomalyco",
+    "repo": "rune",
+    "rev": "761490e922fc472b153215ee879500ec2a6a53fa",
+    "narHash": "sha256-Vgn+0UHRZplR8AU1+BB5gkcLeFRIXcObKjRPwOfQTJY=",
+    "lastModified": 1793573363,
+    "public": true
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+    "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
+    "lastModified": 1796054176,
+    "public": true
+  },
+  "hyprland-vnc-patch": {
+    "type": "path",
+    "path": "../modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch"
+  },
+  "hyprmon-src": {
+    "type": "github",
+    "owner": "erans",
+    "repo": "hyprmon",
+    "rev": "43f06d7e6d144df2d200914fdc695d74f11ed721",
+    "narHash": "sha256-D4g/32DQ6u+n5jhoNiSL36wmw84QrqOif7jtewHBWEs=",
+    "lastModified": 1781064849,
+    "public": true
+  },
+  "hyprwhichkey-src": {
+    "type": "github",
+    "owner": "Juhan280",
+    "repo": "hyprwhichkey",
+    "rev": "6f4408e456bbd6b33f43845d797b92407037ae74",
+    "narHash": "sha256-lr7pPRQ5dyzSKytFdnHs9WfH+6+VxAr/sWMLAK6965w=",
+    "lastModified": 1746461075,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/agyl6nx201rzna3ysz7mymnw2j21c65g-source",
+      "narHash": "sha256-3pbw/i1o5nJZRQJRTjWgNj+9E7fqsWegL02aPI9zjqI=",
+      "lastModified": 1746461075,
+      "patches": [
+        {
+          "source": "../packages/hyprwhichkey-held.patch",
+          "file": "../packages/hyprwhichkey-held.patch",
+          "sha256": "7e97fa152a7a4d4692081582e34a80aef41642a003e639b51ade289422b12899"
+        }
+      ],
+      "diff": "e50cc5d0a546629c7f3b4b1cdf64744aeae8790beed790bc3014c5cc7e8748c2"
+    }
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "vic",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110,
+    "public": true
+  },
+  "inkling-ud-q3_k_xl": {
+    "type": "fixed",
+    "url": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q3_K_XL.gguf",
+    "sha256": "sha256-zP4lpkmyLiRQ1NXKLirZxHebKGNF9r8ffMTp4S/hU2A=",
+    "unpack": "file"
+  },
+  "inkling-ud-q4_k_xl": {
+    "type": "fixed",
+    "url": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q4_K_XL.gguf",
+    "sha256": "sha256-e1nrjBH76soN3pMgiqoclJqmavrhS74xTqbwRWX9XPA=",
+    "unpack": "file"
+  },
+  "inputplumber-axis-patch": {
+    "type": "path",
+    "path": "../modules/hosts/rogdesktop/_inputplumber-axis-direction.patch"
+  },
+  "k2-horizon-7b-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/candor-lab/K2-Horizon-7B-Candor-Uncensored-GGUF/resolve/684d33f62676e57731acf15f03a9cf9601b6a890/K2-Horizon-7B-Candor-Uncensored-Q4_K_M.gguf",
+    "sha256": "sha256-9G4/bhWzsEt3jGReiTMabDTAthMKRecPBPSDvMmGMi8=",
+    "unpack": "file"
+  },
+  "k2-horizon-7b-chat-template": {
+    "type": "fixed",
+    "url": "https://huggingface.co/Avicennasis/K2-Horizon-7B-heretic/resolve/b364bdb85dca419c662cfa82bcdca75b592036b6/chat_template.jinja",
+    "sha256": "sha256-qJLNCwGVWZ8oOoxwZ4dSDZpnR2QO+y9N7EFEsKu2JZA=",
+    "unpack": "file"
+  },
+  "k2-horizon-mova-36b-a4b-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/mradermacher/K2-Horizon-MoVA-36B-A4B-uncensored-i1-GGUF/resolve/e1fd59b477893da19b714d8ba5a3a221aeb82e2c/K2-Horizon-MoVA-36B-A4B-uncensored.i1-Q4_K_M.gguf",
+    "sha256": "sha256-Jkx0Kdn/vShCxd0tpr0Y2fOUi44BDzx9xHdh6gB35ZE=",
+    "unpack": "file"
+  },
+  "llama-cpp-inkling-src": {
+    "type": "tarball",
+    "url": "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/llama.cpp-source-commit-189f431bf58f433d376d718c7788b1bf4467fa72.tar.gz",
+    "narHash": "sha256-xwJ6HicNHeJbgQX65rA7+UVtMl4dj40KgJBCfE+WnqM=",
+    "lastModified": 1795439161
+  },
+  "llama-cpp-k2-src": {
+    "type": "github",
+    "owner": "ggml-org",
+    "repo": "llama.cpp",
+    "rev": "8642541b255bfb5dc39cd351a178be09013a55d6",
+    "narHash": "sha256-WQAtD8Hos6fEtgPQId7nZiLGyP4asAMKJYEXZid1nqc=",
+    "lastModified": 1793187038,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/5vamrabqbvah1s6q8l93z4fgykrg6plm-source",
+      "narHash": "sha256-u5vjXB5RUDRIFg20cWnDXJi2QXoubwKUJkap6ujYcRo=",
+      "lastModified": 1793187038,
+      "patches": [
+        {
+          "source": "../packages/llama-cpp-k2-parser-fix.patch",
+          "file": "../packages/llama-cpp-k2-parser-fix.patch",
+          "sha256": "8c5cfb18702bdb51e37133ba5ebcafd094c38520e5c410f2b142b694ae95cd3d"
+        }
+      ],
+      "diff": "bf21c66859c0b88fdd4bf7e35e8ff54880780b5b7db61dfa21cfde0bc6ad2420"
+    }
+  },
+  "llm-agents": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "llm-agents.nix",
+    "rev": "74eb504725e496cc94f6b8d9092ec09bda4a009e",
+    "narHash": "sha256-UImoV5FV4aukterQMq4jKYE2kC90qw8UqGq39qScArc=",
+    "lastModified": 1797151152,
+    "public": true
+  },
+  "m365-attachment-reader-src": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "Outlook-Email-MCP",
+    "rev": "7f1d7d286451d04daf61881ccbdbd6ffa7037a13",
+    "narHash": "sha256-o4tZsGBsInzHTTyQD/nCPWJ3Z9qPTZqybMfxI89QwiA=",
+    "lastModified": 1790791255,
+    "public": true
+  },
+  "m365-tui": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "m365-tui",
+    "rev": "5cbbfc3171add254752ae90e3e2cb224daea5604",
+    "narHash": "sha256-xOzeDciLwDxBotrRU3a4VYPrN1HMuJ+FbqGJvuDMNCI=",
+    "lastModified": 1792598799,
+    "public": true
+  },
+  "mcp-for-blender-src": {
+    "type": "github",
+    "owner": "ahujasid",
+    "repo": "mcp-for-blender",
+    "rev": "60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4",
+    "narHash": "sha256-GFKE8+PU9+BnuMPK03UpCIfEB6aJjCaDw9d6S42NWc4=",
+    "lastModified": 1790750363,
+    "public": true
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
+    "public": true
+  },
+  "nix-on-droid": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-on-droid",
+    "rev": "3264519d7df25f82e716e83607acf5e61f89b1ea",
+    "narHash": "sha256-V6bt1fv+nKIfg/lHPHC9rbV2yk2I3vOyOEibU3JgUCo=",
+    "lastModified": 1793008205,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1020176+rev-d80303f81960ce9fb2a936d5346dc2d84b847b6f/01a26b55-1c2e-7973-a7aa-73f1c9eaa1f0/source.tar.gz?rev=d80303f81960ce9fb2a936d5346dc2d84b847b6f&revCount=1020176",
+    "narHash": "sha256-qKfKNbrQdLlr6oLhAnLBy0DauTxLahtUDAolnDLX+2s=",
+    "lastModified": 1797097071
+  },
+  "nixvim": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "nixvim",
+    "rev": "8cd8ba379ac249fd74780d8a5d65f4ac41390348",
+    "narHash": "sha256-EVpdT9lkJEmeO+8qhzQQGxEZb0PfHhFwFvc9P8pE1/c=",
+    "lastModified": 1795123655,
+    "public": true
+  },
+  "octoprint-filecheck-src": {
+    "type": "github",
+    "owner": "OctoPrint",
+    "repo": "OctoPrint-FileCheck",
+    "rev": "8bac7a3e474b954340369dbe2fbb4dc0276719c8",
+    "narHash": "sha256-Y3JVfbe+bZz2t65OqdjvVVqTSa0VUPoCaxvE+zQ+Qts=",
+    "lastModified": 1753256594,
+    "public": true
+  },
+  "octoprint-firmwarecheck-src": {
+    "type": "github",
+    "owner": "OctoPrint",
+    "repo": "OctoPrint-FirmwareCheck",
+    "rev": "940e44f328f547835dc210f725bfb939d9f77e2c",
+    "narHash": "sha256-QPchpyeotB5IKbfES74CJlhw3sz8Q1df/+n5dpbrHSs=",
+    "lastModified": 1753256587,
+    "public": true
+  },
+  "octoprint-malyan-connection-fix-src": {
+    "type": "github",
+    "owner": "OctoPrint",
+    "repo": "OctoPrint-MalyanConnectionFix",
+    "rev": "5a935585a396c129f061e8c43227707562079e05",
+    "narHash": "sha256-21kl+YyUiM7HND/aRF8IrR0MVRFZ1ZlthHeGnHBCnaE=",
+    "lastModified": 1655974323,
+    "public": true
+  },
+  "octoprint-src": {
+    "type": "github",
+    "owner": "OctoPrint",
+    "repo": "OctoPrint",
+    "rev": "42be7409d4820431043da48ece30014e26b47073",
+    "narHash": "sha256-1hdL9UH7i/G4Bbe+hXlvSr1v3Hvc657uN+5KC37rmLA=",
+    "lastModified": 1782199299,
+    "public": true
+  },
+  "opencomputeruse-linux-x86_64": {
+    "type": "fixed",
+    "url": "https://github.com/IAmJSD/OpenComputerUse/releases/download/v0.11.1/opencomputeruse-linux-x86_64",
+    "sha256": "sha256-rAN8HflQFPCZon+xp8BwsbsYnyKrHj14JubDtkVTGAE=",
+    "unpack": "file",
+    "tag": "v0.11.1",
+    "version": "0.11.1"
+  },
+  "qwen3.5-9b-abliterated-blackwell-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf",
+    "sha256": "sha256-xX713Fbq2H8FToCMFOTtvUvmCzoycXzDjqVOkNwpbSw=",
+    "unpack": "file"
+  },
+  "qwen3.5-9b-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+    "sha256": "sha256-6hhY703Etki427RGEpYqAzPpRQYN0FRawPKNfEQW5LM=",
+    "unpack": "file"
+  },
+  "qwen3.5-9b-abliterated-mmproj": {
+    "type": "fixed",
+    "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf",
+    "sha256": "sha256-VvB/9C/JqyT8Bqk9zlpI+y2+CL/xocblGdUK9FCCAUg=",
+    "unpack": "file"
+  },
+  "qwen3.6-35b-a3b-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf",
+    "sha256": "sha256-Y7da+0to/GEFnHgRW1gANwdN6IFG4HYvSklggeQQz4E=",
+    "unpack": "file"
+  },
+  "qwen3.6-35b-a3b-abliterated-mmproj": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/mmproj-model-f16.gguf",
+    "sha256": "sha256-QVeN74Hb/VwZPztGM/mrRePIXxFkQtayAlRkCC8gHW0=",
+    "unpack": "file"
+  },
+  "qwen3.8-27b-abliterated-blackwell-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-IQ3_S.gguf",
+    "sha256": "sha256-0Oqh6Q52MN6M769SUQ64kTx2+F2gGG2PhaRiqmpAGSw=",
+    "unpack": "file"
+  },
+  "qwen3.8-27b-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf",
+    "sha256": "sha256-DHz+MGBJNIW7mmpRGViXsMHTR6SZKSBq25pSFwGD6gM=",
+    "unpack": "file"
+  },
+  "qwen3.8-27b-abliterated-mmproj": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/mmproj-model-bf16.gguf",
+    "sha256": "sha256-yaCQZGg2IL6j07/tXURi4al6fS//flBF1oYqCoXutbU=",
+    "unpack": "file"
+  },
+  "qwen3.8-27b-coder390-abliterated-gguf": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-IQ3_S3.gguf",
+    "sha256": "sha256-8iVMpw/z06AxmguNQSG2qU1xSOSpXOYBZB7XhxlEOKg=",
+    "unpack": "file"
+  },
+  "qwen3.8-27b-coder390-abliterated-mmproj": {
+    "type": "fixed",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/mmproj-model-bf16.gguf",
+    "sha256": "sha256-spEFu2csrtBvCYmX5kSi1JfuDk9KiQEYaMXihCT+/pk=",
+    "unpack": "file"
+  },
+  "rust-overlay": {
+    "type": "github",
+    "owner": "oxalica",
+    "repo": "rust-overlay",
+    "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
+    "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
+    "lastModified": 1797176844,
+    "public": true
+  },
+  "scriberr-archive": {
+    "type": "fixed",
+    "url": "https://github.com/rishikanthc/Scriberr/releases/download/v1.2.0/Scriberr_Linux_x86_64.tar.gz",
+    "sha256": "sha256-xfaD4df2DaKR8LbSWEWqz2z3ZM1Gjwusa6QZSs72X1g=",
+    "unpack": "file"
+  },
+  "sheepit-client-jar": {
+    "type": "fixed",
+    "url": "https://www.sheepit-renderfarm.com/media/image/news/sheepit-client-7.26132.jar",
+    "sha256": "sha256-LPtsdFXHI7Hbkis40zCw2deDH42yfK6IPrU1eWDRwAc=",
+    "unpack": "file"
+  },
+  "sops-nix": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "sops-nix",
+    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+    "lastModified": 1796436265,
+    "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
+    "lastModified": 1796864130,
+    "public": true
+  },
+  "terminal-skills-src": {
+    "type": "github",
+    "owner": "TerminalSkills",
+    "repo": "skills",
+    "rev": "7e76370418c652bea0e656b351cdc1644b446fee",
+    "narHash": "sha256-BoxfnN4UxhMT+0kfWvZO+5945+RUdkUjCSavODgv914=",
+    "lastModified": 1797076067,
+    "archive": {
+      "hash": "sha256-MD5HQrjCG3RyYMBViDsEiTc6BgXSNDIi/eJZkEN70ms=",
+      "outHash": "sha256-9zMrg5eN1h8czgLA/r2bk8Hn0OVMYEmZ3kqarbjLNk8="
+    },
+    "public": true
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579,
+    "public": true
+  },
+  "wayvnc-cursor-patch": {
+    "type": "path",
+    "path": "../modules/hosts/capcuDell/_vnc/wayvnc-overlay-cursor.patch"
+  },
+  "wrapper-modules": {
+    "type": "github",
+    "owner": "BirdeeHub",
+    "repo": "nix-wrapper-modules",
+    "rev": "7883c429e1e74337a9c7ff6b6faf417064b4b89e",
+    "narHash": "sha256-CDnqy7SmyAzZdzgSt9Bud0O9ISxVJtiyAtX33EpET0k=",
+    "lastModified": 1797199512,
+    "public": true
+  },
+  "zoho-desk-mcp-server": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "zoho-desk-mcp-server",
+    "rev": "e7213e0feb1fef72c038cd66507f6b0b51cf2109",
+    "narHash": "sha256-gQyC22K8mqb5zssA3DF57bKAGw5wwmOwWGHy1n/oprE=",
+    "lastModified": 1790101329,
+    "public": true
+  }
+}

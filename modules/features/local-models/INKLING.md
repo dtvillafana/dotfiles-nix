@@ -10,7 +10,7 @@ bootstrap rogdesktop configurations include it.
   revision `ce0157864e970352f6ba33e8a781446b9b26ec99`, `UD-Q3_K_XL`
   (13,631,778,016 bytes). The host profile pins its SHA-256.
 - Runtime: Unsloth `b12649-mix-c7059d6`, merged tree
-  `189f431bf58f433d376d718c7788b1bf4467fa72`, pinned by `flake.lock`.
+  `189f431bf58f433d376d718c7788b1bf4467fa72`, pinned by `.tack/pins.lock.json`.
   **Use the merged source release asset, not GitHub's source archive for the
   tag.** The latter lacks the additional Inkling implementation.
 - CUDA 12, SM 6.1, CPU architecture dispatch, API-only build (no npm/downloaded

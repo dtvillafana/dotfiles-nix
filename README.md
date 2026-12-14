@@ -29,6 +29,21 @@ sudo nixos-rebuild switch --flake "github:dtvillafana/dotfiles-nix#nodename"
 
 For a local checkout, use `path:/home/vir/git-repos/dotfiles-nix` instead of the GitHub flake URL.
 
+## Updating Nix pins
+
+The repo's sources are declared in [`.tack/pins.toml`](.tack/pins.toml) and locked in
+`.tack/pins.lock.json`. From the repo root, run `tack look` to preview updates,
+`tack update` to update the pin set, or `tack update <pin> ...` to update selected
+pins. Before the first rebuild, use `nix run .#tack -- update <pin> ...` if Tack
+isn't on your path. Static downloads are frozen so routine updates skip them.
+To replace one, update its URL and run `tack update <pin> --accept`.
+OpenComputerUse follows the newest stable release tag during routine updates.
+
+For a changed source patch, run `tack update <source-pin>` and commit the updated
+lock and generated `.tack/diffs/` files with the patch. Nix builds those patched
+sources on demand. Patches against packages inherited from nixpkgs are tracked
+as local path pins and still apply in the package build.
+
 # Additional setup
 
 ## Hyprland desktop

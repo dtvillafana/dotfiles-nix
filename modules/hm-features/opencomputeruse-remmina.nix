@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.homeModules.opencomputeruse-remmina =
     {
@@ -14,12 +14,12 @@
         cp ${./_opencomputeruse-remmina.html} "$out/_opencomputeruse-remmina.html"
       '';
 
-      opencomputeruse = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+      opencomputeruseSource = inputs._meta.opencomputeruse-linux-x86_64;
+      opencomputeruse = pkgs.stdenvNoCC.mkDerivation {
         pname = "opencomputeruse";
-        version = "0.11.1";
+        inherit (opencomputeruseSource) version;
         src = pkgs.fetchurl {
-          url = "https://github.com/IAmJSD/OpenComputerUse/releases/download/v${finalAttrs.version}/opencomputeruse-linux-x86_64";
-          hash = "sha256-rAN8HflQFPCZon+xp8BwsbsYnyKrHj14JubDtkVTGAE=";
+          inherit (opencomputeruseSource) url sha256;
         };
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
         buildInputs = [
@@ -35,7 +35,7 @@
           runHook postInstall
         '';
         meta.mainProgram = "opencomputeruse";
-      });
+      };
 
       remminaClosure = pkgs.closureInfo { rootPaths = [ pkgs.remmina ]; };
       launchRemmina = pkgs.writeShellScript "remmina" ''

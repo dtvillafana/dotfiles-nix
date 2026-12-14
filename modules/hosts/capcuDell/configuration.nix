@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.nixosModules.capcuDellConfig =
     {
@@ -37,12 +37,7 @@
       };
       evdi = config.boot.kernelPackages.evdi.overrideAttrs {
         version = "1.15.0";
-        src = pkgs.fetchFromGitHub {
-          owner = "DisplayLink";
-          repo = "evdi";
-          tag = "v1.15.0";
-          hash = "sha256-CXF7PvmrPjjNoWXbWxEkFE/Sw4bO6YqDplPwF/OxhB0=";
-        };
+        src = inputs.evdi-src;
         prePatch = "";
       };
       # Office FortiGate FG100FTK22020085 MITMs Headscale. Trust that CA only
@@ -101,7 +96,7 @@
             # Patch src itself: dms-shell installs QML directly from src.
             src = pkgs.applyPatches {
               src = old.src;
-              patches = [ ../../../packages/dms-greeter-capcuDell.patch ];
+              patches = [ inputs.dms-greeter-patch ];
             };
           });
         };

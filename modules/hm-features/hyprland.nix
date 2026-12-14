@@ -24,7 +24,7 @@
         exec ${lib.getExe hyprmon} "$@"
       '';
       hyprwhichkey = pkgs.callPackage ../../packages/hyprwhichkey.nix {
-        inherit (inputs) hyprwhichkey-src;
+        inherit ((import ../../.tack { inherit pkgs; })._patched) hyprwhichkey-src;
       };
       desktopAction = pkgs.writeShellApplication {
         name = "hypr-desktop-action";

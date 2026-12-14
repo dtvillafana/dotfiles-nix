@@ -1,0 +1,279 @@
+# Update with tack update [pin ...]. Commit this file and pins.lock.json together.
+# Static downloads are frozen so routine updates don't redownload binaries or model weights.
+
+[inputs.agent-deck-src]
+url = "github:dtvillafana/agent-deck/main"
+type = "fetch"
+
+[inputs.aiogram-src]
+url = "github:aiogram/aiogram/v3.31.0"
+type = "fetch"
+
+[inputs.browse-cli-src]
+url = "github:anomalyco/browse"
+type = "fetch"
+
+[inputs.determinate]
+url = "https://flakehub.com/f/DeterminateSystems/determinate/0.1"
+
+# Nixpkgs-owned packages keep their normal patch phases; Tack tracks the local files.
+[inputs.dms-greeter-patch]
+url = "path:./packages/dms-greeter-capcuDell.patch"
+type = "fetch"
+
+[inputs.evdi-src]
+url = "github:DisplayLink/evdi/v1.15.0"
+type = "fetch"
+
+[inputs.excise-deb]
+url = "https://github.com/marctjones/excise/releases/download/v3.9.1/excise_3.9.1_amd64.deb"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.gopass-patch]
+url = "path:./modules/hm-features/gopass/no-decrypt-diffs.patch"
+type = "fetch"
+
+[inputs.hermes-agent]
+url = "github:NousResearch/hermes-agent"
+
+[inputs.hermes-webui]
+url = "github:nesquena/hermes-webui"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hex]
+url = "github:anomalyco/hex"
+follows = { home-manager = "home-manager", nixpkgs = "nixpkgs" }
+
+[inputs.hokum]
+url = "github:anomalyco/hokum"
+
+# Hokum still uses press_activation_token, removed in the next Rune commit.
+[inputs.hokum-rune-src]
+url = "github:anomalyco/rune?rev=761490e922fc472b153215ee879500ec2a6a53fa"
+type = "fetch"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager/release-26.05"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hyprland-vnc-patch]
+url = "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch"
+type = "fetch"
+
+# Backport Lua monitor support to the packaged release.
+[inputs.hyprmon-src]
+url = "github:erans/hyprmon?rev=43f06d7e6d144df2d200914fdc695d74f11ed721"
+type = "fetch"
+
+[inputs.hyprwhichkey-src]
+url = "github:Juhan280/hyprwhichkey?rev=6f4408e456bbd6b33f43845d797b92407037ae74"
+type = "fetch"
+patches = ["../packages/hyprwhichkey-held.patch"]
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.inkling-ud-q3_k_xl]
+url = "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q3_K_XL.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.inkling-ud-q4_k_xl]
+url = "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q4_K_XL.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.inputplumber-axis-patch]
+url = "path:./modules/hosts/rogdesktop/_inputplumber-axis-direction.patch"
+type = "fetch"
+
+[inputs.k2-horizon-7b-abliterated-gguf]
+url = "https://huggingface.co/candor-lab/K2-Horizon-7B-Candor-Uncensored-GGUF/resolve/684d33f62676e57731acf15f03a9cf9601b6a890/K2-Horizon-7B-Candor-Uncensored-Q4_K_M.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+# Retain the full tool template; the GGUF's replacement drops tool definitions.
+[inputs.k2-horizon-7b-chat-template]
+url = "https://huggingface.co/Avicennasis/K2-Horizon-7B-heretic/resolve/b364bdb85dca419c662cfa82bcdca75b592036b6/chat_template.jinja"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.k2-horizon-mova-36b-a4b-abliterated-gguf]
+url = "https://huggingface.co/mradermacher/K2-Horizon-MoVA-36B-A4B-uncensored-i1-GGUF/resolve/e1fd59b477893da19b714d8ba5a3a221aeb82e2c/K2-Horizon-MoVA-36B-A4B-uncensored.i1-Q4_K_M.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+# Use the merged Inkling release tree, not the tag’s unmerged upstream source.
+[inputs.llama-cpp-inkling-src]
+url = "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/llama.cpp-source-commit-189f431bf58f433d376d718c7788b1bf4467fa72.tar.gz"
+type = "fetch"
+
+# Stable v0.8.0; PR #30335 is vendored because the original commit patch disappeared.
+[inputs.llama-cpp-k2-src]
+url = "github:ggml-org/llama.cpp?rev=8642541b255bfb5dc39cd351a178be09013a55d6"
+type = "fetch"
+patches = ["../packages/llama-cpp-k2-parser-fix.patch"]
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+
+[inputs.m365-attachment-reader-src]
+url = "github:dtvillafana/Outlook-Email-MCP?rev=7f1d7d286451d04daf61881ccbdbd6ffa7037a13"
+type = "fetch"
+
+[inputs.m365-tui]
+url = "github:dtvillafana/m365-tui"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.mcp-for-blender-src]
+url = "github:ahujasid/mcp-for-blender?rev=60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4"
+type = "fetch"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nix-on-droid]
+url = "github:nix-community/nix-on-droid"
+follows = { home-manager = "home-manager", nixpkgs = "nixpkgs" }
+
+[inputs.nixpkgs]
+url = "https://flakehub.com/f/NixOS/nixpkgs/0.2605.0"
+
+[inputs.nixvim]
+url = "github:dtvillafana/nixvim"
+follows = { flake-parts = "flake-parts", llm-agents = "llm-agents", nixpkgs = "nixpkgs" }
+
+[inputs.octoprint-filecheck-src]
+url = "github:OctoPrint/OctoPrint-FileCheck/2025.7.23"
+type = "fetch"
+
+[inputs.octoprint-firmwarecheck-src]
+url = "github:OctoPrint/OctoPrint-FirmwareCheck/2025.7.23"
+type = "fetch"
+
+[inputs.octoprint-malyan-connection-fix-src]
+url = "github:OctoPrint/OctoPrint-MalyanConnectionFix?rev=5a935585a396c129f061e8c43227707562079e05"
+type = "fetch"
+
+[inputs.octoprint-src]
+url = "github:OctoPrint/OctoPrint/1.11.8"
+type = "fetch"
+
+[inputs.opencomputeruse-linux-x86_64]
+url = "https://github.com/IAmJSD/OpenComputerUse/releases/download/{tag}/opencomputeruse-linux-x86_64"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+
+[inputs."qwen3.5-9b-abliterated-blackwell-gguf"]
+url = "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.5-9b-abliterated-gguf"]
+url = "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.5-9b-abliterated-mmproj"]
+url = "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.6-35b-a3b-abliterated-gguf"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.6-35b-a3b-abliterated-mmproj"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/resolve/acd5abe0c5ebd064f3863ca7d4bba2d924ec6544/mmproj-model-f16.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.8-27b-abliterated-blackwell-gguf"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-IQ3_S.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.8-27b-abliterated-gguf"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.8-27b-abliterated-mmproj"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/1c69098e9c32db6dc06fc48f1d6cc75ad07da89e/mmproj-model-bf16.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.8-27b-coder390-abliterated-gguf"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-IQ3_S3.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs."qwen3.8-27b-coder390-abliterated-mmproj"]
+url = "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF/resolve/a0b17c71d9943529aefe88b83f494bf01c6b4d68/mmproj-model-bf16.gguf"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.rust-overlay]
+url = "github:oxalica/rust-overlay"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.scriberr-archive]
+url = "https://github.com/rishikanthc/Scriberr/releases/download/v1.2.0/Scriberr_Linux_x86_64.tar.gz"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.sheepit-client-jar]
+url = "https://www.sheepit-renderfarm.com/media/image/news/sheepit-client-7.26132.jar"
+type = "fixed"
+unpack = "file"
+frozen = true
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tack]
+# Includes the resolver fix for nested flake follows used by Nixvim.
+url = "github:manic-systems/tack?rev=9402a3b42d9638ab71c08a074e4755730ecb7a61"
+
+[inputs.terminal-skills-src]
+url = "github:TerminalSkills/skills"
+type = "fetch"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+
+[inputs.wayvnc-cursor-patch]
+url = "path:./modules/hosts/capcuDell/_vnc/wayvnc-overlay-cursor.patch"
+type = "fetch"
+
+[inputs.wrapper-modules]
+url = "github:BirdeeHub/nix-wrapper-modules"
+
+[inputs.zoho-desk-mcp-server]
+url = "github:dtvillafana/zoho-desk-mcp-server"
+follows = { nixpkgs = "nixpkgs" }

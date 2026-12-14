@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.homeModules.gopass =
     {
@@ -10,7 +10,7 @@
     {
       home.packages = [
         (pkgs.gopass.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./gopass/no-decrypt-diffs.patch ];
+          patches = (old.patches or [ ]) ++ [ inputs.gopass-patch ];
         }))
       ];
 

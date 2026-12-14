@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.homeModules.capcuDellMonitors =
     { lib, ... }:
@@ -15,10 +15,10 @@
     nixpkgs.overlays = [
       (_final: prev: {
         hyprland = prev.hyprland.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./_vnc/hyprland-absolute-pointer-frame.patch ];
+          patches = (old.patches or [ ]) ++ [ inputs.hyprland-vnc-patch ];
         });
         wayvnc = prev.wayvnc.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./_vnc/wayvnc-overlay-cursor.patch ];
+          patches = (old.patches or [ ]) ++ [ inputs.wayvnc-cursor-patch ];
         });
       })
     ];

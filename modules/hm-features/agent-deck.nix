@@ -33,15 +33,10 @@
       # aiogram matches agent-deck's bridgePythonPins.
       bridgePython = pkgs.python3.withPackages (p: [
         p.toml
-        (p.aiogram.overridePythonAttrs (old: rec {
+        (p.aiogram.overridePythonAttrs {
           version = "3.31.0";
-          src = pkgs.fetchFromGitHub {
-            owner = "aiogram";
-            repo = "aiogram";
-            tag = "v${version}";
-            hash = "sha256-bW21mt1Vs4nDHopvd/fW7okRVI124CntXOxv1QCFWaY=";
-          };
-        }))
+          src = inputs.aiogram-src;
+        })
       ]);
       configPath = lib.escapeShellArg "${config.xdg.configHome}/agent-deck/config.toml";
       legacyConfigPath = lib.escapeShellArg "${config.home.homeDirectory}/.agent-deck/config.toml";
@@ -79,7 +74,7 @@
       agentDeck = llm-agents.packages.${system}.agent-deck.overrideAttrs (old: rec {
         version = "${old.version}-fork";
         src = inputs.agent-deck-src;
-        vendorHash = "sha256-Y8/un4ndDtfy95AQrZnANVTzrI03pmAlemCv2iEVoV0=";
+        vendorHash = "sha256-S1WNs9anzzmGGMnlv8T98cB2CgTwQY+YmRWle/Js4NE=";
         doCheck = false;
         ldflags = map (builtins.replaceStrings [ old.version ] [ version ]) old.ldflags;
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];

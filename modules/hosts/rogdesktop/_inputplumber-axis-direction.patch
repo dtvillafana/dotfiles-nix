@@ -1,0 +1,34 @@
+diff --git a/src/input/event/evdev/translator.rs b/src/input/event/evdev/translator.rs
+index f52a018..46e553f 100644
+--- a/src/input/event/evdev/translator.rs
++++ b/src/input/event/evdev/translator.rs
+@@ -236 +236,5 @@ impl EventTranslator {
+-            if let Some(direction) = evdev_config.axis_direction.as_ref() {
++            if let Some(direction) = evdev_config
++                .axis_direction
++                .as_ref()
++                .filter(|_| event.event_type() == evdev::EventType::ABSOLUTE)
++            {
+@@ -254 +258,12 @@ impl EventTranslator {
+-            let value = self.get_input_value(event, &evdev_config.value_type);
++            let mut value = self.get_input_value(event, &evdev_config.value_type);
++            if event.event_type() == evdev::EventType::KEY
++                && matches!(evdev_config.axis_direction, Some(AxisDirection::Negative))
++            {
++                value = match value {
++                    InputValue::Vector2 { x, y } => InputValue::Vector2 {
++                        x: x.map(|value| -value),
++                        y: y.map(|value| -value),
++                    },
++                    value => value,
++                };
++            }
+@@ -507 +522,7 @@ impl EventTranslator {
+-            ValueType::Button => normalize_unsigned_value(raw_value, info.minimum(), info.maximum()),
++            ValueType::Button => {
++                if info.minimum() < 0 {
++                    normalize_signed_value(raw_value, info.minimum(), info.maximum())
++                } else {
++                    normalize_unsigned_value(raw_value, info.minimum(), info.maximum())
++                }
++            }

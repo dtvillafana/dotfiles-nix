@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  source,
   buildFHSEnv,
 }:
 
@@ -12,8 +13,7 @@ let
     inherit version;
 
     src = fetchurl {
-      url = "https://github.com/rishikanthc/Scriberr/releases/download/v${version}/Scriberr_Linux_x86_64.tar.gz";
-      hash = "sha256-xfaD4df2DaKR8LbSWEWqz2z3ZM1Gjwusa6QZSs72X1g=";
+      inherit (source) url sha256;
     };
 
     sourceRoot = ".";

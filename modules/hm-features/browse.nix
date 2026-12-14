@@ -2,10 +2,18 @@
 {
   perSystem =
     { pkgs, system, ... }:
+    let
+      # Browse's locked dependencies can require a newer Rust than stable nixpkgs provides.
+      rust = (pkgs.extend inputs.rust-overlay.overlays.default).rust-bin.stable.latest.default;
+    in
     {
       packages = pkgs.lib.optionalAttrs (system == "x86_64-linux") {
         browse = pkgs.callPackage ../../packages/browse.nix {
           inherit (inputs) browse-cli-src;
+          rustPlatform = pkgs.makeRustPlatform {
+            cargo = rust;
+            rustc = rust;
+          };
         };
       };
     };

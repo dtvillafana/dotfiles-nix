@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  source,
   autoPatchelfHook,
   buildFHSEnv,
   dejavu_fonts,
@@ -20,13 +21,12 @@
 }:
 
 let
-  unwrapped = stdenv.mkDerivation (finalAttrs: {
+  unwrapped = stdenv.mkDerivation {
     pname = "excise-unwrapped";
     version = "3.9.1";
 
     src = fetchurl {
-      url = "https://github.com/marctjones/excise/releases/download/v${finalAttrs.version}/excise_${finalAttrs.version}_amd64.deb";
-      hash = "sha256-kQS2HrI/FESUBZBqFmw+3mRO2fOh7etlqaHp/zBDT6g=";
+      inherit (source) url sha256;
     };
 
     nativeBuildInputs = [
@@ -57,7 +57,7 @@ let
 
       runHook postInstall
     '';
-  });
+  };
 in
 buildFHSEnv {
   name = "excise-gui";

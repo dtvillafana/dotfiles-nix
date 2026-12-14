@@ -104,7 +104,7 @@ Popularity does not establish quality or preserve the original model's AA score.
   bundled minimal chat template does not serialize tool definitions or honor
   reasoning-effort selection; its tool smoke test failed. The profile now selects
   the full template from the same abliterated source checkpoint, pinned as the
-  `k2-horizon-7b-chat-template` flake input. A private-worker text/tool/follow-up
+  `k2-horizon-7b-chat-template` Tack pin. A private-worker text/tool/follow-up
   test passed with this template, including parsed reasoning and actual tool calls.
   The inherited output cap is below upstream's recommended 32,768 output tokens.
 - Initial fitting loaded **23/37 GPU layers**, 3,228 MiB CUDA weights and
@@ -289,7 +289,8 @@ and **7.33 tok/s** with non-mapped loading. None reached 10 tok/s. At the larger
 The 7B medium-effort smoke reproduced the generic reasoning-closer mismatch:
 literal tool calls remained in `reasoning_content`. This matches upstream
 [issue #30246](https://github.com/ggml-org/llama.cpp/issues/30246). The runtime
-package now pins the unmerged [PR #30335](https://github.com/ggml-org/llama.cpp/pull/30335)
+package carries a [local copy](../../../packages/llama-cpp-k2-parser-fix.patch) of the
+[PR #30335](https://github.com/ggml-org/llama.cpp/pull/30335)
 fix at commit `406bd24fe19818796bbf4ceed4828ad2482f934a`, with its two parser
 regression tests. The patch accepts the generic `</ifm|think>` closer at medium/
 low effort without changing high-effort parsing. It applied cleanly to b11454;

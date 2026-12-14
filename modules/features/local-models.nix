@@ -21,35 +21,18 @@
       competingServices = [
         "llama-cpp.service"
       ];
+      modelPin = import ./local-models/_model-pin.nix inputs._meta;
       models = lib.recursiveUpdate {
-        "qwen3.8-27b-abliterated" = {
+        "qwen3.8-27b-abliterated" = modelPin "qwen3.8-27b-abliterated" // {
           name = "Qwen3.8 27B Abliterated (quality, CPU/GPU)";
-          repo = "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF";
-          revision = "1c69098e9c32db6dc06fc48f1d6cc75ad07da89e";
-          file = "Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf";
-          hash = "0c7cfe3060493485bb9a6a51195897b0c1d347a49929206adb9a52170183ea03";
-          projector = "mmproj-model-bf16.gguf";
-          projectorHash = "c9a09064683620bea3d3bfed5d4462e1a97a7d2fff7e5045d6862a0a85eeb5b5";
           moe = false;
         };
-        "qwen3.6-35b-a3b-abliterated" = {
+        "qwen3.6-35b-a3b-abliterated" = modelPin "qwen3.6-35b-a3b-abliterated" // {
           name = "Qwen3.6 35B-A3B Abliterated (MoE, RAM experts)";
-          repo = "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF";
-          revision = "acd5abe0c5ebd064f3863ca7d4bba2d924ec6544";
-          file = "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf";
-          hash = "63b75afb4b68fc61059c78115b580037074de88146e0762f4a496081e410cf81";
-          projector = "mmproj-model-f16.gguf";
-          projectorHash = "41578def81dbfd5c193f3b4633f9ab45e3c85f116442d6b2025464082f201d6d";
           moe = true;
         };
-        "qwen3.5-9b-abliterated" = {
+        "qwen3.5-9b-abliterated" = modelPin "qwen3.5-9b-abliterated" // {
           name = "Qwen3.5 9B Abliterated (interactive)";
-          repo = "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF";
-          revision = "9f646d7eda193ddf2348134f3bff3d49eed7a2c6";
-          file = "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf";
-          hash = "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3";
-          projector = "Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf";
-          projectorHash = "56f07ff42fc9ab24fc06a93dce5a48fb2dbe08bff1a1c6e519d50af450820148";
           moe = false;
         };
       } cfg.modelOverrides;

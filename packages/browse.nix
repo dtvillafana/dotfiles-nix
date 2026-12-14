@@ -13,7 +13,11 @@ rustPlatform.buildRustPackage {
   src = browse-cli-src;
   sourceRoot = "source/rust";
 
-  cargoLock.lockFile = "${browse-cli-src}/rust/Cargo.lock";
+  cargoLock = {
+    lockFile = "${browse-cli-src}/rust/Cargo.lock";
+    # Vendor Git dependencies at the exact commits in Browse's lockfile.
+    allowBuiltinFetchGit = true;
+  };
   nativeBuildInputs = [ makeWrapper ];
   # Upstream integration tests need a browser and a writable home directory.
   doCheck = false;

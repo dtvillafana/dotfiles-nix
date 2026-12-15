@@ -18,7 +18,7 @@
           "wasm-builtin"
           "parallel-eval"
         ];
-        max-jobs = "auto";
+        max-jobs = lib.mkDefault "auto";
         auto-optimise-store = true;
         http-connections = 50;
         connect-timeout = 5;

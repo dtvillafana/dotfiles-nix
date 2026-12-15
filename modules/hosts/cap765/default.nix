@@ -18,7 +18,16 @@ let
         self.nixosModules.virHome
         self.nixosModules.capcuHome
         self.nixosModules.protonMailCap765
-        { home-manager.users.capcu.imports = [ self.homeModules.opencomputeruse-remmina ]; }
+        {
+          home-manager.users.capcu.imports = [ self.homeModules.opencomputeruse-remmina ];
+
+          # Leave memory for the evaluator and desktop during large local builds.
+          nix.settings = {
+            max-jobs = 1;
+            cores = 4;
+          };
+          zramSwap.enable = true;
+        }
       ];
       specialArgs = {
         inherit secretsEnabled;

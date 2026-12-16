@@ -112,15 +112,14 @@
             model = {
               provider = "custom:local-models";
               base_url = localModelsProvider.settings.baseURL;
-              default = "qwen3.5-9b-abliterated";
-              context_length = localModelsProvider.models."qwen3.5-9b-abliterated".limit.context;
+              context_length = localModelsProvider.models.${agent.settings.model.default}.limit.context;
             };
             custom_providers = [
               {
                 name = "Local Models";
                 base_url = localModelsProvider.settings.baseURL;
                 api_key = "local-no-auth";
-                model = "qwen3.5-9b-abliterated";
+                model = agent.settings.model.default;
                 models = lib.mapAttrs (_: model: {
                   context_length = model.limit.context;
                 }) localModelsProvider.models;
@@ -202,6 +201,7 @@
 
       services.hermes-agent = lib.mkIf secretsEnabled {
         user = "capcu";
+        settings.model.default = "qwen4-35b-a3b-abliterated";
         workingDirectory = "/home/capcu";
         environmentFiles = [ config.sops.secrets."hermes-env-capcu".path ];
       };
@@ -236,6 +236,7 @@
 
       services.hermes-agent = lib.mkIf secretsEnabled {
         user = "vir";
+        settings.model.default = "qwen3.5-9b-abliterated";
         workingDirectory = "/home/vir/git-repos";
         environmentFiles = [ config.sops.secrets."hermes-env".path ];
         settings.terminal.cwd = "/home/vir/git-repos";

@@ -22,7 +22,7 @@
         "llama-cpp.service"
       ];
       modelPin = import ./local-models/_model-pin.nix inputs._meta;
-      models = lib.recursiveUpdate {
+      defaultModels = {
         "qwen3.8-27b-abliterated" = modelPin "qwen3.8-27b-abliterated" // {
           name = "Qwen3.8 27B Abliterated (quality, CPU/GPU)";
           moe = false;
@@ -35,7 +35,8 @@
           name = "Qwen3.5 9B Abliterated (interactive)";
           moe = false;
         };
-      } cfg.modelOverrides;
+      };
+      models = lib.recursiveUpdate cfg.baseModels cfg.modelOverrides;
       contextSizeFor =
         name: models.${name}.contextSize or (cfg.modelContextSizes.${name} or cfg.contextSize);
       fetch =
@@ -44,6 +45,14 @@
           url = "https://huggingface.co/${model.repo}/resolve/${model.revision}/${file}";
           sha256 = hash;
         };
+      # llama.cpp locates the remaining shards by number beside the first file.
+      # Separate fetchurl store paths have different hash prefixes.
+      modelPath =
+        id: model:
+        if model ? shards then
+          "${pkgs.linkFarm id (lib.mapAttrs (fetch model) model.shards)}/${model.file}"
+        else
+          toString (fetch model model.file model.hash);
       presets = pkgs.writeText "local-models.ini" (
         lib.generators.toINI { } (
           {
@@ -88,7 +97,7 @@
               flash-attn = model.flashAttention or cfg.flashAttention;
               cache-type-k = model.cacheTypeK or "f16";
               cache-type-v = model.cacheTypeV or "f16";
-              model = toString (fetch model model.file model.hash);
+              model = modelPath name model;
             }
             // (model.sampling or { })
             // lib.optionalAttrs (model ? projector) {
@@ -107,6 +116,10 @@
             }
             // lib.optionalAttrs (model ? tensorOverrides) {
               override-tensor = lib.concatStringsSep "," model.tensorOverrides;
+            }
+            // lib.optionalAttrs (model ? lazyMode) {
+              load-mode = "mmap";
+              lazy-mode = model.lazyMode;
             }
             // lib.optionalAttrs model.moe (
               let
@@ -161,6 +174,15 @@
           default = "off";
           description = "Flash attention policy for this GPU/runtime.";
         };
+        baseModels = lib.mkOption {
+          type = lib.types.attrsOf lib.types.attrs;
+          default = defaultModels;
+          description = ''
+            Host model catalog before overrides. For split GGUFs, file selects
+            the first shard and shards maps every relative filename to its SHA-256.
+            lazyMode enables on-demand reading of memory-mapped embeddings.
+          '';
+        };
         modelOverrides = lib.mkOption {
           type = lib.types.attrsOf lib.types.attrs;
           default = { };
@@ -191,7 +213,7 @@
       config = {
         # Historical conservative fallbacks; host profiles select measured
         # operating points. Agentic task quality is evaluated separately.
-        services.local-models.modelContextSizes = {
+        services.local-models.modelContextSizes = lib.filterAttrs (name: _: builtins.hasAttr name models) {
           "qwen3.5-9b-abliterated" = lib.mkDefault 30720;
           "qwen3.6-35b-a3b-abliterated" = lib.mkDefault 24576;
         };
@@ -218,6 +240,10 @@
         ++ lib.mapAttrsToList (id: model: {
           assertion = contextSizeFor id > 8192;
           message = "local-models model ${id} needs contextSize > 8192.";
+        }) models
+        ++ lib.mapAttrsToList (id: model: {
+          assertion = !(model ? shards) || builtins.hasAttr model.file model.shards;
+          message = "local-models model ${id} must include its first GGUF file in shards.";
         }) models;
 
         # Only the public socket starts at boot. The proxy starts the router on

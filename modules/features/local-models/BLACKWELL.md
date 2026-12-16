@@ -1,13 +1,48 @@
 # Local abliterated models on CapCUDell
 
-The normal and bootstrap CapCUDell hosts select `localModelsBlackwell`. This
-reuses the socket-activated Qwen router, not rogdesktop's Pascal placement
-settings. OpenCode's default model is unchanged. Hermes uses the same Qwen
-endpoint, defaulting to Qwen3.8 27B, with all four models registered in its
-`Local Models` custom provider. Context limits are tuned per model and shared
-with both clients rather than relying on the shared module's default.
+## Current catalog (2026-12-15)
 
-## Hardware and selection
+Both CapCUDell configurations select `localModelsBlackwell`. The three models
+share one CUDA 13 llama.cpp router at `http://127.0.0.1:18082/v1`, with one
+resident worker. Select `local-models/<ID>` in OpenCode, including for Inkling
+(formerly `local-inkling/` on port 18084). Hermes defaults to Qwen4 and lists
+all three under `Local Models`. The router uses an empty read-only model cache
+so that cached GGUFs cannot extend the catalog.
+
+| ID | GGUF source | Monthly downloads | Context | Estimated GPU MiB |
+| --- | --- | ---: | ---: | ---: |
+| `qwen4-35b-a3b-abliterated` | [AtomicChat AD-Q4_K_M](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) | 12,116,254 | 32,768 | 10,860 |
+| `qwen3.8-flash-next-abliterated` | [SC117 GSQ-RCO Q2_0](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF) | 3,512,526 | 32,768 | 10,303 |
+| `inkling-2-mini-abliterated` | [AtomicChat AD-Q4_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) | 5,069,782 | 114,688 | 12,652 |
+
+These were the highest-download abliterated GGUF repositories found per model.
+Hugging Face reports downloads by repository, not by quant file. The model cards
+describe the refusal-direction edits. Both Qwens use two adjacent shards, lazy
+memory-mapped embeddings, CPU vision projectors and 26/40 or 40/48 CPU expert
+blocks respectively. Inkling is text-only; its loop core (blocks 6–17) keeps
+experts on GPU. The pinned files total 123.73 GB including both projectors.
+
+The estimates sum model, context and compute memory from `llama-fit-params`
+using the GGUF headers. They exclude driver and desktop overhead. Earlier
+measurements of 35.0 and 19.4 decode tok/s used different Qwen weights;
+the historical Inkling tests below also used a different build. Verify the
+9 tok/s minimum on each sustained run and 1,536 MiB free VRAM after activation.
+
+```sh
+nix eval .#nixosConfigurations.capcuDell.config.system.build.toplevel.drvPath
+nix eval .#nixosConfigurations.capcuDellBootstrap.config.system.build.toplevel.drvPath
+# After switching:
+curl --fail http://127.0.0.1:18082/v1/models
+local-models-check
+local-models-bench --target 9 --runs 2 --tokens 768 --json "$HOME/.cache/blackwell-benchmark.json"
+```
+
+## Historical profiles and benchmarks (superseded)
+
+The following sections document the previous weights, model IDs, endpoints,
+commands and acceptance criteria for comparison.
+
+### Hardware and selection
 
 Observed on 2026-10-16: RTX PRO 2000 Blackwell, 16,311 MiB VRAM (306 MiB used at
 inspection), SM 12.0; Core Ultra 7 265K, 20 hybrid cores; 62 GiB usable RAM,
@@ -46,7 +81,7 @@ runtime dependencies. Artifacts have pinned revisions and SHA-256 hashes;
 Ollama downloads are not reused or deleted. No flake input update is needed.
 CUDA 12 and all placement defaults remain unchanged for rogdesktop.
 
-## Inkling 2 Mini Abliterated (2026-11-23)
+### Inkling 2 Mini Abliterated (2026-11-23)
 
 OpenCode model: `local-inkling/inkling-2-mini-abliterated`. The text-only
 Balanced UD-Q4_K_XL GGUF adds a 16.42 GiB download and uses a separate pinned
@@ -79,7 +114,7 @@ Prefer a smaller context if desktop load routinely grows during inference.
 
 Raw split and context measurements are in `~/.cache/inkling-split-20261123-*/`.
 
-## Evaluate and activate
+### Historical activation and checks
 
 Please evaluate both affected configurations before activating. The `path:`
 flake includes new files without staging them:
@@ -137,7 +172,7 @@ These repeated-text throughput tests are not a long-context retrieval or
 quality evaluation. Decode tok/s excludes prefill and model-loading time;
 long-input end-to-end throughput can be substantially lower.
 
-## Validated context limits (2026-10-16)
+### Validated context limits (2026-10-16)
 
 These are the largest tested passing contexts while retaining the intended
 VRAM reserve. Each was validated with two uncached near-capacity prompts and
@@ -155,7 +190,7 @@ The next tested increments failed: 47,104 for both 27B models, 253,952 for
 not decode-speed-limited**, with the existing 20 CPU-expert layers. These
 settings do not change quantization, expert placement, or cache precision.
 
-### Context sweep
+#### Context sweep
 
 Every context change was activated with `nr` on CapCUDell before inference.
 The sweep kept weights, quantization, F16 caches, CPU threads, expert
@@ -199,7 +234,7 @@ Raw timings, VRAM snapshots, and subsequent rebuild logs are retained in
 different prompts, desktop GPU load, vision, and concurrent clients can
 change the results; these are tested operating points, not universal maxima.
 
-## Tune against actual measurements
+### Historical tuning procedure
 
 Inspect model weight/cache/scratch allocations and free RAM. A nominal
 "all layers offloaded" message does not imply CPU-overridden experts are on GPU.

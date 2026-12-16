@@ -2,9 +2,15 @@
 let
   mkBraveForward =
     { user, host }:
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       name = "brave-${user}";
+      braveConfig = "${config.xdg.configHome}/BraveSoftware";
       remoteLaunch = ''
         config_home="''${CHROME_CONFIG_HOME:-''${XDG_CONFIG_HOME:-$HOME/.config}}"
         profile="''${CHROME_USER_DATA_DIR:-$config_home/BraveSoftware/Brave-Browser}"
@@ -46,6 +52,18 @@ let
       };
     in
     {
+      # Brave reads external extension manifests from the selected data directory.
+      home.file = lib.mkIf config.programs.brave.enable (
+        lib.listToAttrs (
+          map (
+            { id, ... }:
+            lib.nameValuePair "${braveConfig}/Brave-Browser-Waypipe/External Extensions/${id}.json" {
+              source = config.home.file."${braveConfig}/Brave-Browser/External Extensions/${id}.json".source;
+            }
+          ) config.programs.brave.extensions
+        )
+      );
+
       home.packages = [ toggle ];
       programs.zsh.shellAliases.${name} = lib.getExe toggle;
 

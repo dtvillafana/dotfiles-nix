@@ -273,6 +273,11 @@
           home.homeDirectory = "/home/capcu";
 
           wayvnc.port = lib.mkDefault 5900;
+          # Local only; vir's OpenCode server uses 4096 on shared hosts.
+          opencode.service = {
+            hostname = "127.0.0.1";
+            port = 4097;
+          };
 
           # Paths are rendered from sops into the Claude and OpenCode global configs.
           agentRuntimeSecrets = lib.mkIf secretsEnabled [

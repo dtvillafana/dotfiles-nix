@@ -171,6 +171,19 @@
         description = "MCP servers configured in OpenCode only.";
       };
 
+      options.opencode.service = {
+        hostname = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Address this user's OpenCode background server binds; null leaves the service configuration untouched.";
+        };
+        port = lib.mkOption {
+          type = lib.types.nullOr lib.types.port;
+          default = null;
+          description = "Port for this user's OpenCode background server, unique per user on a host; null leaves the service configuration untouched.";
+        };
+      };
+
       options.agentRuntimeSecrets = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [ ];
@@ -267,12 +280,27 @@
               };
             };
           };
-          home.activation.configureOpencodePassword = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-            opencode=${llm-agents.packages.${system}.opencode2}/bin/opencode2
-            if [ "$("$opencode" service get password)" != web ]; then
-              run "$opencode" service set password web
-            fi
-          '';
+          # Clients discover the server through per-user state, so ports can differ.
+          home.activation.configureOpencodeService = lib.hm.dag.entryAfter [ "writeBoundary" ] (
+            ''
+              opencode=${llm-agents.packages.${system}.opencode2}/bin/opencode2
+            ''
+            + lib.concatStrings (
+              lib.mapAttrsToList
+                (key: value: ''
+                  if [ "$("$opencode" service get ${key})" != ${lib.escapeShellArg value} ]; then
+                    run "$opencode" service set ${key} ${lib.escapeShellArg value}
+                  fi
+                '')
+                (
+                  lib.filterAttrs (_: value: value != null) {
+                    password = "web";
+                    inherit (config.opencode.service) hostname;
+                    port = lib.mapNullable toString config.opencode.service.port;
+                  }
+                )
+            )
+          );
           # Claude owns this mutable file. Merge only our server, after any
           # profile-specific MCP setup, preserving credentials and other servers.
           home.activation.configureClaudeNixosMcp =

@@ -160,6 +160,11 @@
 
           hyprland.vmWorkspaceName = "Games";
           wayvnc.port = lib.mkDefault 5902;
+          # Reachable from the network where the host firewall allows it.
+          opencode.service = {
+            hostname = "0.0.0.0";
+            port = 4096;
+          };
 
           home.packages = with pkgs; [
             (btop.override { cudaSupport = true; })

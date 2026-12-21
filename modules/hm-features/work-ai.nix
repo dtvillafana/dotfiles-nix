@@ -9,6 +9,9 @@
       secretsEnabled ? true,
       ...
     }:
+    let
+      metabaseUrl = "https://metabase.capcu.org/api/metabase-mcp";
+    in
     {
       imports = [
         self.homeModules.ai
@@ -76,8 +79,38 @@
               };
           opencode.settings.mcp.servers.metabase = {
             type = "remote";
-            url = "https://metabase.capcu.org/api/metabase-mcp";
+            url = metabaseUrl;
           };
+          # Claude owns this mutable file; preserve the other servers and credentials.
+          home.activation.configureClaudeMetabaseMcp =
+            lib.hm.dag.entryAfter
+              [
+                "writeBoundary"
+                "configureClaudeMcp"
+                "configureClaudeNixosMcp"
+                "configureClaudeBrowseMcp"
+              ]
+              ''
+                if [ -n "''${DRY_RUN_CMD:-}" ]; then
+                  echo "Would configure the Claude Code Metabase MCP server"
+                else
+                  (
+                    set -eu
+                    umask 077
+                    claude_config="$HOME/.claude.json"
+                    temporary_config=$(mktemp "$HOME/.claude.json.XXXXXX")
+                    trap 'rm -f "$temporary_config"' EXIT
+                    source_config="$claude_config"
+                    if [ ! -e "$source_config" ]; then
+                      source_config=${pkgs.writeText "empty-claude-config.json" "{}"}
+                    fi
+                    ${lib.getExe pkgs.jq} --arg url ${lib.escapeShellArg metabaseUrl} \
+                      '.mcpServers.metabase = {type: "http", url: $url}' \
+                      "$source_config" > "$temporary_config"
+                    mv "$temporary_config" "$claude_config"
+                  )
+                fi
+              '';
           opencode.settings.mcp.servers.servicedesk = {
             type = "local";
             command = [

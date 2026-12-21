@@ -11,6 +11,8 @@
           set -g status off
           set -g default-terminal "screen-256color"
           set -ga terminal-overrides ",*256col*:Tc"
+          # A remote tmux attached from one of our panes also needs OSC 52.
+          set -as terminal-features ",screen-256color:clipboard"
           # DISPLAY is forwarded by default, so on Xorg Neovim's xclip reached the
           # system clipboard. On Hyprland the clipboard is WAYLAND_DISPLAY; without
           # it Neovim still sees DISPLAY=:0 and writes an XWayland selection that

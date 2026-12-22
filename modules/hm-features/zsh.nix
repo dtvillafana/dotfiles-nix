@@ -68,7 +68,7 @@
             nr = ''nixos-rebuild switch --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
             nrb = ''nixos-rebuild boot --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
             nrf = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh'';
-            nrc = ''(${updatePins} nixvim nix-index-database) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
+            nrc = ''(${updatePins} nixvim nix-index-database agent-deck-src llm-agents) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
             nrfc = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
             sync-repos = "sync-repos";
           };

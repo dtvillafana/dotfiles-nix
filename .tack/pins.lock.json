@@ -67,12 +67,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "5c99318940eeddce910be8a0aef6b97da5121a9c",
-    "narHash": "sha256-1ikqT1OgBy3Nm+pOZ0+kJrh38J0QeYAj07x9QP7k4CI=",
-    "lastModified": 1797462710,
+    "rev": "76b017167fb61da068f6e2a11cfe0794312e9292",
+    "narHash": "sha256-jgQfdcKn/p6vcWaia3nh+0iNLnnRVj7WzakHDhTqsQc=",
+    "lastModified": 1797927425,
     "archive": {
-      "hash": "sha256-5i8huV+N13lVs91ZjvtrXyBEs/o8oPADIYZMStDXngs=",
-      "outHash": "sha256-5Z9/MSm+nInQRdQxIXqj6Kl4utC6G605HPBG8SZXbws="
+      "hash": "sha256-Uz9o6WhHD0eg3kz/zVyyN1rOdK5CBiJSVwx1cm6epu8=",
+      "outHash": "sha256-7U+cbyup+viuBJ4aX6dQNTqKuvmVW+ZrP4Lj3N221+0="
     },
     "public": true
   },
@@ -313,9 +313,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "f740d716ab38d02dad1859acb6651581acf1b861",
-    "narHash": "sha256-6ftYdHFzzwbOXtFf+W6SkzoKixMfJo7+ReRvgvuC1Ao=",
-    "lastModified": 1797889543,
+    "rev": "2185735114af13d074fcf8f325fb7ac49c6a85b4",
+    "narHash": "sha256-PctvIZFwdYFM+5AotGFcUnsZJq8ZpmCIVa9CBp+f9fY=",
+    "lastModified": 1797962537,
     "public": true
   },
   "m365-attachment-reader-src": {

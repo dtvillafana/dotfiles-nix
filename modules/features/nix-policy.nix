@@ -32,7 +32,17 @@
       nix.gc = {
         automatic = true;
         dates = "weekly";
-        options = "--delete-older-than 30d";
       };
+
+      systemd.services.nix-gc.preStart = ''
+        set -o pipefail
+        find "''${NIX_STATE_DIR:-/nix/var/nix}/profiles" -type l -lname '*-link' -print0 |
+          while IFS= read -r -d "" profile; do
+            target=$(readlink -- "$profile") || continue
+            if [[ $target =~ ^(.+)-[0-9]+-link$ && ''${BASH_REMATCH[1]} == "''${profile##*/}" ]]; then
+              ${config.nix.package.out}/bin/nix-env --profile "$profile" --delete-generations +3
+            fi
+          done
+      '';
     };
 }

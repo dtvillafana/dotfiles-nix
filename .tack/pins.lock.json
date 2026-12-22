@@ -10,6 +10,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "gopass-patch": "path:./modules/hm-features/gopass/no-decrypt-diffs.patch",
     "hermes-agent": "github:NousResearch/hermes-agent",
+    "hermes-webui": "github:nesquena/hermes-webui",
     "hex": "github:anomalyco/hex",
     "hokum": "github:anomalyco/hokum",
     "hokum-rune-src": "github:anomalyco/rune?rev=761490e922fc472b153215ee879500ec2a6a53fa",
@@ -66,12 +67,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "816f6c3bea2e09fdf48d1c9e5709c28bbbe575ec",
-    "narHash": "sha256-dt7ceS0bwlRwePCK44qggFHtxp2Y2nmnck4qAmX/DRw=",
-    "lastModified": 1797970077,
+    "rev": "76ac4c8595943749ff7e7e820c1a8d006d3e3505",
+    "narHash": "sha256-dTIdxEJcDa5oRLMpJTNHpgMQ4YB3LFIDFhQ4fNlD1mg=",
+    "lastModified": 1797970875,
     "archive": {
-      "hash": "sha256-7pOq7JmpEGIq9+jMhJsRxu1Ql4fuKESI6MaPS4egPm8=",
-      "outHash": "sha256-/VSXzMVIdyQQ4uOD6sHuwTZ2p8Y4nngagMfpI3JWSlY="
+      "hash": "sha256-6m85Ps4A+NFyIQ+QkxbyaHt2e6aWDMlT4I7UC+A1qng=",
+      "outHash": "sha256-Fs0IeDpjorSiYKFjWhtokxymEy3Ks6Ey0XLyh/jCARI="
     },
     "public": true
   },
@@ -142,6 +143,15 @@
     "rev": "08b86d163caedc53e3ac051a9b493c5ea152260b",
     "narHash": "sha256-33PZqrs3bPznfOhxrKe56EbENkLFbxq8QSMOdgMb1Zs=",
     "lastModified": 1797212963,
+    "public": true
+  },
+  "hermes-webui": {
+    "type": "github",
+    "owner": "nesquena",
+    "repo": "hermes-webui",
+    "rev": "99d583259159e1f48c957c09200c79bfd59bd5c3",
+    "narHash": "sha256-Xl6906w0ie9K1eihRKz9HdCs4nzaw4qfSVHQVsvyT0U=",
+    "lastModified": 1797934092,
     "public": true
   },
   "hex": {

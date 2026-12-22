@@ -10,12 +10,25 @@
     }:
     let
       agent = config.services.hermes-agent;
-      localModelsProvider =
-        config.home-manager.users.${agent.user}.opencode.settings.providers.local-models;
-      localProfileDir = "${agent.stateDir}/.hermes/profiles/local";
-      localModel = agent.settings.model // {
+      providers = config.home-manager.users.${agent.user}.opencode.settings.providers;
+      hermesHome = "${agent.stateDir}/.hermes";
+      localProfileDir = "${hermesHome}/profiles/local";
+      localProvider = name: provider: {
+        inherit name;
+        base_url = provider.settings.baseURL;
         api_key = "local-no-auth";
+        # Probing the separate Pascal worker would evict the main router from the GPU.
+        discover_models = false;
+        models = lib.mapAttrs (_: model: {
+          context_length = model.limit.context;
+        }) provider.models;
       };
+      localModels = localProvider "Local Models" providers.local-models;
+      modelSockets = [
+        "local-models-proxy.socket"
+      ]
+      ++ lib.optional (providers ? local-inkling) "local-inkling-proxy.socket";
+      localModel = agent.settings.model;
       # mcp_servers and tools come from modules such as hermesM365Email, which
       # write them onto services.hermes-agent.settings. Include them so the
       # local profile keeps the same MCP servers across rebuilds.
@@ -61,21 +74,22 @@
               (_: {
                 provider = localModel.provider;
                 model = localModel.default;
-                inherit (localModel) base_url api_key;
+                inherit (localModels) base_url api_key;
               });
         }
         // localProfileExtra
       );
       localProfileEnv = pkgs.writeText "hermes-local.env" ''
         # No cloud credentials: this profile uses the machine's local-model proxy.
-        OPENAI_BASE_URL=${localModel.base_url}
-        OPENAI_API_KEY=local-no-auth
+        OPENAI_BASE_URL=${localModels.base_url}
+        OPENAI_API_KEY=${localModels.api_key}
       '';
     in
     {
       key = "dotfiles-nix-hermes";
       imports = [
         inputs.hermes-agent.nixosModules.default
+        inputs.hermes-webui.nixosModules.default
         self.nixosModules.localModels
       ];
 
@@ -83,10 +97,17 @@
         # Managed profile configuration; sessions and memory remain writable and separate.
         # Select with `hermes --profile local` without changing the default profile.
         systemd.tmpfiles.rules = [
-          "d ${agent.stateDir}/.hermes/profiles 2770 ${agent.user} ${agent.group} - -"
+          "d ${hermesHome}/profiles 2770 ${agent.user} ${agent.group} - -"
           "d ${localProfileDir} 2770 ${agent.user} ${agent.group} - -"
           "L+ ${localProfileDir}/config.yaml - - - - ${localProfileConfig}"
           "L+ ${localProfileDir}/.env - - - - ${localProfileEnv}"
+        ]
+        # Managed Hermes expects these directories to exist before loading a profile.
+        ++ map (dir: "d ${localProfileDir}/${dir} 2770 ${agent.user} ${agent.group} - -") [
+          "cron"
+          "sessions"
+          "logs"
+          "memories"
         ];
 
         services.hermes-agent = {
@@ -108,26 +129,21 @@
           settings = {
             toolsets = [ "all" ];
             platforms.api_server.enabled = true;
-            webapp = {
-              enabled = true;
-              host = "127.0.0.1";
-            };
+            # Activation merges into existing config.yaml, so explicitly retire the old listener.
+            webapp.enabled = false;
             model = {
               provider = "custom:local-models";
-              base_url = localModelsProvider.settings.baseURL;
-              context_length = localModelsProvider.models.${agent.settings.model.default}.limit.context;
+              # WebUI checks the active model for the local endpoint's placeholder key.
+              inherit (localModels) api_key;
+              # Clear the old override. WebUI probes model.base_url even with discovery
+              # disabled, which can stop Inkling. Named providers own the URLs instead.
+              base_url = "";
+              inherit (localModels.models.${localModel.default}) context_length;
             };
             custom_providers = [
-              {
-                name = "Local Models";
-                base_url = localModelsProvider.settings.baseURL;
-                api_key = "local-no-auth";
-                model = agent.settings.model.default;
-                models = lib.mapAttrs (_: model: {
-                  context_length = model.limit.context;
-                }) localModelsProvider.models;
-              }
-            ];
+              (localModels // { model = localModel.default; })
+            ]
+            ++ lib.optional (providers ? local-inkling) (localProvider "Local Inkling" providers.local-inkling);
             max_turns = 100;
             agent = {
               system_prompt = builtins.readFile ../hm-features/ai/nix-instructions.md;
@@ -147,9 +163,28 @@
           };
         };
 
+        services.hermes-webui = {
+          enable = true;
+          host = "127.0.0.1";
+          inherit hermesHome;
+          inherit (agent) user group;
+          agent.package = agent.package;
+          extraEnvironment = {
+            HERMES_MANAGED = "true";
+            HERMES_WEBUI_SERVER_CWD = agent.workingDirectory;
+          };
+        };
+
+        # WebUI runs the Agent in-process, using the gateway's tools and managed profiles.
+        systemd.services.hermes-webui = {
+          inherit (config.systemd.services.hermes-agent) path restartTriggers;
+          after = modelSockets;
+          requires = modelSockets;
+        };
+
         systemd.services.hermes-agent = {
-          after = [ "local-models-proxy.socket" ];
-          requires = [ "local-models-proxy.socket" ];
+          after = modelSockets;
+          requires = modelSockets;
           environment.HOME = lib.mkForce "/home/${agent.user}";
           restartTriggers = [
             (pkgs.writeText "hermes-agent-gateway-config" (
@@ -183,7 +218,10 @@
         format = "yaml";
         owner = "capcu";
         group = "capcu";
-        restartUnits = [ "hermes-agent.service" ];
+        restartUnits = [
+          "hermes-agent.service"
+          "hermes-webui.service"
+        ];
       };
 
       services.hermes-agent = lib.mkIf secretsEnabled {
@@ -209,7 +247,10 @@
         format = "yaml";
         owner = "vir";
         group = "vir";
-        restartUnits = [ "hermes-agent.service" ];
+        restartUnits = [
+          "hermes-agent.service"
+          "hermes-webui.service"
+        ];
       };
 
       services.hermes-agent = lib.mkIf secretsEnabled {

@@ -41,10 +41,6 @@ type = "fetch"
 [inputs.hermes-agent]
 url = "github:NousResearch/hermes-agent"
 
-[inputs.hermes-webui]
-url = "github:nesquena/hermes-webui"
-follows = { nixpkgs = "nixpkgs" }
-
 [inputs.hex]
 url = "github:anomalyco/hex"
 follows = { home-manager = "home-manager", nixpkgs = "nixpkgs" }

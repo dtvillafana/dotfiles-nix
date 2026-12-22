@@ -10,7 +10,6 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "gopass-patch": "path:./modules/hm-features/gopass/no-decrypt-diffs.patch",
     "hermes-agent": "github:NousResearch/hermes-agent",
-    "hermes-webui": "github:nesquena/hermes-webui",
     "hex": "github:anomalyco/hex",
     "hokum": "github:anomalyco/hokum",
     "hokum-rune-src": "github:anomalyco/rune?rev=761490e922fc472b153215ee879500ec2a6a53fa",
@@ -67,12 +66,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "76b017167fb61da068f6e2a11cfe0794312e9292",
-    "narHash": "sha256-jgQfdcKn/p6vcWaia3nh+0iNLnnRVj7WzakHDhTqsQc=",
-    "lastModified": 1797927425,
+    "rev": "f6138ffb7140a049dd193ccbfc48fc960b0771f5",
+    "narHash": "sha256-EBMQV7FUHFQUfGCGRW+/Kiz1LNPzRvD45hVNIbfTG4g=",
+    "lastModified": 1797966775,
     "archive": {
-      "hash": "sha256-Uz9o6WhHD0eg3kz/zVyyN1rOdK5CBiJSVwx1cm6epu8=",
-      "outHash": "sha256-7U+cbyup+viuBJ4aX6dQNTqKuvmVW+ZrP4Lj3N221+0="
+      "hash": "sha256-V8cPW0R6Wwq23QfdWIZ8awdu9XviHucBGCpp9Hr4dyA=",
+      "outHash": "sha256-8VPWDfIyJ9MaPPTSnhohnffPOQwjonC3HW3nzo9mg2I="
     },
     "public": true
   },
@@ -143,15 +142,6 @@
     "rev": "08b86d163caedc53e3ac051a9b493c5ea152260b",
     "narHash": "sha256-33PZqrs3bPznfOhxrKe56EbENkLFbxq8QSMOdgMb1Zs=",
     "lastModified": 1797212963,
-    "public": true
-  },
-  "hermes-webui": {
-    "type": "github",
-    "owner": "nesquena",
-    "repo": "hermes-webui",
-    "rev": "8aae17505b30c052f5dee0882018e3422c23095b",
-    "narHash": "sha256-tWFrk1mGJcAFCq9Woz5Z0oyx8cntxs2NsC3P9lcUJPk=",
-    "lastModified": 1797212897,
     "public": true
   },
   "hex": {
@@ -313,9 +303,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "2185735114af13d074fcf8f325fb7ac49c6a85b4",
-    "narHash": "sha256-PctvIZFwdYFM+5AotGFcUnsZJq8ZpmCIVa9CBp+f9fY=",
-    "lastModified": 1797962537,
+    "rev": "a322642814db9fbd89d954caad857fc02181cd1f",
+    "narHash": "sha256-JeOmd8VfIZzUNTifZnY/beCDIwEpOZrNFSXIZG35KSE=",
+    "lastModified": 1797966666,
     "public": true
   },
   "m365-attachment-reader-src": {

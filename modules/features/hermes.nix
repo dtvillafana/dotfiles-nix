@@ -76,7 +76,6 @@
       key = "dotfiles-nix-hermes";
       imports = [
         inputs.hermes-agent.nixosModules.default
-        inputs.hermes-webui.nixosModules.default
         self.nixosModules.localModels
       ];
 
@@ -109,6 +108,10 @@
           settings = {
             toolsets = [ "all" ];
             platforms.api_server.enabled = true;
+            webapp = {
+              enabled = true;
+              host = "127.0.0.1";
+            };
             model = {
               provider = "custom:local-models";
               base_url = localModelsProvider.settings.baseURL;
@@ -144,14 +147,6 @@
           };
         };
 
-        services.hermes-webui = {
-          enable = true;
-          inherit (agent) user group environmentFiles;
-          stateDir = "/home/${agent.user}/.hermes/webui";
-          hermesHome = "${agent.stateDir}/.hermes";
-          agent.package = agent.package;
-        };
-
         systemd.services.hermes-agent = {
           after = [ "local-models-proxy.socket" ];
           requires = [ "local-models-proxy.socket" ];
@@ -164,11 +159,6 @@
             ))
           ];
           serviceConfig.TimeoutStopSec = 210;
-        };
-
-        systemd.services.hermes-webui = {
-          after = [ "hermes-agent.service" ];
-          requires = [ "hermes-agent.service" ];
         };
       };
     };
@@ -193,10 +183,7 @@
         format = "yaml";
         owner = "capcu";
         group = "capcu";
-        restartUnits = [
-          "hermes-agent.service"
-          "hermes-webui.service"
-        ];
+        restartUnits = [ "hermes-agent.service" ];
       };
 
       services.hermes-agent = lib.mkIf secretsEnabled {
@@ -204,12 +191,6 @@
         settings.model.default = "qwen4-35b-a3b-abliterated";
         workingDirectory = "/home/capcu";
         environmentFiles = [ config.sops.secrets."hermes-env-capcu".path ];
-      };
-      services.hermes-webui = lib.mkIf secretsEnabled {
-        extraEnvironment = {
-          HERMES_WEBUI_CHAT_BACKEND = "gateway";
-          HERMES_WEBUI_GATEWAY_BASE_URL = "http://${config.services.hermes-agent.environment.API_SERVER_HOST}:${config.services.hermes-agent.environment.API_SERVER_PORT}";
-        };
       };
     };
 
@@ -228,10 +209,7 @@
         format = "yaml";
         owner = "vir";
         group = "vir";
-        restartUnits = [
-          "hermes-agent.service"
-          "hermes-webui.service"
-        ];
+        restartUnits = [ "hermes-agent.service" ];
       };
 
       services.hermes-agent = lib.mkIf secretsEnabled {
@@ -240,9 +218,6 @@
         workingDirectory = "/home/vir/git-repos";
         environmentFiles = [ config.sops.secrets."hermes-env".path ];
         settings.terminal.cwd = "/home/vir/git-repos";
-      };
-      services.hermes-webui = lib.mkIf secretsEnabled {
-        extraEnvironment.HERMES_WEBUI_CHAT_BACKEND = "legacy";
       };
     };
 }

@@ -388,7 +388,7 @@ with this router to prevent competing backends from consuming the same GPU.
 To stop inference and its clients:
 
 ```sh
-sudo systemctl stop hermes-agent hermes-webui local-models
+sudo systemctl stop hermes-agent local-models
 ```
 
 To prevent subsequent API requests from starting the router again, also stop the socket:

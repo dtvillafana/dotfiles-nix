@@ -267,9 +267,9 @@ Ollama is no longer installed. To stop inference completely, stop Hermes first
 and disable socket activation until you want to resume:
 
 ```sh
-sudo systemctl stop hermes-agent hermes-webui
+sudo systemctl stop hermes-agent
 sudo systemctl stop local-models-proxy.socket local-models-proxy.service local-models.service
 # Later, restart Qwen's socket and its clients:
 sudo systemctl start local-models-proxy.socket
-sudo systemctl start hermes-agent hermes-webui
+sudo systemctl start hermes-agent
 ```

@@ -243,6 +243,39 @@
 
           home.file.".claude/CLAUDE.md".text =
             lib.mkBefore "@${config.home.homeDirectory}/.config/opencode/AGENTS.md\n";
+          home.file.".claude/hooks/foreign-repo-instructions.py" = {
+            executable = true;
+            source = pkgs.replaceVars ./ai/claude/hooks/foreign-repo-instructions.py {
+              python313 = pkgs.python313;
+            };
+          };
+          # Claude owns settings.json; replace only this hook's PreToolUse entry.
+          home.activation.configureClaudeForeignRepoHook = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            if [ -n "''${DRY_RUN_CMD:-}" ]; then
+              echo "Would configure the Claude Code foreign-repo instructions hook"
+            else
+              (
+                set -eu
+                config="$HOME/.claude/settings.json"
+                hook="${config.home.homeDirectory}/.claude/hooks/foreign-repo-instructions.py"
+                mkdir -p "$HOME/.claude"
+                if [ ! -e "$config" ]; then
+                  echo '{}' >"$config"
+                fi
+                temporary_config=$(mktemp "$HOME/.claude/settings.json.XXXXXX")
+                trap 'rm -f "$temporary_config"' EXIT
+                ${lib.getExe pkgs.jq} \
+                  --arg command "$hook" \
+                  --arg matcher 'Bash|Edit|MultiEdit|Write|NotebookEdit' \
+                  '.hooks.PreToolUse = (
+                    ((.hooks.PreToolUse // []) | map(select((.hooks // []) | all(.command != $command))))
+                    + [{ matcher: $matcher, hooks: [{ type: "command", command: $command }] }]
+                  )' \
+                  "$config" >"$temporary_config"
+                mv "$temporary_config" "$config"
+              )
+            fi
+          '';
           home.file.".claude/skills/tune-local-model-context" = {
             source = ./ai/claude/skills/tune-local-model-context;
             recursive = true;

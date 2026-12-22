@@ -4,6 +4,7 @@
 - Prefer functional code, dataclasses, pure functions, strong types, type hints, and static typing where possible. Minimize mutable state and shadowing; avoid needless pass-through functions. Keep functions focused and handle expected errors explicitly.
 - Use or suggest pinned Nix dependency management when possible (e.g., uv2nix, cargo2nix, go2nix). If a command is missing, retry with `nix shell` before trying alternatives.
 - Name new worktrees after the branch and put them in the repo-root `.worktrees/` directory; create it if missing.
+- Before reading for a task in, or modifying, any git repository other than the one the session started in, read that repository's `AGENTS.md` and `CLAUDE.md` (root and any along the path to the target files) and follow them, e.g. pull first, commit and push after. They are not loaded automatically outside the starting directory.
 
 ## OpenAI agent routing
 

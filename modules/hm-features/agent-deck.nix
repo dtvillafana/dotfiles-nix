@@ -74,6 +74,8 @@
       agentDeck = llm-agents.packages.${system}.agent-deck.overrideAttrs (old: rec {
         version = "${old.version}-fork";
         src = inputs.agent-deck-src;
+        # Invalidate cached dependencies when the fork's checksums change at the same version.
+        goSum = builtins.toFile "go.sum" (builtins.readFile "${src}/go.sum");
         vendorHash = "sha256-L+RZ9yCC8Bmhk82jErhaaa7gp4ZQNymfadEOn03hU7g=";
         doCheck = false;
         ldflags = map (builtins.replaceStrings [ old.version ] [ version ]) old.ldflags;

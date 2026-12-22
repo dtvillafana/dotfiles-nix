@@ -39,6 +39,11 @@ isn't on your path. Static downloads are frozen so routine updates skip them.
 To replace one, update its URL and run `tack update <pin> --accept`.
 OpenComputerUse follows the newest stable release tag during routine updates.
 
+The `nrf`, `nrc`, and `nrfc` aliases run Tack before rebuilding. If the build
+fails, they ask `determinate-nixd fix hashes` to apply unambiguous corrections
+from that build to `modules/hm-features/agent-deck.nix`. They retry once if
+the file changed. Commit any updated `vendorHash` with the Tack lock file.
+
 For a changed source patch, run `tack update <source-pin>` and commit the updated
 lock and generated `.tack/diffs/` files with the patch. Nix builds those patched
 sources on demand. Patches against packages inherited from nixpkgs are tracked

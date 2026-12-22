@@ -15,7 +15,31 @@
       dotfiles = "${config.home.homeDirectory}/git-repos/dotfiles-nix";
       flakeTarget = "path:${dotfiles}#${osConfig.networking.hostName}";
       tack = self.packages.${system}.tack;
-      updatePins = ''cd "${dotfiles}" && ${lib.getExe tack} update'';
+      refresh = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "refresh-nixos";
+          text = ''
+            cd "${dotfiles}"
+            ${lib.getExe tack} update "$@"
+
+            rebuild() {
+              nixos-rebuild switch --flake "${flakeTarget}" --refresh --sudo
+            }
+
+            started=$EPOCHSECONDS
+            rebuild || {
+              failure=$?
+              module=modules/hm-features/agent-deck.nix
+              before=$(<"$module")
+              determinate-nixd fix hashes --since "$started" --auto-apply "$module" || exit "$failure"
+              [[ $(<"$module") != "$before" ]] || exit "$failure"
+              echo "Updated Agent Deck's vendorHash. Retrying the rebuild once." >&2
+              rebuild
+            }
+          '';
+        }
+      );
+      cleanup = "sudo nix-collect-garbage -d && sudo nix store optimise";
       sopsSshKey = "${config.home.homeDirectory}/.ssh/id_ed25519";
     in
     {
@@ -67,9 +91,9 @@
             lg = "lazygit";
             nr = ''nixos-rebuild switch --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
             nrb = ''nixos-rebuild boot --flake "${flakeTarget}" --sudo --no-reexec --no-update-lock-file --no-write-lock-file'';
-            nrf = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh'';
-            nrc = ''(${updatePins} nixvim nix-index-database agent-deck-src llm-agents) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
-            nrfc = ''(${updatePins}) && sudo nixos-rebuild switch --flake "${flakeTarget}" --refresh && sudo nix-collect-garbage -d && sudo nix store optimise'';
+            nrf = refresh;
+            nrc = "${refresh} nixvim nix-index-database agent-deck-src llm-agents && ${cleanup}";
+            nrfc = "${refresh} && ${cleanup}";
             sync-repos = "sync-repos";
           };
           initContent = ''

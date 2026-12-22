@@ -17,6 +17,7 @@ let
         self.nixosModules.signalIdle
         self.nixosModules.systemSecrets
         self.nixosModules.virHome
+        self.nixosModules.protonMailSharedSeed
       ];
       specialArgs = {
         inherit secretsEnabled;

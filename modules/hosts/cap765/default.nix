@@ -17,7 +17,7 @@ let
         self.nixosModules.cap765Hardware
         self.nixosModules.virHome
         self.nixosModules.capcuHome
-        self.nixosModules.protonMailCap765
+        self.nixosModules.protonMailSharedSeed
         {
           home-manager.users.capcu.imports = [ self.homeModules.opencomputeruse-remmina ];
 

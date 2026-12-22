@@ -19,6 +19,7 @@ let
         self.nixosModules.buddyWatcher
         self.nixosModules.hpXeonHardware
         self.nixosModules.virHome
+        self.nixosModules.protonMailSharedSeed
         self.nixosModules.guestHome
       ];
       specialArgs = {

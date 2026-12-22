@@ -18,6 +18,7 @@ let
         self.nixosModules.thinkpadMonitors
         self.nixosModules.thinkpadHardware
         self.nixosModules.virHome
+        self.nixosModules.protonMailSharedSeed
         self.nixosModules.capcuHome
       ];
       specialArgs = {

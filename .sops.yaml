@@ -18,6 +18,15 @@ creation_rules:
         - *vir-cap765
         - *vir-rog
         - *vir-thinkpad
+  - path_regex: secrets/proton-bridge-seed\.json$
+    key_groups:
+      - age:
+        - *primary
+        - *vir-rog
+        - *vir-thinkpad
+        - *vir-cap765
+        - *hp-xeon
+        - *vir-fractal
   - path_regex: secrets/buddy-watcher\.json$
     key_groups:
       - age:

@@ -80,41 +80,51 @@ The `protonMail` Home Manager feature installs `protonmail-bridge-mcp` and regis
 `protonmail_bridge` plus the Proton Mail skill globally in OpenCode. It uses the
 vendored server from NDRL-notes; that checkout is not needed at runtime.
 
-On `cap765`, sign in to the local Bridge and run `info` at its CLI prompt.
-Create or edit the encrypted secret from the repo root:
+Before first use, initialize the standard Unix `pass` CLI (not Proton Pass) with
+an existing GPG key that has an encryption-capable secret key:
 
 ```sh
-sops edit secrets/proton-bridge-cap765.json
+gpg --list-secret-keys --keyid-format LONG
+pass init <GPG-key-fingerprint>
 ```
 
-Use the values from `info` on `cap765` in this JSON object:
+Skip `pass init` if your default password store is already initialized. GPG's
+pinentry must be usable in your session; the background service cannot answer
+terminal prompts. Bridge prefers an initialized, usable `pass` store for new
+vaults.
 
-```json
-{
-  "bridge_username": "<IMAP username>",
-  "bridge_password": "<Bridge-generated IMAP password>"
-}
-```
+`cap765`, `fractal`, `hp-xeon`, `rogdesktop`, and `thinkpad` use the seeded
+[Bridge fork](https://github.com/dtvillafana/proton-bridge/tree/master).
+Sops-nix installs `secrets/proton-bridge-seed.json` as
+`/run/secrets/proton-bridge-seed` (owned by `vir`, mode `0400`). Bridge and the
+MCP read that same file to derive the local IMAP/SMTP password. The encrypted
+file contains the Proton account's primary email as `bridge_username` and a
+32-byte random `bridge_password_seed` encoded as 64 hex characters.
 
-Add only the encrypted JSON file to Git and switch to the
-`cap765` configuration. Sops-nix installs the credential as a `0400` file owned
-by `vir`, and OpenCode passes only its path to the MCP.
+Sign in to Proton once on each host in `protonmail-bridge --cli`, then exit the
+CLI. No separate MCP credential setup is needed on hosts using the seed.
+On the next mail request, the MCP starts `protonmail-bridge.service` if Bridge
+is not already listening.
 
-Other hosts can run `protonmail-bridge-mcp --configure` to save their credentials
-in `$XDG_CONFIG_HOME/ndrl-board/bridge.env` (normally `~/.config/ndrl-board/bridge.env`).
-Sign in to Proton once in `protonmail-bridge --cli`, run `info`, and keep the CLI
-open while running `--configure` in a second terminal. Then exit the Bridge CLI.
-On the next mail request, the MCP starts `protonmail-bridge --noninteractive`
-through `protonmail-bridge.service` if the local port is not already listening.
-The user service stays running independently of OpenCode and the terminal.
+To rotate the password, replace `bridge_password_seed` using
+`sops edit secrets/proton-bridge-seed.json` and switch the updated configuration
+on each host. Restart `protonmail-bridge.service` if it is already running.
+The MCP reads the new seed on its next request; Bridge reads it at startup.
 
-Bridge restores its Proton account from its own vault using an unlocked keyring;
+`hpenvynix` keeps local credentials until its `vir` age recipient is enrolled.
+For local credentials, run `info` in the Bridge CLI and use
+`protonmail-bridge-mcp --configure` in another terminal with the CLI still open.
+
+Bridge restores its Proton account from its own vault using `pass` and GPG;
 the MCP's saved credentials authenticate only to local IMAP and SMTP. The
-`protonMail` feature makes GNOME Keyring available on the importing user's
-session bus. If prompted on first use, create or unlock the keyring and sign in
-to Bridge again if needed. To reopen the CLI after the managed service has
-started, run `systemctl --user stop protonmail-bridge` before starting
-`protonmail-bridge --cli`. Service logs are available with
+`protonMail` feature installs `pass` and includes it on the Bridge service's
+`PATH`, rather than providing GNOME Keyring D-Bus services.
+Existing Bridge vaults remember their keyring backend: installing `pass` alone
+does not migrate a GNOME Keyring vault. Keep the old keyring available until you
+have migrated using Bridge's keychain settings, or backed up the existing Bridge
+state and signed in with a fresh vault using `pass`. To reopen the CLI after
+the service has started, run `systemctl --user stop protonmail-bridge` before
+starting `protonmail-bridge --cli`. Service logs are available with
 `journalctl --user -u protonmail-bridge`.
 
 Use `/mcps` to verify the connection. Attachments are confined to the active

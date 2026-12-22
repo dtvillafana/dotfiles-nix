@@ -40,6 +40,7 @@
     "octoprint-malyan-connection-fix-src": "github:OctoPrint/OctoPrint-MalyanConnectionFix?rev=5a935585a396c129f061e8c43227707562079e05",
     "octoprint-src": "github:OctoPrint/OctoPrint/1.11.8",
     "opencomputeruse-linux-x86_64": "https://github.com/IAmJSD/OpenComputerUse/releases/download/{tag}/opencomputeruse-linux-x86_64",
+    "proton-bridge-src": "github:dtvillafana/proton-bridge/master",
     "qwen3.5-9b-abliterated-blackwell-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf",
     "qwen3.5-9b-abliterated-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
     "qwen3.5-9b-abliterated-mmproj": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.mmproj-f16.gguf",
@@ -406,6 +407,19 @@
     "unpack": "file",
     "tag": "v0.11.1",
     "version": "0.11.1"
+  },
+  "proton-bridge-src": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "proton-bridge",
+    "rev": "685fe4ddaffde91c060e05a6863995530917d98a",
+    "narHash": "sha256-8+Lu/XRYUdiLeLHPGyuUWNf4zK/AI8UUNr+e7P4SmUI=",
+    "lastModified": 1797673740,
+    "archive": {
+      "hash": "sha256-XwW4OImTO8LZdpYfCbjF0ionUChgwUfrZgcQEjY8J88=",
+      "outHash": "sha256-KhObK8YOlRB6SEETPhAD93mMGQ3NTiDvORkPtNMrQjI="
+    },
+    "public": true
   },
   "qwen3.5-9b-abliterated-blackwell-gguf": {
     "type": "fixed",

@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import base64
 import getpass
+import hmac
 import imaplib
 import json
 import os
@@ -206,32 +208,62 @@ def write_credentials(username: str, password: str) -> Path:
     return dest
 
 
+def read_credentials_file(path: str) -> dict[str, object]:
+    try:
+        saved = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError):
+        raise ToolError(
+            f"Cannot read Bridge credentials at {path}. "
+            "Provision the Proton Bridge secret with sops-nix."
+        ) from None
+    except json.JSONDecodeError:
+        raise ToolError(f"Bridge credentials at {path} must be valid JSON.") from None
+    if not isinstance(saved, dict):
+        raise ToolError(f"Bridge credentials at {path} must be a JSON object.")
+    return saved
+
+
+def seeded_config(path: str) -> ImapConfig:
+    saved = read_credentials_file(path)
+    username = saved.get("bridge_username")
+    seed = saved.get("bridge_password_seed")
+    if not isinstance(username, str) or not username.strip():
+        raise ToolError(f"Bridge seed file at {path} requires `bridge_username`.")
+    if not isinstance(seed, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", seed.strip()):
+        raise ToolError(
+            f"Bridge seed file at {path} requires 64 hexadecimal characters "
+            "in `bridge_password_seed`."
+        )
+    username = username.strip()
+    # Match the fork's JSON seed format and Bridge's unpadded base64url encoding.
+    context = b"proton-mail-bridge/imap-smtp-password/by-login/v1\x00"
+    token = hmac.digest(
+        bytes.fromhex(seed.strip()), context + username.encode("utf-8"), "sha256"
+    )
+    password = base64.urlsafe_b64encode(token[:16]).decode("ascii").rstrip("=")
+    return ImapConfig(username=username, password=password)
+
+
 def require_config() -> ImapConfig:
+    seed_file = os.environ.get("PROTON_BRIDGE_PASSWORD_SEED_FILE")
+    if seed_file is not None:
+        return seeded_config(seed_file)
+
     credentials_file = os.environ.get("PROTON_BRIDGE_CREDENTIALS_FILE")
     if credentials_file:
-        try:
-            saved = json.loads(Path(credentials_file).read_text(encoding="utf-8"))
-        except (OSError, UnicodeError):
-            raise ToolError(
-                f"Cannot read Bridge credentials at {credentials_file}. "
-                "Provision the Proton Bridge secret with sops-nix."
-            ) from None
-        except json.JSONDecodeError:
-            raise ToolError(
-                f"Bridge credentials at {credentials_file} must be valid JSON."
-            ) from None
-        if not isinstance(saved, dict) or not all(
-            isinstance(value := saved.get(key), str) and value.strip()
-            for key in CREDENTIAL_KEYS
+        saved = read_credentials_file(credentials_file)
+        username, password = (saved.get(key) for key in CREDENTIAL_KEYS)
+        if (
+            not isinstance(username, str)
+            or not username.strip()
+            or not isinstance(password, str)
+            or not password.strip()
         ):
             raise ToolError(
                 f"Bridge credentials at {credentials_file} must be a JSON object "
                 "with non-empty `bridge_username` and `bridge_password` strings."
             )
-        return ImapConfig(
-            username=saved["bridge_username"].strip(),
-            password=saved["bridge_password"].strip(),
-        )
+        return ImapConfig(username=username.strip(), password=password.strip())
 
     credentials = {key: os.environ.get(key, "").strip() for key in CREDENTIAL_KEYS}
     for path in credential_file_paths():

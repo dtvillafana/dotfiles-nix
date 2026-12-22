@@ -176,6 +176,10 @@ type = "fixed"
 unpack = "file"
 tag = "v{version}"
 
+[inputs.proton-bridge-src]
+url = "github:dtvillafana/proton-bridge/master"
+type = "fetch"
+
 [inputs."qwen3.5-9b-abliterated-blackwell-gguf"]
 url = "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf"
 type = "fixed"

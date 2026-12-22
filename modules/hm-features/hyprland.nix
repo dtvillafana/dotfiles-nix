@@ -38,6 +38,7 @@
           osConfig.programs.hyprland.package
           procps
           fuzzel
+          satty
           slurp
           systemd
           tesseract
@@ -160,6 +161,9 @@
               ;;
             type-credential)
               type_credential "''${2:-}"
+              ;;
+            screenshot-edit)
+              grim -l 0 - | satty --filename - --copy-command wl-copy
               ;;
             screenshot|ocr)
               geometry="$(slurp)" || exit 0

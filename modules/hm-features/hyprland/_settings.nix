@@ -273,6 +273,9 @@ in
             description = "Save selected area to /tmp and copy screenshot";
             release = true;
           })
+          (exec "SUPER + SHIFT + E" "hypr-desktop-action screenshot-edit" {
+            description = "Edit full desktop screenshot in Satty";
+          })
           (exec "SUPER + ALT + S" "hypr-desktop-action ocr" {
             description = "Copy text from selected area";
             release = true;
@@ -290,7 +293,6 @@ in
             description = "Increase screen brightness";
             repeating = true;
           })
-          (exec "SUPER + SHIFT + E" "hypr-desktop-action logout" { description = "Log out"; })
           (bind "SUPER + SHIFT + Q" "Close window" "hl.dsp.window.close()")
           (bind "SUPER + F" "Toggle fullscreen" "hl.dsp.window.fullscreen()")
           (bind "SUPER + SHIFT + space" "Toggle floating window" "hl.dsp.window.float()")

@@ -39,8 +39,7 @@ The old i3, startx, autorandr, and Plasma session definitions are removed.
   Each Fuzzel shortcut has its own frequency cache: gopass and work credentials
   use separate `fuzzel-credentials-<field>` and `fuzzel-work-credentials-<field>`
   files for password, username, and OTP. Keepmenu, process lists, system actions,
-  and confirmations use distinct `fuzzel-<menu>` files in the same cache directory;
-  palette confirmations do not share the logout shortcut's cache.
+  and confirmations use distinct `fuzzel-<menu>` files in the same cache directory.
   Credential caches contain labels and counts,
   not passwords; newly created menu caches are private to the user. Ranking
   uses launch counts, not recency-weighted frecency. Credential menus accept
@@ -333,6 +332,8 @@ screenshot/OCR shortcuts carry over. Notable differences:
 - Super+Shift+H/K moves a tab earlier; Super+Shift+J/L moves it later.
   Shifted arrow keys behave the same; ungrouped windows move normally.
 - Super+Shift+C/R reload the configuration, not restart the compositor.
+- Super+Shift+E captures all displays and opens the screenshot in Satty.
+  Log out is available from the power and session menu (Super+Backspace).
 - Super+Ctrl+R (i3 title formatting) has no equivalent and is omitted.
 - Super+Shift+T uses noninteractive sudo to stop matching processes across users
   (SIGTERM, like Super+T). It requires sudo permission; failures show a notification.

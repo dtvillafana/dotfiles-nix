@@ -166,8 +166,8 @@ update `secrets/buddy-watcher.json` through SOPS and rebuild. Restart
 ## Headscale
 
 Normal NixOS hosts connect to `https://ts.dvilla.me` automatically (the connection is
-shared by all users), except `capcuDell`, where Tailscale is disabled because the
-office firewall blocks Headscale. The tunnel UDP port is open, exit-node client
+shared by all users). `capcuDell` uses `--shields-up` to block incoming connections
+from tailnet peers. The tunnel UDP port is open, exit-node client
 routing is enabled, and failed enrollment/settings attempts retry automatically.
 `secrets/secrets.json` must contain a valid, reusable `headscale_preauth_key`, and
 each host must have a user SSH key that can decrypt that file. When adding a new
@@ -189,7 +189,8 @@ and brings Tailscale up if it is disconnected, explicitly using `https://ts.dvil
 After a reboot or configuration switch, it defaults to mesh-only mode.
 Check `tailscaled-autoconnect.service` if Headscale is not connected.
 The toggle reads the configured exit-node preference, not peer reachability.
-It waits for `tailscale set` and `tailscale up` to finish; if this takes many seconds, check
+It applies both settings with one `tailscale up` using the host's configured flags.
+If this takes many seconds, check
 `journalctl -u tailscaled` for daemon/control-server errors. A configuration
 switch can reapply the mesh-only defaults through `tailscaled-set.service`.
 

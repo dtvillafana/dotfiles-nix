@@ -9,6 +9,22 @@
       ...
     }:
     let
+      hostnameFlag = "--hostname=${config.networking.hostName}";
+      loginFlags = [
+        "--login-server=https://ts.dvilla.me"
+        hostnameFlag
+      ];
+      meshFlags = [
+        "--exit-node="
+        "--accept-dns=false"
+      ];
+      # Keep host-specific flags (e.g. --shields-up) and supply the mode at runtime.
+      toggleUpFlags =
+        if secretsEnabled then
+          lib.subtractLists meshFlags config.services.tailscale.extraUpFlags
+        else
+          loginFlags ++ config.services.tailscale.extraUpFlags;
+
       headscaleGitDns = pkgs.writeShellApplication {
         name = "headscale-git-dns";
         runtimeInputs = [
@@ -51,17 +67,8 @@
       }
       // lib.optionalAttrs secretsEnabled {
         authKeyFile = config.sops.secrets.headscale_preauth_key.path;
-        extraUpFlags = [
-          "--login-server=https://ts.dvilla.me"
-          "--hostname=${config.networking.hostName}"
-          "--exit-node="
-          "--accept-dns=false"
-        ];
-        extraSetFlags = [
-          "--hostname=${config.networking.hostName}"
-          "--exit-node="
-          "--accept-dns=false"
-        ];
+        extraUpFlags = loginFlags ++ meshFlags;
+        extraSetFlags = [ hostnameFlag ] ++ meshFlags;
       };
 
       systemd.services.tailscaled-autoconnect =
@@ -134,10 +141,7 @@
               accept_dns=true
             fi
 
-            /run/wrappers/bin/sudo ${lib.getExe pkgs.tailscale} set --exit-node="$exit_node" --accept-dns="$accept_dns"
-            /run/wrappers/bin/sudo ${lib.getExe pkgs.tailscale} up \
-              --login-server=https://ts.dvilla.me \
-              --hostname=${config.networking.hostName} \
+            /run/wrappers/bin/sudo ${lib.getExe pkgs.tailscale} up ${lib.escapeShellArgs toggleUpFlags} \
               --exit-node="$exit_node" \
               --accept-dns="$accept_dns"
             if [ "$accept_dns" = false ]; then

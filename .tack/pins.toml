@@ -61,6 +61,10 @@ type = "fetch"
 url = "github:nix-community/home-manager/release-26.05"
 follows = { nixpkgs = "nixpkgs" }
 
+[inputs.hypr-window-rotate-src]
+url = "github:dox187/hypr-window-rotate/v0.1.0"
+type = "fetch"
+
 [inputs.hyprland-vnc-patch]
 url = "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch"
 type = "fetch"

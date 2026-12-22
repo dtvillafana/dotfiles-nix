@@ -15,6 +15,7 @@
     "hokum": "github:anomalyco/hokum",
     "hokum-rune-src": "github:anomalyco/rune?rev=761490e922fc472b153215ee879500ec2a6a53fa",
     "home-manager": "github:nix-community/home-manager/release-26.05",
+    "hypr-window-rotate-src": "github:dox187/hypr-window-rotate/v0.1.0",
     "hyprland-vnc-patch": "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch",
     "hyprmon-src": "github:erans/hyprmon?rev=43f06d7e6d144df2d200914fdc695d74f11ed721",
     "hyprwhichkey-src": "github:Juhan280/hyprwhichkey?rev=6f4408e456bbd6b33f43845d797b92407037ae74",
@@ -187,6 +188,19 @@
     "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
     "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
     "lastModified": 1796054176,
+    "public": true
+  },
+  "hypr-window-rotate-src": {
+    "type": "github",
+    "owner": "dox187",
+    "repo": "hypr-window-rotate",
+    "rev": "2f7a2dd4d28bf6fcdb53c95716d92e1d40e045e5",
+    "narHash": "sha256-XZMkZtcP4V1ps5HkIswUCID2rcsppcYd4wKgglsdVWM=",
+    "lastModified": 1793211888,
+    "archive": {
+      "hash": "sha256-Dd43x9E4jUCcEek+S19nyg1eSotWCRUhID7XsiYYcbY=",
+      "outHash": "sha256-e/JzV6dZUmEsX0+XMEypx4B0zMaPdv5P8+X4Cddpk5Y="
+    },
     "public": true
   },
   "hyprland-vnc-patch": {

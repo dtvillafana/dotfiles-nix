@@ -1,0 +1,54 @@
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -11,7 +11,7 @@
+ //    (IElementRenderer::drawSurface hook). UV fitting is computed in the unrotated frame
+ //    (IElementRenderer::calculateUVForSurface hook).
+ //  - Input: pointer coordinates sent to the client are rotated back (CSeatManager hooks) and surface picking
+-//    uses the unrotated point (CViewHitTester::windowSurfaceAt hook).
++//    uses the unrotated point (CCompositor::vectorWindowToSurface hook).
+ //  - Damage: partial surface damage would land on the wrong spot, so any damage repaints the whole window.
+ //
+ // Popups (menus, tooltips) are not rotated; they keep their normal position and input.
+@@ -20,11 +20,11 @@
+ #include <hyprland/src/desktop/view/Window.hpp>
+ #include <hyprland/src/desktop/view/WLSurface.hpp>
+ #include <hyprland/src/desktop/state/FocusState.hpp>
+-#include <hyprland/src/desktop/state/ViewHitTester.hpp>
++#include <hyprland/src/Compositor.hpp>
+ #include <hyprland/src/managers/SeatManager.hpp>
+ #include <hyprland/src/managers/input/InputManager.hpp>
+ #include <hyprland/src/protocols/core/Compositor.hpp>
+-#include <hyprland/src/output/Monitor.hpp>
++#include <hyprland/src/helpers/Monitor.hpp>
+ #include <hyprland/src/render/Renderer.hpp>
+ #include <hyprland/src/render/ElementRenderer.hpp>
+ #include <hyprland/src/render/Texture.hpp>
+@@ -158,7 +158,7 @@
+ 
+ // Input-side geometry (no render offsets, like the input manager).
+ static CBox inputBoxFor(const PHLWINDOW& w) {
+-    return CBox{w->position(IGeometric::GEOMETRIC_CURRENT), w->size(IGeometric::GEOMETRIC_CURRENT)};
++    return w->getWindowMainSurfaceBox();
+ }
+ 
+ // What has to be added to a surface-local coordinate computed by Hyprland for the visual point pos,
+@@ -256,8 +256,8 @@
+ // ---------------------------------------------------------------------------------------------------------------------
+ // hooks: input
+ 
+-typedef SP<CWLSurfaceResource> (*origWindowSurfaceAt)(const void*, const Vector2D&, PHLWINDOW, Vector2D&);
+-static SP<CWLSurfaceResource> hkWindowSurfaceAt(const void* thisptr, const Vector2D& pos, PHLWINDOW window, Vector2D& surfaceLocal) {
++typedef SP<CWLSurfaceResource> (*origWindowSurfaceAt)(CCompositor*, const Vector2D&, PHLWINDOW, Vector2D&);
++static SP<CWLSurfaceResource> hkWindowSurfaceAt(CCompositor* thisptr, const Vector2D& pos, PHLWINDOW window, Vector2D& surfaceLocal) {
+     const auto ORIG = (origWindowSurfaceAt)g_windowSurfaceAtHook->m_original;
+     const int  Q    = window ? quartersFor(window.get()) : 0;
+ 
+@@ -420,7 +420,7 @@
+     g_drawSurfaceHook       = hookByName("drawSurface", "Render::IElementRenderer::drawSurface(", (void*)&hkDrawSurface);
+     g_calculateUVHook       = hookByName("calculateUVForSurface", "Render::IElementRenderer::calculateUVForSurface(", (void*)&hkCalculateUV);
+     g_damageSurfaceHook     = hookByName("damageSurface", "Render::IHyprRenderer::damageSurface(", (void*)&hkDamageSurface);
+-    g_windowSurfaceAtHook   = hookByName("windowSurfaceAt", "Desktop::CViewHitTester::windowSurfaceAt(", (void*)&hkWindowSurfaceAt);
++    g_windowSurfaceAtHook   = hookByName("vectorWindowToSurface", "CCompositor::vectorWindowToSurface(", (void*)&hkWindowSurfaceAt);
+     g_setPointerFocusHook   = hookByName("setPointerFocus", "CSeatManager::setPointerFocus(", (void*)&hkSetPointerFocus);
+     g_sendPointerMotionHook = hookByName("sendPointerMotion", "CSeatManager::sendPointerMotion(", (void*)&hkSendPointerMotion);
+ 

@@ -123,6 +123,7 @@
           imports = [
             inputs.nix-index-database.homeModules.nix-index
             self.homeModules.hyprland
+            self.homeModules.hyprlandWindowRotation
             self.homeModules.browsers
             self.homeModules.braveVir
             self.homeModules.zathura

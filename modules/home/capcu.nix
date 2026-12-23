@@ -278,6 +278,28 @@
             hostname = "127.0.0.1";
             port = 4097;
           };
+          opencode.settings = {
+            websearch.provider = "random";
+            policies = [
+              {
+                action = "websearch.use";
+                resource = "*";
+                effect = "deny";
+              }
+            ]
+            ++
+              map
+                (resource: {
+                  action = "websearch.use";
+                  inherit resource;
+                  effect = "allow";
+                })
+                [
+                  "tinyfish"
+                  "exa"
+                  "tavily"
+                ];
+          };
 
           # Paths are rendered from sops into the Claude and OpenCode global configs.
           agentRuntimeSecrets = lib.mkIf secretsEnabled [

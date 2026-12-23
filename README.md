@@ -168,18 +168,30 @@ If GitHub invalidates the worker token or you rotate the webhook secret,
 update `secrets/buddy-watcher.json` through SOPS and rebuild. Restart
 `agent-deck-watcher-engine` and then `github-watcher-tunnel` if needed.
 
-## Rapid7 Insight Agent (capcu)
+## Endpoint agents (capcu)
 
-On `capcuDell` and `cap765`, `rapid7-session.service` starts `ir_agent.service`
-at the first `capcu` login and stops it after the last `capcu` logout. SSH logins
-count, and locking the desktop keeps the session open. While running, the agent
-has root access across the host, including concurrent `vir` sessions. Bootstrap
-configurations omit both services and the enrollment secrets.
+On `capcuDell` and `cap765`, `capcu-agent-session.service` starts
+`capcu-agents.target` at the first `capcu` login and stops it after the last
+`capcu` logout. SSH logins count, and locking the desktop keeps a session open.
+The agents run as root across the host, including concurrent `vir` sessions.
+Bootstrap configurations omit the agents, timers and enrollment secrets.
+
+| Agent | Service | Agent-managed installation |
+| --- | --- | --- |
+| Rapid7 Insight Agent | `ir_agent` | `/opt/rapid7/ir_agent` |
+| CrowdStrike Falcon Sensor | `falcon-sensor` | `/opt/CrowdStrike` |
+| ManageEngine Endpoint Central | `dcservice` | `/usr/local/manageengine/uems_agent` |
 
 The first build needs access to the private `vendor-packages` pin. The two
-`capcu` SSH keys are the SOPS recipients for `secrets/rapid7.json`. The agent
-maintains its own updates and configuration under `/opt/rapid7/ir_agent`.
-Check both services with `systemctl status rapid7-session ir_agent`.
+`capcu` SSH keys are the SOPS recipients for `secrets/rapid7.json` and
+`secrets/endpoint-agents.json`. Falcon uses the CID on first setup. Endpoint
+Central registers with the supplied server information before `dcservice`
+starts. Its hourly upgrade checks and two-hourly log uploads run only during
+`capcu` sessions. Rebuilds preserve each agent's local identity and updates.
+
+After switching, check `systemctl status capcu-agent-session capcu-agents.target
+ir_agent falcon-sensor dcservice`. For registration issues, check
+`journalctl -b -u endpoint-central-register -u dcservice`.
 
 ## Headscale
 

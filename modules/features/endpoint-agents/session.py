@@ -1,4 +1,4 @@
-"""Run the host agent from the first capcu login until the last logout."""
+"""Run the host's endpoint agents from the first capcu login until the last logout."""
 
 import json
 import select
@@ -35,7 +35,8 @@ def monitor_sessions() -> None:
             if current != previous:
                 action = "start" if current else "stop"
                 subprocess.run(
-                    ["systemctl", "--no-block", action, "ir_agent.service"], check=True
+                    ["systemctl", "--no-block", action, "capcu-agents.target"],
+                    check=True,
                 )
                 previous = current
             poll.poll()

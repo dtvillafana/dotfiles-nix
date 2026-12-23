@@ -19,7 +19,7 @@ let
         self.nixosModules.capcuDellDesktop
         self.nixosModules.capcuDellHardware
         self.nixosModules.capcuHome
-        self.nixosModules.rapid7
+        self.nixosModules.capcuEndpointAgents
         self.nixosModules.hermesM365Email
         self.nixosModules.localModelsBlackwell
         { home-manager.users.capcu.imports = [ self.homeModules.opencomputeruse-remmina ]; }

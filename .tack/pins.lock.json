@@ -592,9 +592,9 @@
     "type": "git",
     "url": "https://ccugitea.capcu.org/CapCU/vendor-packages",
     "ref": "refs/heads/master",
-    "rev": "09555aa8c654f4aa21cd7e5a3816f6b75e0108a4",
-    "narHash": "sha256-mZu9M5/qT+uGI7yUwzpgsMGkpZwGvwCpRda0m9uCylg=",
-    "lastModified": 1797986503
+    "rev": "4fa17a59791c8c3f2cc2f812e1461016e747df8c",
+    "narHash": "sha256-Ch5eHAhQuCYOAdLAj0NQ2Q7yWQuf9PgwiomY1C4jp3M=",
+    "lastModified": 1798052209
   },
   "wayvnc-cursor-patch": {
     "type": "path",

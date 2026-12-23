@@ -168,6 +168,19 @@ If GitHub invalidates the worker token or you rotate the webhook secret,
 update `secrets/buddy-watcher.json` through SOPS and rebuild. Restart
 `agent-deck-watcher-engine` and then `github-watcher-tunnel` if needed.
 
+## Rapid7 Insight Agent (capcu)
+
+On `capcuDell` and `cap765`, `rapid7-session.service` starts `ir_agent.service`
+at the first `capcu` login and stops it after the last `capcu` logout. SSH logins
+count, and locking the desktop keeps the session open. While running, the agent
+has root access across the host, including concurrent `vir` sessions. Bootstrap
+configurations omit both services and the enrollment secrets.
+
+The first build needs access to the private `vendor-packages` pin. The two
+`capcu` SSH keys are the SOPS recipients for `secrets/rapid7.json`. The agent
+maintains its own updates and configuration under `/opt/rapid7/ir_agent`.
+Check both services with `systemctl status rapid7-session ir_agent`.
+
 ## Headscale
 
 Normal NixOS hosts connect to `https://ts.dvilla.me` automatically (the connection is

@@ -290,6 +290,10 @@ type = "fetch"
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
 
+[inputs.vendor-packages]
+url = "git+https://ccugitea.capcu.org/CapCU/vendor-packages?ref=master"
+type = "fetch"
+
 [inputs.wayvnc-cursor-patch]
 url = "path:./modules/hosts/capcuDell/_vnc/wayvnc-overlay-cursor.patch"
 type = "fetch"

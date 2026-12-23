@@ -567,11 +567,11 @@
                   "openai-explore" = mkExplore "openai/gpt-6-luna#medium" // {
                     description = "Luna: inexpensive, read-only file discovery, symbol searches, and targeted codebase questions. Specify quick, medium, or very thorough exploration. Use openai-complex for architectural reasoning or difficult debugging, not this agent.";
                   };
-                  "openai-general" = mkGeneral "openai/gpt-6.1-terra#medium" // {
-                    description = "Terra: bounded research, source-backed synthesis, browser workflows, writing, and straightforward implementation with clear acceptance criteria. Use openai-complex instead for ambiguous requirements, architecture, difficult debugging, security-sensitive code, or tightly coupled cross-file changes.";
+                  "openai-general" = mkGeneral "openai/gpt-6.3-astra#high" // {
+                    description = "Sol: bounded research, source-backed synthesis, browser workflows, writing, and straightforward implementation with clear acceptance criteria. Use openai-complex instead for ambiguous requirements, architecture, difficult debugging, security-sensitive code, or tightly coupled cross-file changes.";
                   };
-                  "openai-complex" = mkGeneral "openai/gpt-6.2-sol#medium" // {
-                    description = "Sol: complex coding, architectural analysis, difficult debugging, security-sensitive code, and tightly coupled cross-file changes. Also use when a bounded Terra task fails validation or reveals unexpected complexity. Prefer openai-explore for discovery and openai-general for routine, well-scoped work.";
+                  "openai-complex" = mkGeneral "openai/gpt-6.3-astra#xhigh" // {
+                    description = "Astra: complex coding, architectural analysis, difficult debugging, security-sensitive code, and tightly coupled cross-file changes. Also use when a bounded Terra task fails validation or reveals unexpected complexity. Prefer openai-explore for discovery and openai-general for routine, well-scoped work.";
                   };
                   "openai-use" = {
                     model = "openai/gpt-6.1-terra#medium";
@@ -605,10 +605,10 @@
                   };
                   "openai-build" =
                     (mkBuild {
-                      model = "openai/gpt-6.2-sol#high";
+                      model = "openai/gpt-6.3-astra#high";
                       explore = "openai-explore";
                       general = "openai-general";
-                      description = "Sol high: primary implementation agent for architecture, debugging, and cross-file changes. When delegation is requested, choose Luna for discovery, Terra for bounded routine work, and Sol for complex work.";
+                      description = "Astra high: primary implementation agent for architecture, debugging, and cross-file changes. When delegation is requested, choose Luna for discovery, Terra for bounded routine work, and Astra for complex work.";
                     })
                     // {
                       permissions = mkFamilySubagentPerms "openai-explore" "openai-general" ++ [
@@ -616,9 +616,9 @@
                       ];
                     };
                   "openai-plan" = mkPlan {
-                    model = "openai/gpt-6.2-sol#high";
+                    model = "openai/gpt-6.3-astra#max";
                     explore = "openai-explore";
-                    description = "Sol high: read-only architectural investigation and implementation planning. May delegate discovery to openai-explore when requested; switch to openai-build for implementation.";
+                    description = "Astra max: read-only architectural investigation and implementation planning. May delegate discovery to openai-explore when requested; switch to openai-build for implementation.";
                   };
                 };
                 providers.openai = {

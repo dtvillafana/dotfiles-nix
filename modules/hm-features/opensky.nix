@@ -6,6 +6,7 @@
       packages = pkgs.lib.optionalAttrs (system == "x86_64-linux") {
         opensky = pkgs.callPackage ../../packages/opensky.nix {
           inherit (inputs) opensky-src opensky-whisper-base;
+          inherit (inputs.llm-agents.packages.${system}) codex;
         };
       };
     };

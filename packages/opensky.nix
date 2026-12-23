@@ -1,6 +1,7 @@
 {
   lib,
   buildNpmPackage,
+  codex,
   copyDesktopItems,
   coreutils,
   electron_45,
@@ -23,6 +24,7 @@
 let
   manifest = builtins.fromJSON (builtins.readFile "${opensky-src}/package.json");
   desktopTools = lib.makeBinPath [
+    codex
     grim
     util-linux
     wl-clipboard
@@ -44,7 +46,11 @@ buildNpmPackage {
   # Use Opensky's packaged server lifecycle on Linux. Only the primary Electron
   # instance starts it, waits for readiness, retries on failure and owns cleanup.
   postPatch = ''
+    # Name the main process for pkill -x OpenSky, independently of its WM class.
     substituteInPlace app/main.js \
+      --replace-fail 'const linux = process.platform === "linux";' \
+        'const linux = process.platform === "linux";
+        process.title = "OpenSky";' \
       --replace-fail 'if (linux || process.env.OPENSKY_WHISPER_PORT) return;' \
         'if (process.env.OPENSKY_WHISPER_PORT) return;' \
       --replace-fail 'new WhisperServer(packagedPrograms("whisper"))' \

@@ -316,9 +316,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "bb6f430c262539e5f9761e856ca232c498fdfc08",
-    "narHash": "sha256-uX4oCGNG/G8bWZJmu6+lqUm6YkzBrc9cO/fUhv4ynf4=",
-    "lastModified": 1797984630,
+    "rev": "a9ce5bcccbe7e932470190ef344b8c954e31ad68",
+    "narHash": "sha256-nBjtRxFPBLTvEZjzn0OJf9hiyYl4+MUai2gRO1JJ65w=",
+    "lastModified": 1798001356,
     "public": true
   },
   "m365-attachment-reader-src": {
@@ -438,12 +438,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "opensky",
-    "rev": "a01f749900cf8429c0c78c6a984a8694d4c0751b",
-    "narHash": "sha256-TH1KBzA9q6iNmDeLuj6uCoFlXH7dOcBY+kiGgcWf3xI=",
-    "lastModified": 1797997049,
+    "rev": "994999715eb07217df5c6f4c41951d9efbaf3bd6",
+    "narHash": "sha256-tb1zc11MlrDRQPa+bhVwGWvqUaEbRlhUwrhbVp29uJo=",
+    "lastModified": 1798001491,
     "archive": {
-      "hash": "sha256-tPOdiAbMvcJXPkjNWUnRpPqoyzry3VOtkgruEEtVk/M=",
-      "outHash": "sha256-sUznBhDApl9ZmVosH2w7Cnf/sMw1USLDxtzpxqeBu8s="
+      "hash": "sha256-CbgN8Ho7BEK14VW93x94JIL9hzFajegO8RhW7U08+ic=",
+      "outHash": "sha256-Xatf0E7ihgOr8TcegO7rA4/qmXD2chbtOzS00xZs5zI="
     },
     "public": true
   },

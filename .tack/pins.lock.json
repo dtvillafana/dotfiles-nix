@@ -41,6 +41,8 @@
     "octoprint-malyan-connection-fix-src": "github:OctoPrint/OctoPrint-MalyanConnectionFix?rev=5a935585a396c129f061e8c43227707562079e05",
     "octoprint-src": "github:OctoPrint/OctoPrint/1.11.8",
     "opencomputeruse-linux-x86_64": "https://github.com/IAmJSD/OpenComputerUse/releases/download/{tag}/opencomputeruse-linux-x86_64",
+    "opensky-src": "github:dtvillafana/opensky/main",
+    "opensky-whisper-base": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
     "proton-bridge-src": "github:dtvillafana/proton-bridge/master",
     "qwen3.5-9b-abliterated-blackwell-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q6_K.gguf",
     "qwen3.5-9b-abliterated-gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF/resolve/9f646d7eda193ddf2348134f3bff3d49eed7a2c6/Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
@@ -313,9 +315,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "a322642814db9fbd89d954caad857fc02181cd1f",
-    "narHash": "sha256-JeOmd8VfIZzUNTifZnY/beCDIwEpOZrNFSXIZG35KSE=",
-    "lastModified": 1797966666,
+    "rev": "bb6f430c262539e5f9761e856ca232c498fdfc08",
+    "narHash": "sha256-uX4oCGNG/G8bWZJmu6+lqUm6YkzBrc9cO/fUhv4ynf4=",
+    "lastModified": 1797984630,
     "public": true
   },
   "m365-attachment-reader-src": {
@@ -421,6 +423,25 @@
     "unpack": "file",
     "tag": "v0.11.1",
     "version": "0.11.1"
+  },
+  "opensky-src": {
+    "type": "github",
+    "owner": "dtvillafana",
+    "repo": "opensky",
+    "rev": "a01f749900cf8429c0c78c6a984a8694d4c0751b",
+    "narHash": "sha256-TH1KBzA9q6iNmDeLuj6uCoFlXH7dOcBY+kiGgcWf3xI=",
+    "lastModified": 1797997049,
+    "archive": {
+      "hash": "sha256-tPOdiAbMvcJXPkjNWUnRpPqoyzry3VOtkgruEEtVk/M=",
+      "outHash": "sha256-sUznBhDApl9ZmVosH2w7Cnf/sMw1USLDxtzpxqeBu8s="
+    },
+    "public": true
+  },
+  "opensky-whisper-base": {
+    "type": "fixed",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
+    "sha256": "sha256-YO1bw90U7qhWST0zQ0m0BXgt3K8AKNS130CINF+6Lv4=",
+    "unpack": "file"
   },
   "proton-bridge-src": {
     "type": "github",

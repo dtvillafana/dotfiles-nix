@@ -180,6 +180,16 @@ type = "fixed"
 unpack = "file"
 tag = "v{version}"
 
+[inputs.opensky-src]
+url = "github:dtvillafana/opensky/main"
+type = "fetch"
+
+[inputs.opensky-whisper-base]
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin"
+type = "fixed"
+unpack = "file"
+frozen = true
+
 [inputs.proton-bridge-src]
 url = "github:dtvillafana/proton-bridge/master"
 type = "fetch"

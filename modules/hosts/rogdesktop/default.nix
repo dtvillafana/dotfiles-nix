@@ -28,8 +28,13 @@ let
         self.nixosModules.sheepit
         # Follow PipeWire's default input so Hex can share the mic with browsers.
         { home-manager.users.vir.programs.hex.settings.microphone = null; }
-        # vir's Browse relay uses the upstream default port on this host.
-        { home-manager.users.capcu.browse.relayPort = 19990; }
+        {
+          home-manager.users.capcu = {
+            imports = [ self.homeModules.opensky ];
+            # vir's Browse relay uses the upstream default port on this host.
+            browse.relayPort = 19990;
+          };
+        }
       ];
       specialArgs = {
         inherit secretsEnabled;

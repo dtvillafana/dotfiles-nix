@@ -376,7 +376,8 @@
             on-sigusr1 = "hide";
             on-sigusr2 = "show";
             modules-left = [
-              "hyprland/workspaces"
+              # Waybar 0.15's Hyprland module sends legacy dispatch commands in Lua sessions.
+              "ext/workspaces"
               "hyprland/submap"
             ];
             modules-center = [ "hyprland/window" ];
@@ -390,9 +391,10 @@
               "clock"
               "tray"
             ];
-            "hyprland/workspaces" = {
+            "ext/workspaces" = {
               format = "{name}";
               all-outputs = false;
+              on-click = "activate";
             };
             "hyprland/window" = {
               align = 0.5;

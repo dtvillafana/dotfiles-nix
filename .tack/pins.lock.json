@@ -32,6 +32,7 @@
     "m365-attachment-reader-src": "github:dtvillafana/Outlook-Email-MCP?rev=7f1d7d286451d04daf61881ccbdbd6ffa7037a13",
     "m365-tui": "github:dtvillafana/m365-tui",
     "mcp-for-blender-src": "github:ahujasid/mcp-for-blender?rev=60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4",
+    "mcp-nixos": "github:utensils/mcp-nixos/v3.2.0",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-on-droid": "github:nix-community/nix-on-droid",
     "nixpkgs": "https://flakehub.com/f/NixOS/nixpkgs/0.2605.0",
@@ -345,6 +346,15 @@
     "rev": "60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4",
     "narHash": "sha256-GFKE8+PU9+BnuMPK03UpCIfEB6aJjCaDw9d6S42NWc4=",
     "lastModified": 1790750363,
+    "public": true
+  },
+  "mcp-nixos": {
+    "type": "github",
+    "owner": "utensils",
+    "repo": "mcp-nixos",
+    "rev": "12760b8e928839be51a807ec4f64de874bc4f83d",
+    "narHash": "sha256-G8ZzaO4AGGkWCEqcsVHW8nXkbV6OQglrvzgeOz8lCio=",
+    "lastModified": 1797701307,
     "public": true
   },
   "nix-index-database": {

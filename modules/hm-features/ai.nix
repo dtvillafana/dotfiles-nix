@@ -34,10 +34,11 @@
         fi
         exec ${lib.getExe antigravity} "''${dirs[@]}" "$@"
       '';
+      mcpNixos = inputs.mcp-nixos.packages.${system}.default;
       mcpServers = lib.recursiveUpdate {
         nixos = {
           type = "local";
-          command = [ (lib.getExe pkgs.mcp-nixos) ];
+          command = [ (lib.getExe mcpNixos) ];
           environment.MCP_NIXOS_TRANSPORT = "stdio";
           codemode = false;
         };
@@ -198,7 +199,7 @@
             llm-agents.packages.${system}.grok
             llm-agents.packages.${system}.herdr
             llm-agents.packages.${system}.opencode2
-            pkgs.mcp-nixos
+            mcpNixos
           ];
 
           # Keep the global MCP file writable and remove only previously managed
@@ -356,7 +357,7 @@
                     if [ ! -e "$source_config" ]; then
                       source_config=${pkgs.writeText "empty-claude-config.json" "{}"}
                     fi
-                    ${lib.getExe pkgs.jq} --arg command "${lib.getExe pkgs.mcp-nixos}" \
+                    ${lib.getExe pkgs.jq} --arg command "${lib.getExe mcpNixos}" \
                       '.mcpServers.nixos = {type: "stdio", command: $command, args: [], env: {MCP_NIXOS_TRANSPORT: "stdio"}}' \
                       "$source_config" > "$temporary_config"
                     mv "$temporary_config" "$claude_config"

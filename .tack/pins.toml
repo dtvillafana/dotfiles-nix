@@ -143,6 +143,11 @@ follows = { nixpkgs = "nixpkgs" }
 url = "github:ahujasid/mcp-for-blender?rev=60d2a31b4632a7bc178f3dd636f7e68dfb5c8ae4"
 type = "fetch"
 
+# 26.05's mcp-nixos only probes retired search index generations.
+[inputs.mcp-nixos]
+url = "github:utensils/mcp-nixos/v3.2.0"
+follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
 follows = { nixpkgs = "nixpkgs" }

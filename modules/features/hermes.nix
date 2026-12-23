@@ -119,7 +119,7 @@
           createUser = false;
           extraPackages = config.home-manager.users.${agent.user}.home.packages;
           mcpServers.nixos = {
-            command = lib.getExe pkgs.mcp-nixos;
+            command = lib.getExe inputs.mcp-nixos.packages.${pkgs.stdenv.hostPlatform.system}.default;
             env.MCP_NIXOS_TRANSPORT = "stdio";
           };
           environment = {

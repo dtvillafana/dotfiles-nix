@@ -32,9 +32,9 @@ For a local checkout, use `path:/home/vir/git-repos/dotfiles-nix` instead of the
 ## Updating Nix pins
 
 The repo's sources are declared in [`.tack/pins.toml`](.tack/pins.toml) and locked in
-`.tack/pins.lock.json`. From the repo root, run `tack look` to preview updates,
-`tack update` to update the pin set, or `tack update <pin> ...` to update selected
-pins. Before the first rebuild, use `nix run .#tack -- update <pin> ...` if Tack
+`.tack/pins.lock.json`. From the repo root, run `tack look --exclude=vendor-packages`
+to preview updates, `tack update` to update the pin set, or `tack update <pin> ...`
+to update selected pins. Before the first rebuild, use `nix run .#tack -- update <pin> ...` if Tack
 isn't on your path. Static downloads are frozen so routine updates skip them.
 To replace one, update its URL and run `tack update <pin> --accept`.
 OpenComputerUse follows the newest stable release tag during routine updates.
@@ -182,15 +182,21 @@ Bootstrap configurations omit the agents, timers and enrollment secrets.
 | CrowdStrike Falcon Sensor | `falcon-sensor` | `/opt/CrowdStrike` |
 | ManageEngine Endpoint Central | `dcservice` | `/usr/local/manageengine/uems_agent` |
 
-The first build needs access to the private `vendor-packages` pin. The two
-`capcu` SSH keys are the SOPS recipients for `secrets/rapid7.json` and
+System rebuilds do not fetch the private `vendor-packages` pin.
+`capcu-agent-packages.service` fetches it as `capcu` at login when the pinned
+installers are missing. First-time provisioning needs access to CapCU Gitea.
+To update the pin, run `tack update vendor-packages` as `capcu` on the work network.
+The two `capcu` SSH keys are the SOPS recipients for `secrets/rapid7.json` and
 `secrets/endpoint-agents.json`. Falcon uses the CID on first setup. Endpoint
 Central registers with the supplied server information before `dcservice`
 starts. Its hourly upgrade checks and two-hourly log uploads run only during
 `capcu` sessions. Rebuilds preserve each agent's local identity and updates.
 
 After switching, check `systemctl status capcu-agent-session capcu-agents.target
-ir_agent falcon-sensor dcservice`. For registration issues, check
+ir_agent falcon-sensor dcservice`. For installer fetch or build issues, check
+`journalctl -b -u capcu-agent-packages`; after restoring work network access, retry
+with `sudo systemctl restart capcu-agents.target` while logged in as `capcu`.
+For registration issues, check
 `journalctl -b -u endpoint-central-register -u dcservice`.
 
 ## Headscale

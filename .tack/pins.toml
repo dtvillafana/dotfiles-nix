@@ -291,8 +291,10 @@ type = "fetch"
 url = "github:numtide/treefmt-nix"
 
 [inputs.vendor-packages]
+# Refresh explicitly as capcu; routine pin updates must work off the work network.
 url = "git+https://ccugitea.capcu.org/CapCU/vendor-packages?ref=master"
 type = "fetch"
+frozen = true
 
 [inputs.wayvnc-cursor-patch]
 url = "path:./modules/hosts/capcuDell/_vnc/wayvnc-overlay-cursor.patch"

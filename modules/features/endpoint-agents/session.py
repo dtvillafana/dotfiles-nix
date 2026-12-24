@@ -8,6 +8,9 @@ import sys
 from systemd import login
 
 
+TARGET = "capcu-agents.target"
+
+
 def logged_in() -> bool:
     sessions = subprocess.check_output(["loginctl", "list-sessions", "--json=short"])
     for session in json.loads(sessions):
@@ -29,13 +32,19 @@ def monitor_sessions() -> None:
     with login.Monitor("session") as monitor:
         poll = select.poll()
         poll.register(monitor, monitor.get_events())
-        previous = None
+        # A stop on an inactive target still cancels PartOf jobs queued by a
+        # NixOS switch. Start from the target's state, not a synthetic logout.
+        state = subprocess.check_output(
+            ["systemctl", "show", "--property=ActiveState", "--value", TARGET],
+            text=True,
+        ).strip()
+        previous = state in {"active", "activating"}
         while True:
             current = logged_in()
             if current != previous:
                 action = "start" if current else "stop"
                 subprocess.run(
-                    ["systemctl", "--no-block", action, "capcu-agents.target"],
+                    ["systemctl", "--no-block", action, TARGET],
                     check=True,
                 )
                 previous = current

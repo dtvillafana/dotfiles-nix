@@ -9,18 +9,39 @@
       ...
     }:
     let
-      inherit (inputs) vendor-packages;
-      rapid7 = pkgs.callPackage ../../../packages/rapid7-insight-agent.nix { inherit vendor-packages; };
-      falcon = pkgs.callPackage ../../../packages/falcon-sensor.nix { inherit vendor-packages; };
-      endpointCentral = pkgs.callPackage ../../../packages/endpoint-central-agent.nix {
-        inherit vendor-packages;
+      # Match Tack's fetchTree output without fetching it during the system build.
+      vendor-packages = pkgs.requireFile {
+        name = "source";
+        hash = inputs._meta.vendor-packages.narHash;
+        hashMode = "recursive";
+        message = "The vendor-packages pin is fetched by capcu-agent-packages.service.";
       };
+      installers = pkgs.linkFarm "capcu-agent-installers" {
+        rapid7 = pkgs.callPackage ../../../packages/rapid7-insight-agent.nix { inherit vendor-packages; };
+        falcon = pkgs.callPackage ../../../packages/falcon-sensor.nix { inherit vendor-packages; };
+        endpoint-central = pkgs.callPackage ../../../packages/endpoint-central-agent.nix {
+          inherit vendor-packages;
+        };
+      };
+      # Keep the recipe in the system closure; realize its output at capcu login.
+      installerPath = builtins.unsafeDiscardStringContext installers.outPath;
+      vendorPath = builtins.unsafeDiscardStringContext vendor-packages.outPath;
+      installerRecipe = pkgs.writeText "capcu-agent-installers.nix" ''
+        let
+          cached = builtins.pathExists "${installerPath}"
+            || builtins.pathExists "${vendorPath}";
+          source = (import ${../../../.tack} {}).vendor-packages;
+        in
+        assert cached || toString source == "${vendorPath}";
+        import ${builtins.unsafeDiscardOutputDependency installers.drvPath}
+      '';
       base = "/usr/local/manageengine/uems_agent";
       secrets = config.sops.secrets;
       python = pkgs.python3.withPackages (p: [ p.systemd-python ]);
       session = "${python}/bin/python ${./session.py}";
       target = "capcu-agents.target";
       monitor = "capcu-agent-session.service";
+      provision = "capcu-agent-packages.service";
       maintenance = [
         "dcagentupgrader"
         "endpoint-central-log-upload"
@@ -99,6 +120,10 @@
             };
             serviceConfig.ExecCondition = "${session} --check";
           }))
+          (lib.genAttrs [ "ir_agent" "falcon-sensor" "endpoint-central-register" ] (_: {
+            wants = [ provision ];
+            after = [ provision ];
+          }))
           # Vendor updaters run /bin/bash scripts. Keep the mapping local to these services.
           (lib.genAttrs ([ "falcon-sensor" ] ++ uemsServices) (_: {
             serviceConfig = {
@@ -150,6 +175,28 @@
               };
             };
 
+            capcu-agent-packages = {
+              description = "Provision endpoint agent installers as capcu";
+              partOf = [ target ];
+              after = [ monitor ];
+              path = [
+                config.systemd.package
+                pkgs.git
+              ];
+              environment.GIT_TERMINAL_PROMPT = "0";
+              serviceConfig = {
+                Type = "oneshot";
+                User = "capcu";
+                StateDirectory = "capcu-agent-installers";
+                StateDirectoryMode = "0700";
+                RemainAfterExit = true;
+                ExecCondition = "${session} --check";
+                # Materialize the fixed-output source in the store, not a lazy tree.
+                ExecStart = "${lib.getExe config.nix.package} build --option lazy-trees false --file ${installerRecipe} --out-link \${STATE_DIRECTORY}/current";
+                TimeoutStartSec = "5min";
+              };
+            };
+
             # The Rapid7 updater expects this exact unit name.
             ir_agent = {
               description = "Rapid7 Insight Agent";
@@ -167,7 +214,7 @@
                 util-linux
               ];
               preStart = ''
-                ${pkgs.bash}/bin/bash ${./install-rapid7.sh} ${rapid7}/components
+                ${pkgs.bash}/bin/bash ${./install-rapid7.sh} ${installerPath}/rapid7/components
               '';
               serviceConfig = {
                 # The bootstrap updater probes /bin/systemctl directly.
@@ -202,7 +249,7 @@
                 openssl
               ];
               preStart = ''
-                ${pkgs.bash}/bin/bash ${./install-falcon.sh} ${falcon}
+                ${pkgs.bash}/bin/bash ${./install-falcon.sh} ${installerPath}/falcon
               '';
               serviceConfig = {
                 LoadCredential = "cid:${secrets.FALCON_CID.path}";
@@ -227,7 +274,7 @@
                   "/etc/systemd/user"
                   "/usr/bin"
                 ];
-                ExecStart = "${pkgs.bash}/bin/bash ${./register-endpoint-central.sh} ${base} ${endpointCentral}";
+                ExecStart = "${pkgs.bash}/bin/bash ${./register-endpoint-central.sh} ${base} ${installerPath}/endpoint-central";
               };
             };
             dcservice = {

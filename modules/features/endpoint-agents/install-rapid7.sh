@@ -33,10 +33,15 @@ install_component() {
   fi
 }
 
-install_component insight_agent ir_agent
-install_component agent_core rapid7_agent_core
-install_component endpoint_broker rapid7_endpoint_broker
-install_component bootstrap bootstrap
+if [[ -d $components ]]; then
+  install_component insight_agent ir_agent
+  install_component agent_core rapid7_agent_core
+  install_component endpoint_broker rapid7_endpoint_broker
+  install_component bootstrap bootstrap
+elif [[ ! -x $base/ir_agent ]]; then
+  echo "Rapid7 installers are unavailable; see capcu-agent-packages.service" >&2
+  exit 1
+fi
 
 ssl=$base/components/bootstrap/common/ssl
 mkdir -p "$ssl"

@@ -639,6 +639,10 @@
       giteaCredentialHelper =
         readOnlyCredentialStore
           osConfig.sops.templates."git-credentials-gitea".path;
+      personalUser = {
+        name = "dtvillafana";
+        email = "82293276+dtvillafana@users.noreply.github.com";
+      };
     in
     {
       programs.git = {
@@ -647,10 +651,11 @@
         includes = [
           {
             condition = "gitdir:~/git-repos/";
-            contents.user = {
-              name = "dtvillafana";
-              email = "82293276+dtvillafana@users.noreply.github.com";
-            };
+            contents.user = personalUser;
+          }
+          {
+            condition = "gitdir:~/.local/share/gopass/stores/";
+            contents.user = personalUser;
           }
           {
             condition = "gitdir:~/capcu-git-repos/";

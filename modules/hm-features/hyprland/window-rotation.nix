@@ -1,4 +1,4 @@
-{ inputs, self, ... }:
+{ self, ... }:
 {
   flake.homeModules.hyprlandWindowRotation =
     {
@@ -9,7 +9,7 @@
     }:
     let
       plugin = pkgs.callPackage ../../../packages/hypr-window-rotate.nix {
-        inherit (inputs) hypr-window-rotate-src;
+        inherit ((import ../../../.tack { inherit pkgs; })._patched) hypr-window-rotate-src;
         hyprland = osConfig.programs.hyprland.package;
       };
     in

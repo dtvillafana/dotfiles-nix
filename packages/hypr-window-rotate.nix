@@ -10,7 +10,6 @@ hyprlandPlugins.mkHyprlandPlugin {
   src = hypr-window-rotate-src;
   inherit hyprland;
 
-  patches = [ ../modules/hm-features/hyprland/window-rotate-0.55.patch ];
   makeFlags = [
     "PREFIX=$(out)"
     "LUA_PC=lua-5.5"

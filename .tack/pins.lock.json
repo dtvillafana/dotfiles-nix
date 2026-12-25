@@ -205,7 +205,20 @@
       "hash": "sha256-Dd43x9E4jUCcEek+S19nyg1eSotWCRUhID7XsiYYcbY=",
       "outHash": "sha256-e/JzV6dZUmEsX0+XMEypx4B0zMaPdv5P8+X4Cddpk5Y="
     },
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/qvvv1xpwifipmh8b3dgz4z9073r5a85f-source",
+      "narHash": "sha256-SaeTcz6po43JYzC88r5l95zGz2wn7hsjYJgeuD6kuJc=",
+      "lastModified": 1793211888,
+      "patches": [
+        {
+          "source": "../modules/hm-features/hyprland/window-rotate-0.55.patch",
+          "file": "../modules/hm-features/hyprland/window-rotate-0.55.patch",
+          "sha256": "e74aba60c68525a213c1d7d52fd3273d7a52c2cb07c05d0f8321b2c17005be12"
+        }
+      ],
+      "diff": "5f4160704c32d344e73ab324e545c76891b37a81c600aafa6d4fba7ec0011bfe"
+    }
   },
   "hyprland-vnc-patch": {
     "type": "path",

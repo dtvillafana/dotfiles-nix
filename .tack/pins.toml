@@ -64,6 +64,7 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.hypr-window-rotate-src]
 url = "github:dox187/hypr-window-rotate/v0.1.0"
 type = "fetch"
+patches = ["../modules/hm-features/hyprland/window-rotate-0.55.patch"]
 
 [inputs.hyprland-vnc-patch]
 url = "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch"

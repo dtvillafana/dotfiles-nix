@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "agent-deck-src": "github:dtvillafana/agent-deck/main",
+    "agent-deck-src": "github:dtvillafana/agent-deck/feature/grok-bot",
     "aiogram-src": "github:aiogram/aiogram/v3.31.0",
     "browse-cli-src": "github:anomalyco/browse",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/0.1",
@@ -71,12 +71,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "76ac4c8595943749ff7e7e820c1a8d006d3e3505",
-    "narHash": "sha256-dTIdxEJcDa5oRLMpJTNHpgMQ4YB3LFIDFhQ4fNlD1mg=",
-    "lastModified": 1797970875,
+    "rev": "e5dc1c06ee6f66843573ab677ff3c5bf8842a0e4",
+    "narHash": "sha256-6NDKdYemHI8Iqnvosnl2p0jorrRwjplMwJq7x4ZMdR8=",
+    "lastModified": 1798248394,
     "archive": {
-      "hash": "sha256-6m85Ps4A+NFyIQ+QkxbyaHt2e6aWDMlT4I7UC+A1qng=",
-      "outHash": "sha256-Fs0IeDpjorSiYKFjWhtokxymEy3Ks6Ey0XLyh/jCARI="
+      "hash": "sha256-gFuf8+BXRN5VXZL2DthCFvkkGQMdsBhBvOz4xK2IFw0=",
+      "outHash": "sha256-lRqSh4JkdvO6MlQ3Ia3P0y2SO0UlhYQ5P4QeH8QvmaI="
     },
     "public": true
   },

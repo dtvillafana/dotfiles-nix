@@ -2,7 +2,7 @@
 # Static downloads are frozen so routine updates don't redownload binaries or model weights.
 
 [inputs.agent-deck-src]
-url = "github:dtvillafana/agent-deck/main"
+url = "github:dtvillafana/agent-deck/feature/grok-bot"
 type = "fetch"
 
 [inputs.aiogram-src]

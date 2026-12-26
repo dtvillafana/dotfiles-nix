@@ -253,6 +253,9 @@
         ];
       };
 
+      # Grok Bot's desktop OAuth callback uses localhost:8787.
+      services.hermes-webui.port = lib.mkIf secretsEnabled 8788;
+
       services.hermes-agent = lib.mkIf secretsEnabled {
         user = "vir";
         settings.model.default = "qwen3.5-9b-abliterated";

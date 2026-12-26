@@ -1,4 +1,7 @@
 { inputs, self, ... }:
+let
+  pilotHost = "deck-pilot.tailcf24ad.ts.net";
+in
 {
   # Whole-file JSON ({"url","key"}) for `connect grok-bot serve --routine-file`.
   flake.nixosModules.agent-deck-grok-routine-vir =
@@ -15,6 +18,27 @@
         owner = "vir";
         mode = "0400";
       };
+    };
+
+  flake.homeModules.grok-pair =
+    { pkgs, ... }:
+    {
+      home.packages = [
+        (pkgs.writeShellApplication {
+          name = "grok-pair";
+          runtimeInputs = with pkgs; [
+            brave
+            curl
+            iproute2
+            openssh
+            python3
+            tailscale
+          ];
+          text = ''
+            exec python3 ${./grok-pair.py} ${pilotHost} "$@"
+          '';
+        })
+      ];
     };
 
   flake.homeModules.agent-deck-grok-pilot =
@@ -59,7 +83,7 @@
         Service = {
           UMask = "0077";
           NoNewPrivileges = true;
-          ExecStart = "${bin}/agent-deck -p default connect grok-bot serve --url https://deck-pilot.tailcf24ad.ts.net --scopes read,send,launch --agents ${agents} --all-projects --routine-file ${routineFile}";
+          ExecStart = "${bin}/agent-deck -p default connect grok-bot serve --url https://${pilotHost} --scopes read,send,launch --agents ${agents} --all-projects --routine-file ${routineFile}";
           Environment = "PATH=${pkgs.tmux}/bin:${bin}:/run/current-system/sw/bin";
           Restart = "on-failure";
           RestartSec = 5;

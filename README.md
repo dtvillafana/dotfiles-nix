@@ -137,6 +137,29 @@ project, or `NDRL_BOARD_ROOT` when explicitly set. Sending still requires approv
 of the exact recipients, subject, and body. A project-local server with the same
 name overrides the global entry; remove that entry to use the packaged version.
 
+## Pair Grok Bot with Agent Deck
+
+Open Grok Bot on any `vir` desktop and run `grok-pair` in a private terminal
+on **that same machine**. Other hosts need SSH access to `vir@rogdesktop`.
+`grok-pair --check` verifies the private HTTPS endpoint and reports the
+`default` profile's pairing status without issuing a code.
+
+1. For an active pairing, choose **Reconnect** in Grok Bot. For a first pairing
+   or `grok-pair --new`, add a **Remote HTTPS** connector using the URL and
+   public client ID in the temporary Brave window. Leave the client secret blank.
+2. Copy the complete OAuth link from Grok Bot into that window's address bar.
+   Verify `https://deck-pilot.tailcf24ad.ts.net/authorize`, the `default`
+   profile, the requested permissions and the `www.cursor.com` callback.
+   Enter the ten-minute terminal code only on that page. Approve once.
+3. Wait for the terminal to confirm a new grant. The helper closes its temporary
+   browser and tunnel automatically. Running `pair` again invalidates the
+   pending code and clears unpaired client registrations.
+
+The connector stays on `rogdesktop`. The local browser routes just the pilot
+hostname through its private Tailscale node, keeping `localhost:8787` on the
+Grok Bot desktop for the final callback. On `rogdesktop`, Hermes WebUI uses
+`http://127.0.0.1:8788` to leave that port available.
+
 ## Buddy GitHub watcher
 
 `rogdesktop` runs the Buddy watcher for `vir` via Home Manager. The feature

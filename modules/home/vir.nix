@@ -141,6 +141,7 @@
             self.homeModules.protonMail
             self.homeModules.hex
             self.homeModules.agent-deck
+            self.homeModules.grok-pair
             self.homeModules.tmux
             self.homeModules.zsh
           ]

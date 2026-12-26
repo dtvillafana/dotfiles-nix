@@ -337,9 +337,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "e160667e5cdde7c735a8b901c4c90cd13f869b4a",
-    "narHash": "sha256-pAVkpxn3ZdKt3KFSZd7MgCzDd4TxB07Z89dndggVj3o=",
-    "lastModified": 1798158634,
+    "rev": "4c635b06af5890361fae2f52df04d6831616fa60",
+    "narHash": "sha256-zRHO+/v2YGfxzUAY7DZz770Pd1LPRvKrl3ixGqR21Ak=",
+    "lastModified": 1798258892,
     "public": true
   },
   "m365-attachment-reader-src": {

@@ -72,12 +72,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "e5dc1c06ee6f66843573ab677ff3c5bf8842a0e4",
-    "narHash": "sha256-6NDKdYemHI8Iqnvosnl2p0jorrRwjplMwJq7x4ZMdR8=",
-    "lastModified": 1798248394,
+    "rev": "ee32e1685c4568aad0baf0068c26c3a8ed57524b",
+    "narHash": "sha256-SUgo3vaIAXoq1moMJQysrwdalAcE4/B1AaYEA8RUscM=",
+    "lastModified": 1798270038,
     "archive": {
-      "hash": "sha256-gFuf8+BXRN5VXZL2DthCFvkkGQMdsBhBvOz4xK2IFw0=",
-      "outHash": "sha256-lRqSh4JkdvO6MlQ3Ia3P0y2SO0UlhYQ5P4QeH8QvmaI="
+      "hash": "sha256-eXhtNrt5r5TTE9djeP9zk3dYVejmfJOOuloRAYx15fA=",
+      "outHash": "sha256-SfpW+Tc3/Sk2+zTmQ/VbEBjeirxxRzhaWVanQAk6nS8="
     },
     "public": true
   },
@@ -94,12 +94,12 @@
     "type": "github",
     "owner": "anomalyco",
     "repo": "browse",
-    "rev": "c36a3ed18e603d644bb3e9fc4b24d7fcd84678d8",
-    "narHash": "sha256-joyUyDQep4wmjAqonU5MGWB4EW7Jj/5DqSI1OF/0MhE=",
-    "lastModified": 1797192682,
+    "rev": "6ba8f7692b154962e9c01eea7885e219bdabf93f",
+    "narHash": "sha256-ibpeUU/xHyBwWoMoUK1TXnUxf2bFHiYNPEq5O0TogDQ=",
+    "lastModified": 1798267498,
     "archive": {
-      "hash": "sha256-NwVtM9gciF2OwZMCwFetIX8LoJ9NezoY+dKzjf7TLw4=",
-      "outHash": "sha256-kade9aYrq78QfzIdG8XYUpxjp5vTR28I9hntnpav0Pk="
+      "hash": "sha256-ceauhRJ+H4ltT0YWXehG9Z5BiszsAKIhKZVAbnpqGh4=",
+      "outHash": "sha256-RqulSlWw8hzWmmAuxsRU+hJFeW133Oeamjb4rCOXq4Q="
     },
     "public": true
   },

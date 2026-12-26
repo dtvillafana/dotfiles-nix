@@ -1,5 +1,73 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
+  # Whole-file JSON ({"url","key"}) for `connect grok-bot serve --routine-file`.
+  flake.nixosModules.agent-deck-grok-routine-vir =
+    {
+      lib,
+      secretsEnabled ? true,
+      ...
+    }:
+    {
+      sops.secrets.agent-deck-grok-routine-vir = lib.mkIf secretsEnabled {
+        sopsFile = ../../secrets/agent-deck-grok-routine.json;
+        format = "json";
+        key = "";
+        owner = "vir";
+        mode = "0400";
+      };
+    };
+
+  flake.homeModules.agent-deck-grok-pilot =
+    {
+      config,
+      osConfig,
+      pkgs,
+      ...
+    }:
+    let
+      state = "deck-tailnet/pilot";
+      bin = "${config.home.profileDirectory}/bin";
+      # Explicit so adding a harness upstream requires another owner grant.
+      agents = "claude,codex,gemini,opencode,pi,omp,copilot,crush,cursor,hermes,deepseek,antigravity,kimi,devin";
+      routineFile = osConfig.sops.secrets.agent-deck-grok-routine-vir.path;
+    in
+    {
+      imports = [ self.homeModules.agent-deck ];
+
+      # The private Serve mapping and node identity live in this user's state.
+      # Never use the system Headscale socket or install routes on the host.
+      systemd.user.services.deck-tailnet-pilot = {
+        Unit.Description = "Private userspace Tailscale node for Agent Deck";
+        Service = {
+          StateDirectory = state;
+          StateDirectoryMode = "0700";
+          UMask = "0077";
+          NoNewPrivileges = true;
+          ExecStart = "${pkgs.tailscale}/bin/tailscaled --tun=userspace-networking --no-logs-no-support --port=0 --statedir=%S/${state} --socket=%S/${state}/node.sock";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = [ "default.target" ];
+      };
+
+      systemd.user.services.agent-deck-grok-pilot = {
+        Unit = {
+          Description = "Private Grok Bot connector for the default Agent Deck profile";
+          After = [ "deck-tailnet-pilot.service" ];
+          Wants = [ "deck-tailnet-pilot.service" ];
+        };
+        Service = {
+          UMask = "0077";
+          NoNewPrivileges = true;
+          ExecStart = "${bin}/agent-deck -p default connect grok-bot serve --url https://deck-pilot.tailcf24ad.ts.net --scopes read,send,launch --agents ${agents} --all-projects --routine-file ${routineFile}";
+          Environment = "PATH=${pkgs.tmux}/bin:${bin}:/run/current-system/sw/bin";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        Install.WantedBy = [ "default.target" ];
+      };
+    };
+
   flake.nixosModules.agent-deck-telegram-vir =
     {
       lib,
@@ -41,7 +109,14 @@
       configPath = lib.escapeShellArg "${config.xdg.configHome}/agent-deck/config.toml";
       legacyConfigPath = lib.escapeShellArg "${config.home.homeDirectory}/.agent-deck/config.toml";
       telegramPath = osConfig.sops.secrets."agent-deck-telegram-${config.home.username}".path or null;
-      defaultConfig = (pkgs.formats.toml { }).generate "agent-deck-config.toml" {
+      defaultConfig = (pkgs.formats.toml { }).generate "agent-deck-config.toml" (
+        defaults
+        // lib.optionalAttrs (config.systemd.user.services ? agent-deck-grok-pilot) {
+          # The connector uses the canonical "opencode" tool name for v2.
+          opencode.command = "opencode2";
+        }
+      );
+      defaults = {
         default_tool = "claude";
         theme = "dark";
         updates.check_enabled = false;
@@ -87,6 +162,7 @@
       });
     in
     {
+      key = "dotfiles-nix-agent-deck";
       home.packages = [ agentDeck ];
 
       systemd.user.services.agent-deck-notify = {

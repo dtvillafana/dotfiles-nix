@@ -82,3 +82,8 @@ creation_rules:
         - *hp-xeon
         - *capcu-cap765
         - *vir-fractal
+  - path_regex: secrets/agent-deck-grok-routine\.json$
+    key_groups:
+      - age:
+        - *primary
+        - *vir-rog

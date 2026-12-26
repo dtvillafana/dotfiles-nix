@@ -72,12 +72,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "ee32e1685c4568aad0baf0068c26c3a8ed57524b",
-    "narHash": "sha256-SUgo3vaIAXoq1moMJQysrwdalAcE4/B1AaYEA8RUscM=",
-    "lastModified": 1798270038,
+    "rev": "f043ac4ef0f01bcc47d3ab5cba140c8630dd1ecc",
+    "narHash": "sha256-6WpQsyDL4wb+Oz4OOLI/fYRFt/uu0iCmoC2pwPtaXg0=",
+    "lastModified": 1798271165,
     "archive": {
-      "hash": "sha256-eXhtNrt5r5TTE9djeP9zk3dYVejmfJOOuloRAYx15fA=",
-      "outHash": "sha256-SfpW+Tc3/Sk2+zTmQ/VbEBjeirxxRzhaWVanQAk6nS8="
+      "hash": "sha256-LmVkRhNDd2FbmbdH9q/TKn2zZwQiRgbdMCfLQc+6yas=",
+      "outHash": "sha256-qs3yhNcTnTZ0wEwFeFn1gqL2pKtOXgGbkGnYstND49o="
     },
     "public": true
   },

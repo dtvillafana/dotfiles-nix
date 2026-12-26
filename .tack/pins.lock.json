@@ -9,6 +9,7 @@
     "excise-deb": "https://github.com/marctjones/excise/releases/download/v3.9.1/excise_3.9.1_amd64.deb",
     "flake-parts": "github:hercules-ci/flake-parts",
     "gopass-patch": "path:./modules/hm-features/gopass/no-decrypt-diffs.patch",
+    "grok-bot-appimage": "https://downloads.cursor.com/grokbot/stable/09441e5c0e28313d0bb280cd4c7a2658e9d1916b/linux/x64/Grok_Bot_1.15.1.AppImage",
     "hermes-agent": "github:NousResearch/hermes-agent",
     "hermes-webui": "github:nesquena/hermes-webui",
     "hex": "github:anomalyco/hex",
@@ -139,6 +140,12 @@
   "gopass-patch": {
     "type": "path",
     "path": "../modules/hm-features/gopass/no-decrypt-diffs.patch"
+  },
+  "grok-bot-appimage": {
+    "type": "fixed",
+    "url": "https://downloads.cursor.com/grokbot/stable/09441e5c0e28313d0bb280cd4c7a2658e9d1916b/linux/x64/Grok_Bot_1.15.1.AppImage",
+    "sha256": "sha256-f1pFijo13+74KvoMeg3OP6Ulx9tFMqfsdyLKSxXjwKA=",
+    "unpack": "file"
   },
   "hermes-agent": {
     "type": "github",

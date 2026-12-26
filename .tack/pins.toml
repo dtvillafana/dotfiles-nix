@@ -38,6 +38,12 @@ url = "github:hercules-ci/flake-parts"
 url = "path:./modules/hm-features/gopass/no-decrypt-diffs.patch"
 type = "fetch"
 
+[inputs.grok-bot-appimage]
+url = "https://downloads.cursor.com/grokbot/stable/09441e5c0e28313d0bb280cd4c7a2658e9d1916b/linux/x64/Grok_Bot_1.15.1.AppImage"
+type = "fixed"
+unpack = "file"
+frozen = true
+
 [inputs.hermes-agent]
 url = "github:NousResearch/hermes-agent"
 

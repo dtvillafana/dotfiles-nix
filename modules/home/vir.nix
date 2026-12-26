@@ -118,6 +118,9 @@
           readOnlyCredentialStore = import ../hm-features/_git-read-only-credential-store.nix {
             inherit lib pkgs;
           };
+          grok-bot = pkgs.callPackage ../../packages/grok-bot.nix {
+            source = inputs._meta.grok-bot-appimage;
+          };
         in
         {
           imports = [
@@ -183,6 +186,7 @@
             fzf
             git
             gopass
+            grok-bot
             heroic
             jq
             krita

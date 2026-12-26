@@ -19,6 +19,7 @@ let
         self.nixosModules.rogdesktopMonitors
         self.nixosModules.rogdesktopHardware
         self.nixosModules.virHome
+        self.nixosModules.agent-deck-grok-routine-vir
         self.nixosModules.protonMailSharedSeed
         self.nixosModules.blender
         self.nixosModules.capcuHome
@@ -27,7 +28,12 @@ let
         self.nixosModules.localModelsPascal
         self.nixosModules.sheepit
         # Follow PipeWire's default input so Hex can share the mic with browsers.
-        { home-manager.users.vir.programs.hex.settings.microphone = null; }
+        {
+          home-manager.users.vir = {
+            imports = inputs.nixpkgs.lib.optionals secretsEnabled [ self.homeModules.agent-deck-grok-pilot ];
+            programs.hex.settings.microphone = null;
+          };
+        }
         {
           home-manager.users.capcu = {
             imports = [ self.homeModules.opensky ];

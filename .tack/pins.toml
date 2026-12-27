@@ -9,6 +9,10 @@ type = "fetch"
 url = "github:aiogram/aiogram/v3.31.0"
 type = "fetch"
 
+[inputs.blood-nix]
+url = "github:grisetio/blood-nix"
+follows = { nixpkgs = "nixpkgs" }
+
 [inputs.browse-cli-src]
 url = "github:anomalyco/browse"
 type = "fetch"

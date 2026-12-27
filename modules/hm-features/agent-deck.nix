@@ -120,7 +120,17 @@ in
       ...
     }:
     let
-      python = pkgs.python3.withPackages (p: [ p.tomlkit ]);
+      mergeConfig = inputs.blood-nix.lib.${system}.buildBloodPackage {
+        pname = "agent-deck-merge-config";
+        version = "1";
+        src = ./agent-deck;
+        # The activation binary also runs on pre-AVX hosts.
+        env.BLOOD_CPU = "generic";
+        # `blood test` rejects packages with no test cases.
+        doCheck = false;
+        doLint = true;
+        preCheck = "blood check";
+      };
       # Conductor bridge interpreter; agent-deck prefers conductor/venv and skips pip when deps import.
       # aiogram matches agent-deck's bridgePythonPins.
       bridgePython = pkgs.python3.withPackages (p: [
@@ -213,7 +223,7 @@ in
 
       # Merge after Home Manager removes the old read-only symlink.
       home.activation.mergeAgentDeckConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        run ${python}/bin/python ${./agent-deck/merge-config.py} \
+        run ${mergeConfig}/bin/agent-deck-merge-config \
           ${defaultConfig} ${configPath} ${legacyConfigPath}${
             lib.optionalString (telegramPath != null) " ${lib.escapeShellArg telegramPath}"
           }

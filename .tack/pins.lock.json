@@ -2,6 +2,7 @@
   "$declared": {
     "agent-deck-src": "github:dtvillafana/agent-deck/feature/grok-bot",
     "aiogram-src": "github:aiogram/aiogram/v3.31.0",
+    "blood-nix": "github:grisetio/blood-nix",
     "browse-cli-src": "github:anomalyco/browse",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/0.1",
     "dms-greeter-patch": "path:./packages/dms-greeter-capcuDell.patch",
@@ -88,6 +89,15 @@
     "rev": "97cfe79fa0ac9459d498bdb15cb7cb0530dbaac7",
     "narHash": "sha256-bW21mt1Vs4nDHopvd/fW7okRVI124CntXOxv1QCFWaY=",
     "lastModified": 1787702321,
+    "public": true
+  },
+  "blood-nix": {
+    "type": "github",
+    "owner": "grisetio",
+    "repo": "blood-nix",
+    "rev": "40f6e6e652f96ac43daf1692b8e2359e31df7a5c",
+    "narHash": "sha256-wzfK95OC5STxWESkMekdhiEXNgV7nF0eSWu7UIXjMrE=",
+    "lastModified": 1798250093,
     "public": true
   },
   "browse-cli-src": {

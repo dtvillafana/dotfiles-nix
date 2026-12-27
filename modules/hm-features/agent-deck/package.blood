@@ -1,0 +1,6 @@
+Package {
+    name: "merge_config"
+    entry: "merge_config.main"
+    caps: [.Fs, .Env, .Stdio]
+    deps: [Dep { name: "toml", source: .Blood, caps: [] }]
+}

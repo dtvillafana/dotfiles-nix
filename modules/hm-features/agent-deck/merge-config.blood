@@ -1,0 +1,181 @@
+/// Overlay Nix-managed settings without removing Agent Deck's own entries.
+namespace merge_config
+
+@derive(Copy)
+priv enum MergeError {
+    InvalidTelegram,
+    Changed,
+}
+
+priv fn key_part(key: str) -> str {
+    if toml.is_valid_bare_key(key) { key.clone() } else { toml.format_toml_string(key) }
+}
+
+/// JSON objects need TOML inline-table syntax, including inside arrays.
+priv fn telegram_literal(value: std.json.Value) -> str fails { MergeError } {
+    match value {
+        .Null => fail .InvalidTelegram,
+        .Str(s) => toml.format_toml_string(s),
+        .Object { keys, values } => {
+            let fields: Vec<str> = []
+            for i in 0..keys.len() {
+                fields.push("${key_part(keys[i])} = ${telegram_literal(values[i])?}")
+            }
+            "{ ${std.text.join(fields, ", ")} }"
+        },
+        .List(items) => {
+            let parts: Vec<str> = []
+            for i in 0..items.len() { parts.push(telegram_literal(items[i])?) }
+            "[${std.text.join(parts, ", ")}]"
+        },
+        _ => value.encode(),
+    }
+}
+
+priv fn literal(value: toml.Value) -> str {
+    match value {
+        .Str(s) => toml.format_toml_string(s),
+        .DateTime { raw, .. } => raw.clone(),
+        .Float(n) => {
+            if std.f64.is_nan(n) { return "nan" }
+            let text: str = ""
+            text.push_f64_shortest(n)
+            if std.f64.is_finite(n) && !text.contains(".") && !text.contains("e") {
+                text.push(".0")
+            }
+            text
+        },
+        .Array(items) => {
+            let parts: Vec<str> = []
+            for item in items { parts.push(literal(item)) }
+            "[${std.text.join(parts, ", ")}]"
+        },
+        .Table(entries) => {
+            let fields: Vec<str> = []
+            for entry in entries { fields.push("${key_part(entry.key)} = ${literal(entry.value)}") }
+            "{ ${std.text.join(fields, ", ")} }"
+        },
+        _ => toml.encode_json(value, false),
+    }
+}
+
+priv fn overlay(
+    mut edits: Vec<toml.EditOp>,
+    path: str,
+    current: Option<toml.Value>,
+    managed: toml.Value,
+) {
+    // Edit individual keys so Agent Deck's settings and comments survive.
+    if managed is .Table(entries) {
+        let table = current ?? toml.Value.Table([])
+        if table is .Table { .. } && (current.is_some() || !entries.is_empty()) {
+            for entry in entries {
+                let key = key_part(entry.key)
+                let child = if path.is_empty() { key } else { "$path.$key" }
+                overlay(mut edits, child, table.get(entry.key), entry.value)
+            }
+            return
+        }
+    }
+    if current is .Some(old) {
+        // Tagged encoding distinguishes e.g. the integer 1 from the float 1.0.
+        if toml.encode_json(old, true) == toml.encode_json(managed, true) { return }
+        // Header-defined tables and arrays of tables cannot be overwritten in place.
+        let tables = old is .Array(items) && !items.is_empty() && items[0] is .Table { .. }
+        if old is .Table { .. } || tables {
+            edits.push(.Del { path: path.clone(), if_exists: false })
+        }
+    }
+    edits.push(.Set { path: path.clone(), raw_value: literal(managed), as_string: false })
+}
+
+/// lstat sees dangling links too: never fall back to another config in that case.
+priv fn existing_target(path: str) -> Option<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let info = try { std.sys.Fs.stat(path)? } catch {
+        std.sys.IoError { kind: .NotFound, .. } => return .None,
+        e => fail e,
+    }
+    if info.kind is .Symlink { return .Some(std.sys.Fs.resolve(path)?) }
+    .Some(path.clone())
+}
+
+priv fn read_config(path: str) -> Option<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    try { .Some(std.sys.Fs.read_text(path)?) } catch {
+        std.sys.IoError { kind: .NotFound, .. } => .None,
+        e => fail e,
+    }
+}
+
+priv fn publish(path: str, original: Option<str>, updated: str)
+    needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, MergeError } {
+    let dir = std.path.parent(path) ?? "."
+    if !dir.is_empty() && !std.sys.Fs.exists(dir)? {
+        let parent = std.path.parent(dir) ?? "."
+        if !parent.is_empty() { std.sys.Fs.make_dir_all(parent)? }
+        std.sys.Fs.create_dir_mode(dir, 0o700)?
+    }
+    let file = std.sys.AtomicFile.create(path, 0o600)?
+    try {
+        file.write_all(updated)?
+        if read_config(path)? != original { fail MergeError.Changed }
+    } catch {
+        e => {
+            std.sys.AtomicFile.abort(move file)
+            fail e
+        },
+    }
+    std.sys.AtomicFile.commit_durable(move file, .Stable)?
+}
+
+priv fn merge(args: Vec<str>) needs { std.sys.Fs }
+    fails { std.sys.IoError, std.Malformed, toml.Error, toml.EditError, std.json.Bad, MergeError } {
+    let existing = existing_target(args[1])?
+    if existing.is_none() { existing = existing_target(args[2])? }
+    let defaults = std.sys.Fs.read_text(args[0])?
+    if args.len() == 4 {
+        let telegram = std.json.Value.parse(std.sys.Fs.read_text(args[3])?)?
+        // The secret replaces the defaults' Telegram section, before overlaying the user's file.
+        let edits: Vec<toml.EditOp> = [
+            .Del { path: "conductor.telegram", if_exists: true },
+            .Set { path: "conductor.telegram", raw_value: telegram_literal(telegram)?, as_string: false },
+        ]
+        defaults = toml.edit(defaults, edits)?
+    }
+    let managed = toml.parse(defaults)?
+    if existing is .Some(target) {
+        let text = std.sys.Fs.read_text(target)?
+        let edits: Vec<toml.EditOp> = []
+        overlay(mut edits, "", .Some(toml.parse(text)?), managed)
+        let updated = toml.edit(text, edits)?
+        if updated == text && (args.len() == 3 || (std.sys.Fs.stat(target)?.mode & 0o7777) == 0o600) {
+            return
+        }
+        publish(target, .Some(text), updated)?
+    } else {
+        publish(args[1], .None, defaults)?
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() < 3 || args.len() > 4 {
+        std.sys.Stdio.eprintln("usage: agent-deck-merge-config DEFAULTS PREFERRED LEGACY [TELEGRAM_JSON]")
+        return 2
+    }
+    // Do not include configuration values or secrets in activation logs.
+    let message: str = try {
+        merge(args)?
+        return 0
+    } catch {
+        std.sys.IoError { path, kind } => "$path: $kind",
+        std.Malformed {} => "invalid UTF-8",
+        toml.Error { line, col, .. } => "invalid TOML at $line:$col",
+        toml.EditError.Parse(_) | toml.EditError.NotFound(_) | toml.EditError.Conflict { .. } =>
+            "cannot apply TOML edits",
+        std.json.Bad { .. } => "invalid Telegram JSON",
+        MergeError.InvalidTelegram => "null in Telegram JSON",
+        MergeError.Changed => "config changed during activation; retry the merge",
+    }
+    std.sys.Stdio.eprintln("agent-deck-merge-config: $message")
+    1
+}

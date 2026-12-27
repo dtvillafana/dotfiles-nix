@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "agent-deck-src": "github:dtvillafana/agent-deck/feature/grok-bot",
+    "agent-deck-src": "github:dtvillafana/agent-deck/main",
     "aiogram-src": "github:aiogram/aiogram/v3.31.0",
     "blood-nix": "github:grisetio/blood-nix",
     "browse-cli-src": "github:anomalyco/browse",
@@ -73,12 +73,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "agent-deck",
-    "rev": "f043ac4ef0f01bcc47d3ab5cba140c8630dd1ecc",
-    "narHash": "sha256-6WpQsyDL4wb+Oz4OOLI/fYRFt/uu0iCmoC2pwPtaXg0=",
-    "lastModified": 1798271165,
+    "rev": "e852f1130fffef4e10d960685fbacd74f11b83c1",
+    "narHash": "sha256-EvoVU1S7zcsmYEiQPjfjhPnT7WmK4H98bvzmXeS/dkc=",
+    "lastModified": 1798407872,
     "archive": {
-      "hash": "sha256-LmVkRhNDd2FbmbdH9q/TKn2zZwQiRgbdMCfLQc+6yas=",
-      "outHash": "sha256-qs3yhNcTnTZ0wEwFeFn1gqL2pKtOXgGbkGnYstND49o="
+      "hash": "sha256-M2rFKVNGerPhXXkuq9McUwWpVbOpeo8dEZ8uz2wNKR4=",
+      "outHash": "sha256-55SR1dvfphQanhHLM2HIEjOFe2Nwa44SKgFd1Km+6lw="
     },
     "public": true
   },
@@ -347,9 +347,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "4c635b06af5890361fae2f52df04d6831616fa60",
-    "narHash": "sha256-zRHO+/v2YGfxzUAY7DZz770Pd1LPRvKrl3ixGqR21Ak=",
-    "lastModified": 1798258892,
+    "rev": "cd84787edc07d98f2dac4ac0e922853d86765628",
+    "narHash": "sha256-BsEAN3wZfxZgj7udYf+6woH9yB7QxO+jRDTMPjx7TYw=",
+    "lastModified": 1798406645,
     "public": true
   },
   "m365-attachment-reader-src": {
@@ -392,9 +392,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "4894db370ace3c3b695b176365a012301beff053",
-    "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
-    "lastModified": 1797756384,
+    "rev": "ba314c10f17fbbf1c07e3138c057b65af9d373cb",
+    "narHash": "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU=",
+    "lastModified": 1798363846,
     "public": true
   },
   "nix-on-droid": {

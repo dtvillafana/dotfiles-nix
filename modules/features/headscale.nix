@@ -47,7 +47,7 @@
             fi
 
             # A search domain resolves short hostnames and routes tailnet DNS only.
-            resolvectl domain tailscale0 "$magic_dns_suffix" '~git.dvilla.me'
+            resolvectl domain tailscale0 "$magic_dns_suffix" '~git.dvilla.me' '~pages.dvilla.me'
             resolvectl default-route tailscale0 false
             resolvectl dns tailscale0 100.100.100.100
           fi
@@ -96,7 +96,7 @@
         };
       };
       systemd.services.headscale-git-dns = lib.mkIf (secretsEnabled && config.services.tailscale.enable) {
-        description = "Route MagicDNS and Git DNS through Headscale when the exit node is off";
+        description = "Route MagicDNS, Git and Pages DNS through Headscale when the exit node is off";
         wantedBy = [
           "multi-user.target"
           "systemd-resolved.service"
@@ -146,7 +146,7 @@
               --accept-dns="$accept_dns"
             if [ "$accept_dns" = false ]; then
               /run/wrappers/bin/sudo ${lib.getExe headscaleGitDns}
-              echo "Headscale exit node and general DNS disabled; hostnames and Git remain on Headscale."
+              echo "Headscale exit node and general DNS disabled; hostnames, Git and Pages remain on Headscale."
             else
               echo "Headscale exit node and DNS enabled."
             fi

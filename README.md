@@ -242,7 +242,7 @@ as its alternate coordination server; the NixOS systemd service does not apply t
 `headscale-toggle` switches between mesh-only mode and using
 `nixos-headscale-linode` as the exit node with Headscale-managed DNS.
 Mesh-only mode uses the normal default route and DNS, except that hostnames and
-`git.dvilla.me` still resolve through Headscale and connect over the tailnet.
+`git.dvilla.me` and `*.pages.dvilla.me` still resolve through Headscale and connect over the tailnet.
 Tailnet devices remain accessible in both modes. The command requires sudo access
 and brings Tailscale up if it is disconnected, explicitly using `https://ts.dvilla.me`.
 After a reboot or configuration switch, it defaults to mesh-only mode.

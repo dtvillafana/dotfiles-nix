@@ -7,7 +7,7 @@ description: Search David's Microsoft 365 mailbox and read or download matching 
 
 Use the deferred `m365-attachment-reader-local` MCP tools (load them with
 `ToolSearch`) for `david.villafana@capcu.org`. Invoke this skill before
-composing, drafting, replying to, or editing any email — loading the tool
+composing, drafting, replying to, or editing Outlook email — loading the tool
 schemas alone skips the formatting rules below.
 
 - Use `search_messages` for keyword searches across the mailbox.

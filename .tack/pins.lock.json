@@ -643,9 +643,9 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "zoho-desk-mcp-server",
-    "rev": "e7213e0feb1fef72c038cd66507f6b0b51cf2109",
-    "narHash": "sha256-gQyC22K8mqb5zssA3DF57bKAGw5wwmOwWGHy1n/oprE=",
-    "lastModified": 1790101329,
+    "rev": "0db48438fe6c690dbdbad8568d398282335d5546",
+    "narHash": "sha256-qaTg3FTdEwrt0uGTOXAN0AsGy0tGLK2D2OltsUQSQZs=",
+    "lastModified": 1798585146,
     "public": true
   }
 }

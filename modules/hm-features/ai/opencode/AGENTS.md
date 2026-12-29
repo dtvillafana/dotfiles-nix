@@ -17,6 +17,13 @@
 - Specify scope, constraints, acceptance criteria, and validation for every delegation. Avoid concurrent edits to shared files or concurrent browser sessions against the same active tab.
 - If Terra fails validation or finds architectural uncertainty, stop retrying that approach. Have primary Sol reassess or send the narrowed problem to `openai-complex` with evidence and failed checks. Validate returned work before integration.
 
+## ServiceDesk (TMS) replies
+
+- For “reply on the ticket” or “reply to the case,” use `servicedesk_reply_request`. It emails the recipients immediately and records the reply in the ticket conversation. Confirm the message and recipients with the user before sending.
+- Use `servicedesk_get_request` to verify the requester and subject. Include the requester’s email in `to`, preserve the ticket marker in `subject` (`Re: [Request ID :##RE-<id>##] : <subject>`), and put the HTML body in `description`.
+- Use `servicedesk_create_draft` for an unsent ticket email and `servicedesk_add_request_note` only for notes. `show_to_requester` controls note visibility. Default to visible to requester.
+- Verify the outgoing reply and recipients in the returned notification or via `servicedesk_api_request` GET `requests/<id>/notifications` (`type: reply`). If a send times out, check the conversation before retrying to avoid duplicate email.
+
 ## Browser automation in OpenCode
 
 - Use local Anomaly Browse (`browse` MCP), not cloud browsers; use webfetch for simple text. Run `browse skill` for the full reference and `browse doctor` if setup is unclear. If unpaired, ask the user to run `browse pair` and connect in the extension's options; don't launch a separate remote-debugging browser.

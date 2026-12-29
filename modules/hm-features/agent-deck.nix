@@ -143,19 +143,15 @@ in
       configPath = lib.escapeShellArg "${config.xdg.configHome}/agent-deck/config.toml";
       legacyConfigPath = lib.escapeShellArg "${config.home.homeDirectory}/.agent-deck/config.toml";
       telegramPath = osConfig.sops.secrets."agent-deck-telegram-${config.home.username}".path or null;
-      defaultConfig = (pkgs.formats.toml { }).generate "agent-deck-config.toml" (
-        defaults
-        // lib.optionalAttrs (config.systemd.user.services ? agent-deck-grok-pilot) {
-          # The connector uses the canonical "opencode" tool name for v2.
-          opencode.command = "opencode2";
-        }
-      );
-      defaults = {
+      defaultConfig = (pkgs.formats.toml { }).generate "agent-deck-config.toml" {
         default_tool = "claude";
         theme = "dark";
         updates.check_enabled = false;
         claude.dangerous_mode = false;
         gemini.yolo_mode = true;
+        # OpenCode 2 is installed only as opencode2. Session moves and the Grok
+        # connector resolve the canonical "opencode" tool through this command.
+        opencode.command = "opencode2";
         security.auto_trust_folders = true;
         worktree.auto_cleanup = false;
         notifications = {

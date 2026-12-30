@@ -115,9 +115,9 @@
   },
   "determinate": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/0.1.461+rev-b609a4fe751b56bb8928093e935a9b85ef653722/01a261f6-2d58-7b93-a46e-de809eca38d4/source.tar.gz?rev=b609a4fe751b56bb8928093e935a9b85ef653722&revCount=461",
-    "narHash": "sha256-5raN1WPx52c+KVwnaqNwMpljzISYc3srtbtCV/D/Etk=",
-    "lastModified": 1796939854
+    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/0.1.462+rev-0708f5aebb7de7751ac1b4af184a103d086bf3d0/01a2a4c9-aaa5-7981-a26b-479dbb74b8d2/source.tar.gz?rev=0708f5aebb7de7751ac1b4af184a103d086bf3d0&revCount=462",
+    "narHash": "sha256-vHqby6typV06rd1tQu1dqCdygAdj4pWCUo8E2Ta5hU0=",
+    "lastModified": 1798061010
   },
   "dms-greeter-patch": {
     "type": "path",
@@ -347,9 +347,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "db0755f1ded9795ba4164ece803a1e8b6e42cc6d",
-    "narHash": "sha256-inRW780cLXf/HKJIc36nohC/+FEbwHvyKMM4xelxG3k=",
-    "lastModified": 1798591932,
+    "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+    "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+    "lastModified": 1798603979,
     "public": true
   },
   "m365-attachment-reader-src": {

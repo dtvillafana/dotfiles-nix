@@ -416,9 +416,9 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "nixvim",
-    "rev": "4b71d5b54217d05c4be514c987d75d4f0f41fe46",
-    "narHash": "sha256-d+7SCt+6W901EzBZ1WJ86lFLD7lXuSzb2Xw5Vv1AZ/I=",
-    "lastModified": 1797894297,
+    "rev": "7aac338f0a88bf401dc00dab4e8b834f45859bba",
+    "narHash": "sha256-DIIFv0gPSjasdR7pzXUWjXRsnfDkklfnwBWJZU/jyXo=",
+    "lastModified": 1798668541,
     "public": true
   },
   "octoprint-filecheck-src": {

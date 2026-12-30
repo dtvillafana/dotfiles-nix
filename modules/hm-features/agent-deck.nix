@@ -109,6 +109,17 @@ in
       };
     };
 
+  flake.homeModules.agent-deck-legacy-cpu =
+    { pkgs, ... }:
+    let
+      python = pkgs.python3.withPackages (p: [ p.tomlkit ]);
+    in
+    {
+      programs.agent-deck.mergeConfigPackage = pkgs.writeShellScriptBin "agent-deck-merge-config" ''
+        exec ${python}/bin/python ${./agent-deck-merge-config.py} "$@"
+      '';
+    };
+
   flake.homeModules.agent-deck =
     {
       config,
@@ -120,17 +131,6 @@ in
       ...
     }:
     let
-      mergeConfig = inputs.blood-nix.lib.${system}.buildBloodPackage {
-        pname = "agent-deck-merge-config";
-        version = "1";
-        src = ./agent-deck;
-        # The activation binary also runs on pre-AVX hosts.
-        env.BLOOD_CPU = "generic";
-        # `blood test` rejects packages with no test cases.
-        doCheck = false;
-        doLint = true;
-        preCheck = "blood check";
-      };
       # Conductor bridge interpreter; agent-deck prefers conductor/venv and skips pip when deps import.
       # aiogram matches agent-deck's bridgePythonPins.
       bridgePython = pkgs.python3.withPackages (p: [
@@ -193,36 +193,55 @@ in
     in
     {
       key = "dotfiles-nix-agent-deck";
-      home.packages = [ agentDeck ];
 
-      systemd.user.services.agent-deck-notify = {
-        Unit = {
-          Description = "Agent Deck desktop notifications";
-          After = [ "hokum.service" ];
-          PartOf = [ "graphical-session.target" ];
+      options.programs.agent-deck.mergeConfigPackage = lib.mkOption {
+        type = lib.types.package;
+        description = "Package providing the agent-deck-merge-config activation helper.";
+        default = inputs.blood-nix.lib.${system}.buildBloodPackage {
+          pname = "agent-deck-merge-config";
+          version = "1";
+          src = ./agent-deck;
+          # This targets the generated helper; Blood itself requires x86-64-v3.
+          env.BLOOD_CPU = "generic";
+          # `blood test` rejects packages with no test cases.
+          doCheck = false;
+          doLint = true;
+          preCheck = "blood check";
         };
-        Service = {
-          ExecStart = "${agentDeck}/bin/agent-deck notify-daemon";
-          Environment = "PATH=${lib.makeBinPath [ pkgs.tmux ]}:${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
-          Restart = "on-failure";
-          RestartSec = 2;
-        };
-        Install.WantedBy = lib.optionals (config.systemd.user.services ? hokum) [
-          "graphical-session.target"
-        ];
       };
 
-      xdg.dataFile."agent-deck/conductor/venv" = {
-        source = bridgePython;
-        force = true;
-      };
+      config = {
+        home.packages = [ agentDeck ];
 
-      # Merge after Home Manager removes the old read-only symlink.
-      home.activation.mergeAgentDeckConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        run ${mergeConfig}/bin/agent-deck-merge-config \
-          ${defaultConfig} ${configPath} ${legacyConfigPath}${
-            lib.optionalString (telegramPath != null) " ${lib.escapeShellArg telegramPath}"
-          }
-      '';
+        systemd.user.services.agent-deck-notify = {
+          Unit = {
+            Description = "Agent Deck desktop notifications";
+            After = [ "hokum.service" ];
+            PartOf = [ "graphical-session.target" ];
+          };
+          Service = {
+            ExecStart = "${agentDeck}/bin/agent-deck notify-daemon";
+            Environment = "PATH=${lib.makeBinPath [ pkgs.tmux ]}:${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
+            Restart = "on-failure";
+            RestartSec = 2;
+          };
+          Install.WantedBy = lib.optionals (config.systemd.user.services ? hokum) [
+            "graphical-session.target"
+          ];
+        };
+
+        xdg.dataFile."agent-deck/conductor/venv" = {
+          source = bridgePython;
+          force = true;
+        };
+
+        # Merge after Home Manager removes the old read-only symlink.
+        home.activation.mergeAgentDeckConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          run ${config.programs.agent-deck.mergeConfigPackage}/bin/agent-deck-merge-config \
+            ${defaultConfig} ${configPath} ${legacyConfigPath}${
+              lib.optionalString (telegramPath != null) " ${lib.escapeShellArg telegramPath}"
+            }
+        '';
+      };
     };
 }

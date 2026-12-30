@@ -19,6 +19,10 @@ let
         self.nixosModules.buddyWatcher
         self.nixosModules.hpXeonHardware
         self.nixosModules.virHome
+        {
+          # The Xeon X5690 cannot run the upstream x86-64-v3 Blood compiler.
+          home-manager.users.vir.imports = [ self.homeModules.agent-deck-legacy-cpu ];
+        }
         self.nixosModules.protonMailSharedSeed
         self.nixosModules.guestHome
       ];

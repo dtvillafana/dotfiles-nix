@@ -35,6 +35,7 @@ IMAP_PORT = 1143
 SMTP_HOST = "127.0.0.1"
 SMTP_PORT = 1025
 BRIDGE_SERVICE = "protonmail-bridge.service"
+BRIDGE_ACCOUNT_STARTUP_SECONDS = 20
 DRAFTS_FOLDER = "Drafts"
 DEFAULT_DEST = "email-attachments"
 CREDENTIAL_KEYS = ("bridge_username", "bridge_password")
@@ -363,8 +364,31 @@ def ensure_bridge(host: str, port: int) -> None:
     raise ToolError(f"Proton Mail Bridge did not listen on {host}:{port}. {diagnostics}")
 
 
-def connect(config: ImapConfig) -> imaplib.IMAP4:
-    ensure_bridge(config.host, config.port)
+def bridge_account_startup_deadline() -> float:
+    try:
+        started = subprocess.run(
+            [
+                "systemctl",
+                "--user",
+                "show",
+                "--property=ActiveEnterTimestampMonotonic",
+                "--value",
+                BRIDGE_SERVICE,
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        )
+        started_us = int(started.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return 0
+    if started_us <= 0:
+        return 0
+    return started_us / 1_000_000 + BRIDGE_ACCOUNT_STARTUP_SECONDS
+
+
+def open_imap(config: ImapConfig) -> imaplib.IMAP4:
     try:
         mail = imaplib.IMAP4(host=config.host, port=config.port, timeout=30)
     except OSError as exc:
@@ -375,18 +399,36 @@ def connect(config: ImapConfig) -> imaplib.IMAP4:
     try:
         mail.starttls(ssl_context=tls_context())
     except imaplib.IMAP4.error as exc:
+        mail.shutdown()
         raise ToolError(
             "STARTTLS failed. Official Proton Mail Bridge requires STARTTLS on 1143."
         ) from exc
-    try:
-        mail.login(config.username, config.password)
-    except imaplib.IMAP4.error:
-        mail.shutdown()
-        raise ToolError(
-            "Bridge rejected the IMAP login. Confirm its keyring is unlocked and the "
-            "account is signed in, then check the IMAP credentials against `info`."
-        ) from None
     return mail
+
+
+def connect(config: ImapConfig) -> imaplib.IMAP4:
+    ensure_bridge(config.host, config.port)
+    startup_deadline = None
+    retry_delay = 3
+    while True:
+        mail = open_imap(config)
+        try:
+            mail.login(config.username, config.password)
+        except imaplib.IMAP4.error:
+            mail.shutdown()
+            # Bridge opens its listener before restoring the account from its vault.
+            if startup_deadline is None:
+                startup_deadline = bridge_account_startup_deadline()
+            remaining = startup_deadline - time.monotonic()
+            if remaining <= 0:
+                raise ToolError(
+                    "Bridge rejected the IMAP login. Confirm its keyring is unlocked and "
+                    "the account is signed in, then check the IMAP credentials against `info`."
+                ) from None
+            time.sleep(min(retry_delay, remaining))
+            retry_delay *= 2
+        else:
+            return mail
 
 
 @contextmanager

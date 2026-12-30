@@ -216,7 +216,11 @@ in
         systemd.user.services.agent-deck-notify = {
           Unit = {
             Description = "Agent Deck desktop notifications";
-            After = [ "hokum.service" ];
+            # Avoid the target's implicit After=notifier conflicting with Hokum's ordering.
+            After = [
+              "graphical-session.target"
+              "hokum.service"
+            ];
             PartOf = [ "graphical-session.target" ];
           };
           Service = {

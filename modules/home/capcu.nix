@@ -257,6 +257,7 @@
             self.homeModules.launcher
             self.homeModules.workAi
             self.homeModules.hex
+            self.homeModules.opensky
             self.homeModules.agent-deck
             self.homeModules.tmux
             self.homeModules.zsh

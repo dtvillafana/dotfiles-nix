@@ -20,7 +20,7 @@
     "hypr-window-rotate-src": "github:dox187/hypr-window-rotate/v0.1.0",
     "hyprland-vnc-patch": "path:./modules/hosts/capcuDell/_vnc/hyprland-absolute-pointer-frame.patch",
     "hyprmon-src": "github:erans/hyprmon?rev=43f06d7e6d144df2d200914fdc695d74f11ed721",
-    "hyprwhichkey-src": "github:Juhan280/hyprwhichkey?rev=6f4408e456bbd6b33f43845d797b92407037ae74",
+    "hyprwhichkey-src": "github:dtvillafana/hyprwhichkey/held-modifier-filter",
     "import-tree": "github:vic/import-tree",
     "inkling-ud-q3_k_xl": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q3_K_XL.gguf",
     "inkling-ud-q4_k_xl": "https://huggingface.co/onemunanoyo/Inkling-2-Mini-Abliterated-Balanced-GGUF/resolve/ce0157864e970352f6ba33e8a781446b9b26ec99/Inkling-2-Mini-Abliterated-Balanced-UD-Q4_K_XL.gguf",
@@ -252,25 +252,16 @@
   },
   "hyprwhichkey-src": {
     "type": "github",
-    "owner": "Juhan280",
+    "owner": "dtvillafana",
     "repo": "hyprwhichkey",
-    "rev": "6f4408e456bbd6b33f43845d797b92407037ae74",
-    "narHash": "sha256-lr7pPRQ5dyzSKytFdnHs9WfH+6+VxAr/sWMLAK6965w=",
-    "lastModified": 1746461075,
-    "public": true,
-    "patched": {
-      "path": "/nix/store/agyl6nx201rzna3ysz7mymnw2j21c65g-source",
-      "narHash": "sha256-3pbw/i1o5nJZRQJRTjWgNj+9E7fqsWegL02aPI9zjqI=",
-      "lastModified": 1746461075,
-      "patches": [
-        {
-          "source": "../packages/hyprwhichkey-held.patch",
-          "file": "../packages/hyprwhichkey-held.patch",
-          "sha256": "7e97fa152a7a4d4692081582e34a80aef41642a003e639b51ade289422b12899"
-        }
-      ],
-      "diff": "e50cc5d0a546629c7f3b4b1cdf64744aeae8790beed790bc3014c5cc7e8748c2"
-    }
+    "rev": "cc12171371fcbf46cb264f42fd1d8490e36eb881",
+    "narHash": "sha256-EaxlmFi5NpSqpLxBvYsha4B8zo93qsBqf5LC6t9sePw=",
+    "lastModified": 1798755864,
+    "archive": {
+      "hash": "sha256-MbJ4Yn7AoWh++pmD9u9lXFlmrwS+Oc3pYI1gxrwa54A=",
+      "outHash": "sha256-ntNiHTl11QBdXEkEUlavlU6Wxm8Sc3wqq3Y5eF55Rw0="
+    },
+    "public": true
   },
   "import-tree": {
     "type": "github",
@@ -347,9 +338,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "18820985cc933b74206f92dd6ab37dd4a9e8102d",
-    "narHash": "sha256-O2VZZE6rLhCEV3zq4XE05rw4VYOo8jJ1pwSi5+u1oTw=",
-    "lastModified": 1798679952,
+    "rev": "205c40d3d0e52a875bf64bfa625d8f27bc3c6274",
+    "narHash": "sha256-dOnnF9zFZwUPXu1m3u3LK5srdTVCfGj+Q31r5ARXgxs=",
+    "lastModified": 1798756005,
     "public": true
   },
   "m365-attachment-reader-src": {
@@ -469,12 +460,12 @@
     "type": "github",
     "owner": "dtvillafana",
     "repo": "opensky",
-    "rev": "095ee45d8d708a4579a255686d804f54c5aa342e",
-    "narHash": "sha256-CsMgFQixznpigdSWb9HfOrg7sLiBOATyPIDwFPxYGRU=",
-    "lastModified": 1798682011,
+    "rev": "130f98752b2c84e69487312d42e8aba85c211b66",
+    "narHash": "sha256-i26XnN9IWcksbmHS7bZSZPC1IXkYIST5apB/kQ0Yiws=",
+    "lastModified": 1798746849,
     "archive": {
-      "hash": "sha256-QayXx4FGyeFDrWvR0/F5GiXoPJEpjVsObTGhuajjlug=",
-      "outHash": "sha256-cwukmI5E97+U5wy2rUTFroyzUM5ehI7xGjc2PAJhiuM="
+      "hash": "sha256-vIXJ3ENObYCaijzHbo5nd+PVXHrZk37JfL1vbvJbdRI=",
+      "outHash": "sha256-AiSpIIiHjlE0TlZreAIqMZPKMdjonp8vWq9VyECk8Nk="
     },
     "public": true
   },

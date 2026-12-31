@@ -86,9 +86,8 @@ url = "github:erans/hyprmon?rev=43f06d7e6d144df2d200914fdc695d74f11ed721"
 type = "fetch"
 
 [inputs.hyprwhichkey-src]
-url = "github:Juhan280/hyprwhichkey?rev=6f4408e456bbd6b33f43845d797b92407037ae74"
+url = "github:dtvillafana/hyprwhichkey/held-modifier-filter"
 type = "fetch"
-patches = ["../packages/hyprwhichkey-held.patch"]
 
 [inputs.import-tree]
 url = "github:vic/import-tree"

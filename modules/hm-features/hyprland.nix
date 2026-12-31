@@ -24,7 +24,7 @@
         exec ${lib.getExe hyprmon} "$@"
       '';
       hyprwhichkey = pkgs.callPackage ../../packages/hyprwhichkey.nix {
-        inherit ((import ../../.tack { inherit pkgs; })._patched) hyprwhichkey-src;
+        inherit (inputs) hyprwhichkey-src;
       };
       desktopAction = pkgs.writeShellApplication {
         name = "hypr-desktop-action";
@@ -280,6 +280,8 @@
         ];
 
         xdg.configFile."hypr/user.lua".text = lib.mkDefault "";
+        xdg.configFile."hypr/hyprwhichkey-held.lua".source =
+          "${inputs.hyprwhichkey-src}/examples/hyprwhichkey-held.lua";
         xdg.configFile."hypr/hyprland.lua".text = lib.mkBefore (
           builtins.readFile ./hyprland/command-palette.lua
         );

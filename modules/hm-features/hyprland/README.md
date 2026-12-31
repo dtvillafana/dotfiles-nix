@@ -74,11 +74,10 @@ The old i3, startx, autorandr, and Plasma session definitions are removed.
   `services.hyprpolkitagent` own their settings and services. UWSM owns
   `graphical-session.target`; Home Manager's separate Hyprland session target
   is disabled. Waybar and Hypridle are no longer spawned from Lua.
-- Hyprwhichkey is pinned through `hyprwhichkey-src` and bundled with AGS 2 in
-   `packages/hyprwhichkey.nix`. Its user service follows the graphical session;
-   it owns binding and submap hints instead of custom compositor notifications.
-  A local patch adds explicit modifier-hold show/hide requests without changing
-  manual toggles or hiding submap hints on modifier release. JetBrains Mono Nerd
+- `hyprwhichkey-src` pins the [Hyprwhichkey fork](https://github.com/dtvillafana/hyprwhichkey/tree/held-modifier-filter).
+  `packages/hyprwhichkey.nix` bundles the overlay with AGS 2, and Home Manager
+  installs `examples/hyprwhichkey-held.lua` from the same commit. The user
+  service follows the graphical session. JetBrains Mono Nerd
   Font and Symbols Nerd Font are installed systemwide by the common NixOS module.
 
 After switching this migration, log out and back in so the old compositor-started
@@ -314,7 +313,9 @@ screenshot/OCR shortcuts carry over. Notable differences:
 - Super+F1 or Waybar's keyboard icon toggles Hyprwhichkey's binding overlay.
   Holding either Super key alone for one second also shows it; another key event
   cancels the pending hold, and releasing Super hides only hold-opened help.
-  Hold requests use `hypr-desktop-action` so the Astal client is on PATH.
+  Once the overlay appears, hold Shift, Alt, or Ctrl to show only shortcuts
+  matching Super and the held modifiers. Either side works. Release the extra
+  modifiers to restore the full list while still holding Super.
   Submap hints appear automatically and disappear when the mode exits.
   Native long-press detection shares `input.repeat_delay = 1000`, so normal key
   repeats and repeating shortcuts also begin after one second.

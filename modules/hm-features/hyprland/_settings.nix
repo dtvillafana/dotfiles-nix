@@ -226,32 +226,6 @@ in
           ) workspaces
         )
         ++ [
-          (exec "Super_L" "hypr-desktop-action bindings show-held" {
-            description = "Show keyboard shortcuts";
-            long_press = true;
-            non_consuming = true;
-          })
-          (exec "Super_R" "hypr-desktop-action bindings show-held" {
-            description = "Show keyboard shortcuts";
-            long_press = true;
-            non_consuming = true;
-          })
-          (exec "Super_L" "hypr-desktop-action bindings hide-held" {
-            description = "Hide keyboard shortcuts";
-            release = true;
-            ignore_mods = true;
-            non_consuming = true;
-            transparent = true;
-            submap_universal = true;
-          })
-          (exec "Super_R" "hypr-desktop-action bindings hide-held" {
-            description = "Hide keyboard shortcuts";
-            release = true;
-            ignore_mods = true;
-            non_consuming = true;
-            transparent = true;
-            submap_universal = true;
-          })
           (exec "SUPER + F1" "hypr-desktop-action bindings" { description = "Toggle bindings help"; })
           (exec "SUPER + Return" "ghostty" { description = "Open terminal"; })
           (exec "SUPER + SHIFT + Return" "hypr-neovide" { description = "Open text editor"; })

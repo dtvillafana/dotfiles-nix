@@ -34,13 +34,8 @@ let
             programs.hex.settings.microphone = null;
           };
         }
-        {
-          home-manager.users.capcu = {
-            imports = [ self.homeModules.opensky ];
-            # vir's Browse relay uses the upstream default port on this host.
-            browse.relayPort = 19990;
-          };
-        }
+        # vir's Browse relay uses the upstream default port on this host.
+        { home-manager.users.capcu.browse.relayPort = 19990; }
       ];
       specialArgs = {
         inherit secretsEnabled;

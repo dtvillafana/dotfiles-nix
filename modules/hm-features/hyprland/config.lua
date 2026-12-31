@@ -9,6 +9,7 @@ else
     require("monitor-defaults")
 end
 require("user")
+require("hyprwhichkey-held")
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")

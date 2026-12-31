@@ -38,7 +38,7 @@ buildNpmPackage {
   pname = "opensky";
   inherit (manifest) version;
   src = opensky-src;
-  npmDepsHash = "sha256-CIA7Ydgh6j4eQt7ajGc7XTdvO1+fMRrGExtPvbpZp7o=";
+  npmDepsHash = "sha256-n9GawFbwVvXqS62jjpycZNQuPStOQHiID1TzdQw86dY=";
   npmInstallFlags = [ "--omit=dev" ];
   npmRebuildFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
@@ -51,10 +51,7 @@ buildNpmPackage {
       --replace-fail 'const linux = process.platform === "linux";' \
         'const linux = process.platform === "linux";
         process.title = "OpenSky";' \
-      --replace-fail 'if (linux || process.env.OPENSKY_WHISPER_PORT) return;' \
-        'if (process.env.OPENSKY_WHISPER_PORT) return;' \
-      --replace-fail 'new WhisperServer(packagedPrograms("whisper"))' \
-        'new WhisperServer(process.env.OPENSKY_WHISPER_DIR)' \
+      --replace-fail 'packagedPrograms("whisper")' 'process.env.OPENSKY_WHISPER_DIR' \
       --replace-fail 'packagedWhisper();' 'packagedWhisper();
         whisper?.start().catch(() => console.warn("Opensky: Whisper startup failed."));' \
       --replace-fail 'if (argv.includes("--stop")) {
@@ -64,8 +61,11 @@ buildNpmPackage {
             app.quit();
           }'
 
+    # Nix supplies one Vulkan server, not the upstream pair of x64 binaries.
     # Keep the private per-launch request path and other model servers' ports.
     substituteInPlace app/whisper.js \
+      --replace-fail 'return platform === "darwin" || arch === "arm64"' \
+        'return platform !== "win32" || arch === "arm64"' \
       --replace-fail 'const port = await freePort();' \
         'const port = this instanceof WhisperServer ? 8178 : await freePort();' \
       --replace-fail 'ggml-base-q5_1.bin' 'ggml-base.bin'

@@ -338,9 +338,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "205c40d3d0e52a875bf64bfa625d8f27bc3c6274",
-    "narHash": "sha256-dOnnF9zFZwUPXu1m3u3LK5srdTVCfGj+Q31r5ARXgxs=",
-    "lastModified": 1798756005,
+    "rev": "c62d1992f50a1f25a4e9706c2526203bda1e5e24",
+    "narHash": "sha256-NMYtS92IiFUXf5fx90bzXS+e6KfRDKe8vqrsNIVBqyg=",
+    "lastModified": 1798761943,
     "public": true
   },
   "m365-attachment-reader-src": {
